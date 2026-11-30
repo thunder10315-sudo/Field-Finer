@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>노선 필지 조회기 v40</title>
+<title>노선 필지 조회기 v41</title>
 <meta http-equiv="Cache-Control" content="no-cache">
 <style>/* required styles */
 
@@ -1122,6 +1122,102 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
 #roNone,#roMsg{display:none;position:absolute;left:0;right:0;top:44px;bottom:0;align-items:center;justify-content:center;color:#fff;background:rgba(17,17,17,.85);font-size:15px;text-align:center;padding:20px;z-index:5}
 </style>
 <script>
+/* v41: 로드뷰에 배관을 '바닥에 붙은 선'으로 — 카카오 로드뷰가 선을 못 그려서, 로드뷰 위에 투명 캔버스를 얹고
+   지금 보는 방향(pan)·기울기(tilt)·확대(zoom)와 카메라 높이로 바닥 위 배관 좌표를 화면에 투영해 직접 그림.
+   지도 앱(화면 안 로드뷰)과 로드뷰 전용 창이 같이 씀 */
+(function(){
+  var LSK = 'kgeopRoute.';
+  function lsG(k, d){ try{ var v = localStorage.getItem(LSK + k); return v == null ? d : v; }catch(e){ return d; } }
+  function lsS(k, v){ try{ localStorage.setItem(LSK + k, String(v)); }catch(e){} }
+  var DASH_M = { solid: null, dash: [3, 2], longdash: [6, 3], dot: [0.35, 1.1], dashdot: [4, 1.5, 0.6, 1.5] };
+  function ensure(view){
+    if(!view || !view.parentNode) return null;
+    var par = view.parentNode, cv = par.querySelector('canvas.rv-pipe');
+    if(!cv){
+      if(getComputedStyle(par).position === 'static') par.style.position = 'relative';
+      cv = document.createElement('canvas'); cv.className = 'rv-pipe';
+      cv.style.cssText = 'position:absolute;pointer-events:none;z-index:4;left:0;top:0';
+      par.appendChild(cv);
+      var ctl = document.createElement('div'); ctl.className = 'rv-pipe-ctl';
+      ctl.style.cssText = 'position:absolute;z-index:5;left:8px;bottom:8px;display:flex;gap:3px;align-items:center;background:rgba(0,0,0,.55);color:#fff;border-radius:6px;padding:2px 6px;font:12px sans-serif';
+      ctl.innerHTML = '<span title="로드뷰에 배관 표시">배관</span><button data-p="on" title="배관 선 보이기/숨기기">●</button><button data-p="up" title="선이 바닥보다 떠 보이면 — 아래로">▼</button><button data-p="dn" title="선이 바닥 밑으로 꺼져 보이면 — 위로">▲</button><button data-p="flip" title="위아래로 볼 때 선이 반대로 움직이면">⇅</button>';
+      [].forEach.call(ctl.querySelectorAll('button'), function(b){ b.style.cssText = 'background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:4px;padding:0 5px;cursor:pointer;font-size:11px;line-height:16px'; });
+      par.appendChild(ctl);
+      ctl.addEventListener('click', function(e){
+        var b = e.target.closest && e.target.closest('button'); if(!b) return;
+        var h = Number(lsG('rvCamH', '2.5')) || 2.5;
+        if(b.dataset.p === 'on') lsS('rvPipe', lsG('rvPipe', '1') === '1' ? '0' : '1');
+        else if(b.dataset.p === 'up') lsS('rvCamH', Math.min(6, h + 0.2).toFixed(1));
+        else if(b.dataset.p === 'dn') lsS('rvCamH', Math.max(0.8, h - 0.2).toFixed(1));
+        else if(b.dataset.p === 'flip') lsS('rvTiltSign', lsG('rvTiltSign', '1') === '1' ? '-1' : '1');
+        if(cv._redraw) cv._redraw();
+      });
+      cv._ctl = ctl;
+    }
+    cv.style.left = view.offsetLeft + 'px'; cv.style.top = view.offsetTop + 'px';
+    return cv;
+  }
+  /* lines: [{ c: [[lng,lat],...], look: { color, dash, w } }] */
+  window.rvPipeCanvas = function(rv, view, lines){
+    var cv = ensure(view); if(!cv) return;
+    cv._redraw = function(){ window.rvPipeCanvas(rv, view, lines); };
+    var W = view.clientWidth, H = view.clientHeight, dpr = window.devicePixelRatio || 1;
+    if(cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)){ cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px'; }
+    var ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    var on = lsG('rvPipe', '1') === '1';
+    if(cv._ctl){ var ob = cv._ctl.querySelector('[data-p=on]'); if(ob) ob.style.opacity = on ? '1' : '.4'; cv._ctl.style.display = lines && lines.length ? 'flex' : 'none'; }
+    if(!on || !rv || !lines || !lines.length || !W || !H) return;
+    var q, v; try{ q = rv.getPosition(); v = rv.getViewpoint(); }catch(e){ return; } if(!q || !v) return;
+    var lat0 = q.getLat(), lng0 = q.getLng(), ky = 111194.93, kx = ky * Math.cos(lat0 * Math.PI / 180);
+    var camH = Number(lsG('rvCamH', '2.5')) || 2.5, ts = Number(lsG('rvTiltSign', '1')) || 1;
+    var psi = (Number(v.pan) || 0) * Math.PI / 180, th = ts * (Number(v.tilt) || 0) * Math.PI / 180, z = Math.max(-3, Math.min(3, Number(v.zoom) || 0));
+    var vfov = 2 * Math.atan(Math.tan(Math.PI / 6) / Math.pow(2, z / 2)), f = (H / 2) / Math.tan(vfov / 2);
+    var sp = Math.sin(psi), cp = Math.cos(psi), st = Math.sin(th), ct = Math.cos(th);
+    var F = [sp * ct, cp * ct, st], R = [cp, -sp, 0], U = [-sp * st, -cp * st, ct];
+    var camE = function(e, n){ var u = -camH; return [e * R[0] + n * R[1], e * U[0] + n * U[1] + u * U[2], e * F[0] + n * F[1] + u * F[2]]; };
+    var scr = function(c){ return [W / 2 + f * c[0] / c[2], H / 2 - f * c[1] / c[2]]; };
+    var NEAR = 0.6, FAR = 90, quads = [];
+    lines.forEach(function(l){
+      var pat = DASH_M[l.look && l.look.dash] || null, col = (l.look && l.look.color) || '#e03131', wr = Math.max(0.18, Math.min(0.7, ((l.look && l.look.w) || 3) * 0.08));
+      var acc = 0;
+      for(var i = 0; i < l.c.length - 1; i++){
+        var ae = (l.c[i][0] - lng0) * kx, an = (l.c[i][1] - lat0) * ky, be = (l.c[i + 1][0] - lng0) * kx, bn = (l.c[i + 1][1] - lat0) * ky;
+        var dx = be - ae, dy = bn - an, len = Math.sqrt(dx * dx + dy * dy); if(len < 0.01) continue;
+        var ox = -dy / len * wr / 2, oy = dx / len * wr / 2, s0 = acc, s1 = acc + len; acc = s1;
+        if(Math.min(Math.sqrt(ae * ae + an * an), Math.sqrt(be * be + bn * bn)) > FAR) continue;
+        /* 이 선분에서 그릴 구간(m): 파선이면 패턴대로 */
+        var pieces = [[0, len]];
+        if(pat){ pieces = []; var PL = pat.reduce(function(x, y){ return x + y; }, 0), base = Math.floor(s0 / PL) * PL;
+          for(var p0 = base; p0 < s1; p0 += PL){ var o = p0; for(var m = 0; m < pat.length; m++){ var o1 = o + pat[m]; if(m % 2 === 0){ var x0 = Math.max(o, s0), x1 = Math.min(o1, s1); if(x1 > x0) pieces.push([x0 - s0, x1 - s0]); } o = o1; } } }
+        pieces.forEach(function(pc){
+          /* 1.5m씩 잘라 사각형(바닥 띠)으로 */
+          var nn = Math.max(1, Math.ceil((pc[1] - pc[0]) / 1.5));
+          for(var j = 0; j < nn; j++){
+            var t0 = (pc[0] + (pc[1] - pc[0]) * j / nn) / len, t1 = (pc[0] + (pc[1] - pc[0]) * (j + 1) / nn) / len;
+            var c0 = camE(ae + dx * t0, an + dy * t0), c1 = camE(ae + dx * t1, an + dy * t1);
+            if(c0[2] < NEAR && c1[2] < NEAR) continue;
+            if(c0[2] < NEAR){ t0 = t0 + (t1 - t0) * (NEAR - c0[2]) / (c1[2] - c0[2]); }
+            else if(c1[2] < NEAR){ t1 = t0 + (t1 - t0) * (NEAR - c0[2]) / (c1[2] - c0[2]); }
+            var e0 = ae + dx * t0, n0 = an + dy * t0, e1 = ae + dx * t1, n1 = an + dy * t1;
+            var q = [camE(e0 + ox, n0 + oy), camE(e1 + ox, n1 + oy), camE(e1 - ox, n1 - oy), camE(e0 - ox, n0 - oy)], hk = 1.5;
+            var hq = [camE(e0 + ox * hk, n0 + oy * hk), camE(e1 + ox * hk, n1 + oy * hk), camE(e1 - ox * hk, n1 - oy * hk), camE(e0 - ox * hk, n0 - oy * hk)];
+            if(q.some(function(c){ return c[2] < NEAR * 0.8; }) || hq.some(function(c){ return c[2] < NEAR * 0.8; })) continue;
+            quads.push({ pts: q.map(scr), hpts: hq.map(scr), col: col, z: (q[0][2] + q[1][2]) / 2 });
+          }
+        });
+      }
+    });
+    /* 먼 것부터, 테두리 → 색 */
+    quads.sort(function(a, b){ return b.z - a.z; });
+    var poly = function(p){ ctx.beginPath(); ctx.moveTo(p[0][0], p[0][1]); for(var k = 1; k < p.length; k++) ctx.lineTo(p[k][0], p[k][1]); ctx.closePath(); };
+    ctx.lineJoin = 'round';
+    ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = .8;
+    quads.forEach(function(qd){ poly(qd.hpts); ctx.fill(); ctx.stroke(); });
+    quads.forEach(function(qd){ poly(qd.pts); ctx.fillStyle = qd.col; ctx.strokeStyle = qd.col; ctx.lineWidth = .8; ctx.fill(); ctx.stroke(); });
+  };
+})();
+</script>
+<script>
 /* 로드뷰 전용 창: index.html?rv=1 로 열리면 지도 앱 대신 카카오 로드뷰만 크게 보여 줌. 원래 창과 BroadcastChannel로 주고받음 */
 (function(){
   if(new URLSearchParams(location.search).get('rv') !== '1') return;
@@ -1131,21 +1227,8 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
   var key = ''; try{ key = localStorage.getItem('kgeopRoute.kakaoKey') || ''; }catch(e){}
   var bc = ('BroadcastChannel' in window) ? new BroadcastChannel('kgeopRv') : null;
   var rv = null, cli = null, pend = null, pan = null, pipes = [], dotList = [], DOTS = { solid: [1], dash: [1, 1, 1, 0, 0], longdash: [1, 1, 1, 1, 1, 0, 0], dot: [1, 0, 0], dashdot: [1, 1, 1, 0, 1, 0] };
-  function drawPipes(){
-    try{
-      dotList.forEach(function(o){ o.setMap(null); }); dotList = [];
-      if(!rv || !pipes.length) return; var q = rv.getPosition(); if(!q) return;
-      var lat = q.getLat(), lng = q.getLng(), ky = 111194.93, kx = ky * Math.cos(lat * Math.PI / 180), R = 45, dots = [];
-      pipes.forEach(function(l){ var pat = DOTS[l.look.dash] || [1], step = l.look.dash === 'dot' ? 2.4 : 1.6, acc = 0, idx = 0;
-        for(var i = 0; i < l.c.length - 1; i++){ var a = l.c[i], b = l.c[i + 1], dx = (b[0] - a[0]) * kx, dy = (b[1] - a[1]) * ky, len = Math.sqrt(dx * dx + dy * dy); if(len < .01) continue;
-          while(acc <= len){ var t = acc / len, x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t, ex = (x - lng) * kx, ey = (y - lat) * ky, d = Math.sqrt(ex * ex + ey * ey);
-            if(d <= R && pat[idx % pat.length]) dots.push({ lat: y, lng: x, color: l.look.color, d: d }); idx++; acc += step; }
-          acc -= len; } });
-      dots.sort(function(p, q2){ return p.d - q2.d; }); dots = dots.slice(0, 160);
-      dots.forEach(function(p){ var sz = Math.max(5, Math.min(14, Math.round(70 / Math.max(3, p.d)))); var o = new kakao.maps.CustomOverlay({ position: new kakao.maps.LatLng(p.lat, p.lng), content: '<div style="width:' + sz + 'px;height:' + sz + 'px;border-radius:50%;background:' + p.color + ';box-shadow:0 0 0 1px rgba(255,255,255,.8);opacity:.9;pointer-events:none"></div>', xAnchor: .5, yAnchor: .5 });
-        if(typeof o.setAltitude === 'function') o.setAltitude(0); if(typeof o.setRange === 'function') o.setRange(60); o.setMap(rv); dotList.push(o); });
-    }catch(e){}
-  }
+  var pRaf = 0;
+  function drawPipes(){ cancelAnimationFrame(pRaf); pRaf = requestAnimationFrame(function(){ try{ if(rv && window.rvPipeCanvas) window.rvPipeCanvas(rv, $id('roView'), pipes); }catch(e){} }); }
   function $id(i){ return document.getElementById(i); }
   function msg(t){ var m = $id('roMsg'); if(m){ m.textContent = t; m.style.display = 'flex'; } }
   function send(o){ if(bc) bc.postMessage(o); }
@@ -1187,7 +1270,8 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
         var ap = function(){ if(pan != null) try{ rv.setViewpoint({ pan: pan, tilt: 0, zoom: 0 }); }catch(e){} };
         kakao.maps.event.addListener(rv, 'init', ap); kakao.maps.event.addListener(rv, 'panoid_changed', ap);
         ['init', 'viewpoint_changed', 'position_changed', 'panoid_changed'].forEach(function(ev){ kakao.maps.event.addListener(rv, ev, sendVp); });
-        var pT = null; ['init', 'position_changed'].forEach(function(ev){ kakao.maps.event.addListener(rv, ev, function(){ clearTimeout(pT); pT = setTimeout(drawPipes, 120); }); });
+        ['init', 'position_changed', 'viewpoint_changed', 'panoid_changed'].forEach(function(ev){ kakao.maps.event.addListener(rv, ev, drawPipes); });
+        addEventListener('resize', drawPipes);
         if(pend) show(pend);
         send({ type: 'ready' });
       });
@@ -1232,7 +1316,7 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
 <div id="app">
 <header>
   <div class="hrow">
-    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v40</small></h1>
+    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v41</small></h1>
     <div class="grp">
       <span class="srch-wrap"><input id="search" type="text" placeholder="지번·주소·장소 검색 (예: 하계리 17-29, 17-29)" autocomplete="off"><div id="sugg"></div></span>
       <button id="btnSearch">검색</button><button id="btnJbList" title="지번 여러 개를 붙여 넣어 한꺼번에 조회 (엑셀에서 복사해 붙여넣기 가능)">📋 여러 지번</button>
@@ -4400,7 +4484,7 @@ function loadKakao(){
 }
 /* v40: 로드뷰에 배관 — 지금 연 노선(본선·가지·인입관)을 로드뷰 바닥에 점으로 이어 그림 (카카오 로드뷰는 선을 못 그려서 점 오버레이) */
 function rvPipeLines(){
-  if(!isLine() || pts.length < 2 || LS.get('rvPipe', '1') !== '1') return [];
+  if(!isLine() || pts.length < 2) return [];
   const out = [{ c: pts.map(p => [p.lng, p.lat]), look: roleLook('main') }];
   brOk().forEach(b => out.push({ c: b.ll.map(p => [p.lng, p.lat]), look: roleLook(brKind(b)) }));
   return out;
@@ -4420,7 +4504,8 @@ function rvDotsDraw(rv, dots, store){
     if(typeof o.setAltitude === 'function') o.setAltitude(0); if(typeof o.setRange === 'function') o.setRange(60); o.setMap(rv); store.list.push(o); }catch(e){} });
 }
 const kRvDots = {};
-function kRvPipes(){ try{ if(!kRv || !window.kakao) return; const q = kRv.getPosition(); if(!q) return; rvDotsDraw(kRv, rvPipeDots(rvPipeLines(), q.getLat(), q.getLng()), kRvDots); }catch(e){} }
+function kRvPipes(){ try{ if(!kRv || !kRv._c || !window.rvPipeCanvas) return; window.rvPipeCanvas(kRv, kRv._c, rvPipeLines()); }catch(e){} }
+let kRvRaf = 0; function kRvPipesSoon(){ cancelAnimationFrame(kRvRaf); kRvRaf = requestAnimationFrame(kRvPipes); }
 function rvPipesPush(){ try{ if(rvBC) rvBC.postMessage({ type: 'pipes', lines: rvPipeLines() }); kRvPipes(); }catch(e){} }
 function kRvEnsure(container){
   if(kRv && kRv._c === container) return kRv;
@@ -4432,7 +4517,8 @@ function kRvEnsure(container){
   kakao.maps.event.addListener(kRv, 'panoid_changed', applyPan);
   const vp = () => { clearTimeout(kRv._vpT); kRv._vpT = setTimeout(() => { try{ const v = kRv.getViewpoint(), q = kRv.getPosition(); if(v && q) drawRvFov({ lat: q.getLat(), lng: q.getLng(), pan: v.pan, zoom: v.zoom || 0, asp: container.clientWidth / Math.max(1, container.clientHeight) }); }catch(e){} }, 60); };
   ['init', 'viewpoint_changed', 'position_changed', 'panoid_changed'].forEach(ev => kakao.maps.event.addListener(kRv, ev, vp));
-  ['init', 'position_changed'].forEach(ev => kakao.maps.event.addListener(kRv, ev, () => { clearTimeout(kRv._pT); kRv._pT = setTimeout(kRvPipes, 120); }));
+  ['init', 'position_changed', 'viewpoint_changed', 'panoid_changed'].forEach(ev => kakao.maps.event.addListener(kRv, ev, kRvPipesSoon));
+  try{ new ResizeObserver(kRvPipesSoon).observe(container); }catch(e){}
   return kRv;
 }
 function kShowAt(container, lat, lng, pan, onNone){
