@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>노선 필지 조회기 v57</title>
+<title>노선 필지 조회기 v58</title>
 <meta http-equiv="Cache-Control" content="no-cache">
 <style>/* required styles */
 
@@ -1354,7 +1354,7 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
 <div id="app">
 <header>
   <div class="hrow">
-    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v57</small></h1>
+    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v58</small></h1>
     <div class="grp">
       <span class="srch-wrap"><input id="search" type="text" placeholder="지번·주소·장소 검색 (예: 하계리 17-29, 17-29)" autocomplete="off"><div id="sugg"></div></span>
       <button id="btnSearch">검색</button><button id="btnJbList" title="지번 여러 개를 붙여 넣어 한꺼번에 조회 (엑셀에서 복사해 붙여넣기 가능)">📋 여러 지번</button>
@@ -5129,7 +5129,7 @@ function loadKakao(){
   kakaoReady = new Promise((res, rej) => {
     if(window.kakao && kakao.maps && kakao.maps.Roadview){ res(); return; }
     const sc = document.createElement('script');
-    sc.src = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${encodeURIComponent(cfg.kakaoKey)}&autoload=false`;
+    sc.src = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${encodeURIComponent(cfg.kakaoKey)}&autoload=false&libraries=services`;
     const to = setTimeout(() => rej(new Error('카카오 지도 API 응답 없음(키·도메인 등록 확인)')), 10000);
     sc.onload = () => { if(!(window.kakao && kakao.maps && kakao.maps.load)){ clearTimeout(to); rej(new Error('카카오 지도 API를 불러오지 못했습니다(키·도메인 등록 확인)')); return; } kakao.maps.load(() => { clearTimeout(to); res(); }); };
     sc.onerror = () => { clearTimeout(to); rej(new Error('카카오 지도 API를 불러오지 못했습니다(키·도메인 등록 확인)')); };
@@ -6792,6 +6792,21 @@ function shortAddr(a){ const t = String(a || '').trim().split(/\s+/); if(t.lengt
 let selected = null;
 /* 조회하지 않아도 지도에서 필지를 클릭하면 정보 보기 */
 let singleSeq = 0, singlePnu = null;
+/* v58: 브이월드 없이 지도 클릭 → 카카오 좌표→주소(법정동 코드·지번) → PNU */
+async function kakaoParcelAt(ll){
+  if(!kakaoUsable()) return null;
+  await loadKakao(); if(!(kakao.maps.services && kakao.maps.services.Geocoder)) return null;
+  const g = new kakao.maps.services.Geocoder(), OK = kakao.maps.services.Status.OK;
+  const call = (fn) => new Promise(res => { try{ fn((r, st) => res(st === OK ? r : null)); }catch(e){ res(null); } });
+  const [rg, ad] = await Promise.all([call(cb => g.coord2RegionCode(ll.lng, ll.lat, cb)), call(cb => g.coord2Address(ll.lng, ll.lat, cb))]);
+  const b = (rg || []).find(x => x.region_type === 'B'), a = ad && ad[0] && ad[0].address;
+  if(!b || !a || !a.main_address_no) return null;
+  const pad = v => String(Number(v) || 0).padStart(4, '0');
+  const pnu = String(b.code).slice(0, 10) + (a.mountain_yn === 'Y' ? '2' : '1') + pad(a.main_address_no) + pad(a.sub_address_no);
+  if(!/^\d{19}$/.test(pnu)) return null;
+  const jb = (a.mountain_yn === 'Y' ? '산' : '') + Number(a.main_address_no) + (Number(a.sub_address_no) ? '-' + Number(a.sub_address_no) : '');
+  return { pnu, jibun: jb, addr: a.address_name || '' };
+}
 /* v56: 브이월드 없이 KGEOP·건축물대장만으로 필지 하나 보기 */
 async function kgOpenParcel(it){
   const f = it.feature || { type: 'Feature', properties: { pnu: it.pnu, jibun: String(it.main).split(' ').pop(), addr: it.main }, geometry: { type: 'Point', coordinates: [it.x, it.y] } };
@@ -6801,14 +6816,17 @@ async function kgOpenParcel(it){
   const r = { single: true, loading: true, kgOnly: true, pnu: pr.pnu, jibun: pr.jibun || '', addr: pr.addr || '', jimok: parseJimok(pr.jibun), jiga: '', owner: '', ownerClass: 'unknown', share: '', area: '', useZone: '', landUse: '',
     ownChange: '', ownChangeDate: '', buildings: [], ownerRows: [], landUsePlan: null, roadPlan: '', feature: isPoly ? f : null, center: c, rv: c, parcelArea: isPoly ? turf.area(f) : 0 };
   lastSingle = r;
-  if(isPoly){ highlightParcel(f); focusParcel(f, { maxZoom: 19 }); } else map.setView([it.y, it.x], 19);
+  if(isPoly){ highlightParcel(f); focusParcel(f, { maxZoom: 19 }); } else if(!it.noMove) map.setView([it.y, it.x], 19);
   showDetail(r); status(`${it.main} — KGEOP·건축물대장으로 불러오는 중 (브이월드 없이)`);
   kgEnqueue([pr.pnu], true);
   if(cfg.bldKey){ try{ await fetchBld(r); }catch(e){} if(seq !== singleSeq) return; try{ await fetchFlr(r.pnu); }catch(e){} r.loading = false; showDetail(r); }
-  const t0 = Date.now(); const wait = () => { if(seq !== singleSeq) return; if(kgOf(r) || Date.now() - t0 > 60000){ r.loading = false; kgSync([r]); showDetail(r); status(`${it.main} — ${kgOf(r) ? 'KGEOP 정보 반영' : 'KGEOP 정보를 못 받음'}`); return; } setTimeout(wait, 1000); }; wait();
+  const t0 = Date.now(); const wait = () => { if(seq !== singleSeq) return;
+    if(kgOf(r) && !r.feature){ const g = kgGeoOf(kgOf(r)); if(g){ r.feature = g.f; r.parcelArea = g.area; r.center = r.rv = g.cen; highlightParcel(g.f); } }
+    if(kgOf(r) || Date.now() - t0 > 60000){ r.loading = false; kgSync([r]); showDetail(r); status(`${it.main} — ${kgOf(r) ? 'KGEOP 정보 반영' : 'KGEOP 정보를 못 받음'}`); return; } setTimeout(wait, 1000); }; wait();
 }
 async function showSingleParcel(ll){
-  let f = null, vwErr = ''; try{ f = await parcelAt(ll); }catch(e){ vwErr = e.message || String(e); }
+  let f = null, vwErr = ''; try{ if(baseFallback){ const pt = turf.point([ll.lng, ll.lat]); f = results.map(r => r.feature).concat([...cadCache.values()]).find(x => x && pip(pt, x)) || null; } else f = await parcelAt(ll); }catch(e){ vwErr = e.message || String(e); }
+  if(!f && kakaoUsable()){ try{ const k = await kakaoParcelAt(ll); if(k){ if(singlePnu === k.pnu){ closeDetail(); return; } kgOpenParcel({ pnu: k.pnu, main: k.addr, x: ll.lng, y: ll.lat, noMove: true }); status(`${k.addr} — 브이월드 대신 카카오 주소로 찾음 · ${kgExt ? 'KGEOP' : '건축물대장'} 정보 불러오는 중`); return; } }catch(e){ log('카카오 좌표→주소 실패: ' + e.message); } }
   if(!f){
     if(baseFallback || vwErr){ status('브이월드가 응답하지 않아 지도에서 필지를 고를 수 없습니다 — 위 검색창에 지번을 넣으면 KGEOP로 찾습니다.');
       toast(`브이월드 응답 없음${vwErr ? ' (' + vwErr.slice(0, 40) + ')' : ''} — 지금은 지도 클릭으로 필지를 못 고릅니다. 검색창에 지번(예: 신동리 75)을 넣으면 ${kgExt ? 'KGEOP로 찾습니다.' : 'KGEOP 확장이 연결돼 있을 때 KGEOP로 찾습니다(지금 연결 안 됨).'}`, 10000, { label: '검색창으로', fn: () => { const i = $('#search'); i.focus(); i.select(); } }); return; }
