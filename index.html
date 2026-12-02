@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>노선 필지 조회기 v59</title>
+<title>노선 필지 조회기 v60</title>
 <meta http-equiv="Cache-Control" content="no-cache">
 <style>/* required styles */
 
@@ -1354,7 +1354,7 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
 <div id="app">
 <header>
   <div class="hrow">
-    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v59</small></h1>
+    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v60</small></h1>
     <div class="grp">
       <span class="srch-wrap"><input id="search" type="text" placeholder="지번·주소·장소 검색 (예: 하계리 17-29, 17-29)" autocomplete="off"><div id="sugg"></div></span>
       <button id="btnSearch">검색</button><button id="btnJbList" title="지번 여러 개를 붙여 넣어 한꺼번에 조회 (엑셀에서 복사해 붙여넣기 가능)">📋 여러 지번</button>
@@ -1895,6 +1895,7 @@ function jsonp(url, timeout=20000){
   });
 }
 async function vworld(path, params, tries=4){
+  if(vwDown && !vwProbing) throw new Error('브이월드 응답 없음(장애)');
   let last;
   for(let t = 0; t < tries; t++){
     try{ return await vworldOnce(path, params, 15000 + t * 10000); }
@@ -1903,6 +1904,7 @@ async function vworld(path, params, tries=4){
   throw last;
 }
 async function vworldOnce(path, params, timeout){
+  if(vwDown && !vwProbing) throw new Error('브이월드 응답 없음(장애)');
   const q = new URLSearchParams(Object.assign({}, params, { key: cfg.key }));
   if(cfg.domain) q.set('domain', cfg.domain);
   const url = 'https://api.vworld.kr' + path + '?' + q.toString();
@@ -4360,12 +4362,14 @@ async function dragQuery(b, opt){ opt = opt || {}; if(opt.bld == null) opt.bld =
   const isPoly = !!(b && (b.type === 'Feature' || b.geometry));
   const poly = isPoly ? b : turf.bboxPolygon([b.getWest(), b.getSouth(), b.getEast(), b.getNorth()]), bb = turf.bbox(poly), areaM = turf.area(poly);
   if(areaM > 600000){ toast(`너무 넓습니다 (${fmtM2(areaM / 1e6)}㎢) — 0.6㎢ 안으로 끌어 주세요.`, 7000); return; }
+  if(await vwDataProbe()){ if(!kakaoUsable()){ toast('브이월드 데이터 장애 — 카카오 키가 있어야 대신 조회할 수 있습니다.', 9000); return; } cadFbOn = true; toast('브이월드 장애 — 카카오' + (kgExt ? '+KGEOP' : '') + '로 대신 찾습니다(느림).', 8000); }
   const seq = ++dqSeq; dqLayer.clearLayers(); dqList = []; dqJm = null; dqCat = null;
   L.geoJSON(poly, { style: { color: '#0b7285', weight: 2, dashArray: '6,4', fill: false }, interactive: false }).addTo(dqLayer);
   openDq(); renderDq('필지 경계 가져오는 중…'); status('⬚ 영역 안 필지 경계 조회 중…');
   const by = new Map();
-  try{ await pool(areaM > 40000 || isPoly ? gridBoxes(poly) : [bb], 2, async x => { (await getFeatures('LP_PA_CBND_BUBUN', x)).forEach(f => { const k = f.properties && f.properties.pnu; if(k && !by.has(k)) by.set(k, f); }); }); }
-  catch(e){ renderDq('경계 조회 실패: ' + e.message); return; }
+  try{ await pool(cadFbOn ? [poly] : areaM > 40000 || isPoly ? gridBoxes(poly) : [bb], 2, async x => { (await getFeatures('LP_PA_CBND_BUBUN', x)).forEach(f => { const k = f.properties && f.properties.pnu; if(k && !by.has(k)) by.set(k, f); }); }); }
+  catch(e){ cadFbOn = false; renderDq('경계 조회 실패: ' + e.message); return; }
+  const dqFb = cadFbOn; cadFbOn = false; if(dqFb && kgExt) kgEnqueue([...by.keys()], true);
   if(seq !== dqSeq) return;
   dqList = [...by.values()].map(f => { let inA = 0; try{ const g = turf.intersect(turf.featureCollection([f, poly])); inA = g ? turf.area(g) : 0; }catch(e){ inA = turf.booleanIntersects(f, poly) ? 1 : 0; } const pr = f.properties, c = labelPoint(f);
     return { single: true, dq: true, pnu: pr.pnu, jibun: pr.jibun || '', addr: pr.addr || '', jimok: parseJimok(pr.jibun), jiga: pr.jiga || '', owner: '', ownerClass: 'unknown', share: '', area: '', useZone: '', landUse: '', ownChange: '', ownChangeDate: '', buildings: [], ownerRows: [], landUsePlan: null, roadPlan: '', feature: f, center: c, rv: c, parcelArea: (() => { try{ return turf.area(f); }catch(e){ return 0; } })(), inBox: inA }; })
@@ -5715,7 +5719,62 @@ function overlapArea(a, b){
 function boxFilter(b){
   return 'BOX(' + [b[0], b[1], b[2], b[3]].map(v => v.toFixed(7)).join(',') + ')';
 }
+/* v60: 브이월드 데이터 API 장애 대비 — 장애면 지적(LP_PA_CBND_BUBUN)은 카카오 좌표→PNU + KGEOP 경계로 대신 만들고, 다른 층은 바로 실패 처리 */
+let vwDown = false, vwProbing = false, vwProbeAt = 0, vwProbeP = null, vwRecheckT = null, cadFbOn = false;
 async function getFeatures(layer, poly, maxPages = 50){
+  if(vwDown && !vwProbing){
+    if(layer === 'LP_PA_CBND_BUBUN' && cadFbOn) return cadFallback(poly);
+    throw new Error('브이월드 데이터 응답 없음(장애)');
+  }
+  return getFeaturesVW(layer, poly, maxPages);
+}
+async function vwDataProbe(force){
+  if(!cfg.key) return false;
+  if(!force && vwProbeP && Date.now() - vwProbeAt < 60000) return vwProbeP;
+  vwProbeAt = Date.now();
+  vwProbeP = (async () => { const c = map.getCenter(), d = 0.0002; vwProbing = true;
+    try{ await Promise.race([getFeaturesVW('LP_PA_CBND_BUBUN', [c.lng - d, c.lat - d, c.lng + d, c.lat + d], 1), new Promise((_, rj) => setTimeout(() => rj(new Error('응답 시간 초과')), 8000))]);
+      if(vwDown){ vwDown = false; clearInterval(vwRecheckT); toast('✅ 브이월드 필지 자료가 다시 응답합니다 — 이제 평소대로 조회합니다.', 8000); } }
+    catch(e){ if(!vwDown){ vwDown = true; log('브이월드 데이터 장애 감지: ' + e.message); clearInterval(vwRecheckT); vwRecheckT = setInterval(() => vwDataProbe(true), 120000); } }
+    finally{ vwProbing = false; }
+    return vwDown; })();
+  return vwProbeP;
+}
+/* 카카오 좌표→PNU (캐시) */
+const kkCache = new Map();
+async function kakaoPnuCached(x, y){ const k = x.toFixed(5) + ',' + y.toFixed(5); if(kkCache.has(k)) return kkCache.get(k); const pr = kakaoParcelAt({ lng: x, lat: y }).catch(() => null); kkCache.set(k, pr); const v = await pr; kkCache.set(k, v); return v; }
+/* KGEOP 경계 (PNU별 캐시) */
+const kgGeomC = new Map();
+async function kgGeomFor(pnu){
+  if(kgGeomC.has(pnu)) return kgGeomC.get(pnu);
+  const pr = (async () => { const k = kgOf({ pnu }); if(k && k.geom){ const f = kgGeomToGJ(k.geom); if(f) return f; }
+    if(!kgExt) return null; const a = await kgCall('/geopass/api/selectOneParcelInfo.do', { pnu }); if(!a || !a.json) return null;
+    const find = (o, d) => { if(!o || typeof o !== 'object' || d > 6) return null; for(const [kk, v] of Object.entries(o)){ if(/geom|wkt/i.test(kk) && typeof v === 'string' && /POLYGON|coordinates/i.test(v)) return v; } for(const v of Object.values(o)){ const r = find(v, d + 1); if(r) return r; } return null; };
+    const g = find(a.json, 0); return g ? kgGeomToGJ(g) : null; })().catch(() => null);
+  kgGeomC.set(pnu, pr); const v = await pr; kgGeomC.set(pnu, v); return v;
+}
+async function cadFallback(poly){
+  if(!kakaoUsable()) throw new Error('브이월드 장애 — 카카오 키가 없어 대신 조회 못 함');
+  const P = Array.isArray(poly) ? turf.bboxPolygon(poly) : (poly.type === 'Feature' ? poly : turf.feature(poly));
+  const bb = turf.bbox(P), lat0 = (bb[1] + bb[3]) / 2, A = Math.max(1, turf.area(P));
+  let step = Math.max(2.5, Math.sqrt(A / 900));                           /* 칸 하나 최소 2.5m, 많아야 약 900점 */
+  const dLat = step / 111320, dLng = step / (111320 * Math.cos(lat0 * Math.PI / 180)), pts = [];
+  for(let y = bb[1] + dLat / 2; y < bb[3]; y += dLat) for(let x = bb[0] + dLng / 2; x < bb[2]; x += dLng){ if(pip(turf.point([x, y]), P)) pts.push([x, y]); }
+  if(!pts.length) pts.push(turf.pointOnFeature(P).geometry.coordinates);
+  const hit = new Map();
+  await pool(pts, 6, async ([x, y]) => { const k = await kakaoPnuCached(x, y); if(!k) return; const h = hit.get(k.pnu) || { k, pts: [] }; h.pts.push([x, y]); hit.set(k.pnu, h); });
+  const out = [];
+  for(const [pnu, h] of hit){
+    let f = await kgGeomFor(pnu);
+    if(f){ try{ if(!h.pts.some(q => pip(turf.point(q), f)) && turf.distance(turf.centroid(f), turf.point(h.pts[0]), { units: 'meters' }) > 50) f = null; }catch(e){ f = null; } }
+    if(!f){ /* 경계를 못 받으면 카카오로 찾은 점들 주변 칸을 이어 붙여 대략의 경계로 */
+      const sq = h.pts.map(([x, y]) => turf.bboxPolygon([x - dLng / 2, y - dLat / 2, x + dLng / 2, y + dLat / 2]));
+      f = (sq.length > 1 ? unionAll(sq) : sq[0]) || sq[0]; f._approx = true; }
+    f = { type: 'Feature', geometry: f.geometry, properties: { pnu, jibun: h.k.jibun, addr: h.k.addr, _fb: f._approx ? 'approx' : 'kgeop' } };
+    out.push(f); }
+  return out;
+}
+async function getFeaturesVW(layer, poly, maxPages = 50){
   const feats = [];
   for(let page = 1; page <= maxPages; page++){
     const res = await vworld('/req/data', {
@@ -5785,6 +5844,11 @@ async function runQuery(){
   let areaW = lineMode ? area : null; /* 범위 판정용: 건물 제외 전 양옆 폭 전체 + 한쪽 조회 범위 */
   if(lineMode){ const sx = sideStripsAll(); if(sx){ const u = unionAll([areaW, sx].filter(Boolean)); if(u) areaW = u; } }
   $('#btnQuery').disabled = true; $('#btnExcel').disabled = true;
+  status('브이월드 응답 확인 중…');
+  if(await vwDataProbe()){
+    if(!kakaoUsable()){ status('브이월드 필지 자료가 응답하지 않습니다(장애). 카카오 키가 있으면 대신 조회할 수 있습니다.'); toast('브이월드 데이터 장애 — 지금은 필지 조회를 못 합니다. ⚙ 설정에 카카오 키를 넣으면 카카오+KGEOP로 대신 조회합니다.', 12000); $('#btnQuery').disabled = false; return; }
+    cadFbOn = true; toast(`브이월드 필지 자료가 응답하지 않아 카카오(지번 찾기)${kgExt ? ' + KGEOP(경계·토지·건물)' : ''}로 대신 조회합니다 — 평소보다 느리고, 도시계획도로는 확인 불가로 표시됩니다.`, 12000);
+  }
 
   try{
     /* 1) 연속지적도 */
@@ -5878,7 +5942,8 @@ async function runQuery(){
     status(`필지 ${results.length}개 (배관 통과 ${results.filter(r => r.tier === 'pass').length}${results.some(r => r.tier === 'ref') ? ` · 양옆 폭 안 ${results.filter(r => r.tier === 'ref').length}` : ''})${allResults.length > results.length ? ` · 숨김 ${allResults.length - results.length}` : ''} — 소유 정보 조회 중…`); progress(32);
 
     /* 2) 토지소유정보 + 토지특성 (참고 필지도 회피 판단에 쓰므로 전체 조회) */
-    await fetchLandInfo(allResults, 32, 50);
+    if(cadFbOn){ allResults.forEach(r => { r.fb = true; }); if(kgExt) kgEnqueue(allResults.map(r => r.pnu), true); log(`대체 조회: 필지 ${allResults.length}개 (KGEOP 경계 ${allResults.filter(r => r.feature.properties._fb === 'kgeop').length}, 대략 경계 ${allResults.filter(r => r.feature.properties._fb === 'approx').length})`); }
+    else await fetchLandInfo(allResults, 32, 50);
     /* 3) 건물 (도로명주소 건물 레이어) */
     status('건물 조회 중…'); progress(85);
     try{
@@ -5991,6 +6056,7 @@ async function runQuery(){
     log('오류: ' + e.message); progress(0);
     $('#log').style.display = 'block';
   }finally{
+    cadFbOn = false;
     $('#btnQuery').disabled = drawing || !hasTarget();
   }
 }
@@ -6825,7 +6891,9 @@ async function kgOpenParcel(it){
     if(kgOf(r) || Date.now() - t0 > 60000){ r.loading = false; kgSync([r]); showDetail(r); status(`${it.main} — ${kgOf(r) ? 'KGEOP 정보 반영' : 'KGEOP 정보를 못 받음'}`); return; } setTimeout(wait, 1000); }; wait();
 }
 async function showSingleParcel(ll){
-  let f = null, vwErr = ''; try{ if(baseFallback){ const pt = turf.point([ll.lng, ll.lat]); f = results.map(r => r.feature).concat([...cadCache.values()]).find(x => x && pip(pt, x)) || null; } else f = await parcelAt(ll); }catch(e){ vwErr = e.message || String(e); }
+  if(!vwProbeP) vwDataProbe();
+  if(!baseFallback && vwDown) { /* 데이터 장애 확인됨 → 브이월드 안 기다림 */ }
+  let f = null, vwErr = ''; try{ if(baseFallback || vwDown){ const pt = turf.point([ll.lng, ll.lat]); f = results.map(r => r.feature).concat([...cadCache.values()]).find(x => x && pip(pt, x)) || null; } else f = await parcelAt(ll); }catch(e){ vwErr = e.message || String(e); }
   if(!f && kakaoUsable()){ try{ const k = await kakaoParcelAt(ll); if(k){ if(singlePnu === k.pnu){ closeDetail(); return; } kgOpenParcel({ pnu: k.pnu, main: k.addr, x: ll.lng, y: ll.lat, noMove: true }); status(`${k.addr} — 브이월드 대신 카카오 주소로 찾음 · ${kgExt ? 'KGEOP' : '건축물대장'} 정보 불러오는 중`); return; } }catch(e){ log('카카오 좌표→주소 실패: ' + e.message); } }
   if(!f){
     if(baseFallback || vwErr){ status('브이월드가 응답하지 않아 지도에서 필지를 고를 수 없습니다 — 위 검색창에 지번을 넣으면 KGEOP로 찾습니다.');
@@ -7128,7 +7196,7 @@ async function suggest(q, immediate){
   const local = localCandidates(q);
   renderSugg(local, local.length ? '지도 주변에서 찾은 필지 · 전국 검색 중…' : '검색 중…');
   if(!cfg.key) return;
-  let remote = await remoteCandidates(q, seq);
+  let remote = vwDown ? [] : await remoteCandidates(q, seq);
   if(seq !== suggSeq) return;
   if(!remote.length && kgExt && kgLink !== null){ renderSugg(local, '브이월드 검색 결과 없음 — KGEOP에서 찾는 중…'); try{ remote = await kgSearchCandidates(q); }catch(e){ remote = []; } if(seq !== suggSeq) return; }
   // 합치기: 같은 위치(5m 이내) 중복 제거, 지도 주변 → 지번 → 행정구역 → 도로명 → 장소 순
@@ -9262,7 +9330,7 @@ async function runDiag(){
     fb.querySelector('[data-dg=again]').onclick = runDiag; };
   const T = async (k, fn) => { put(k, 'wait', '확인 중…'); const t0 = Date.now(); try{ const r = await fn(); put(k, r[0], r[1] + ` (${((Date.now() - t0) / 1000).toFixed(1)}초)`); return r; }catch(e){ put(k, 'bad', (e.message || String(e)).slice(0, 140)); return ['bad']; } };
   const tm = (p2, ms) => Promise.race([p2, new Promise((_, rj) => setTimeout(() => rj(new Error('응답 시간 초과')), ms))]);
-  put('조회기', 'ok', `${document.title} · 창 방식 ${LS.get('winMode', 'new')} · 배경 ${baseFallback ? '임시 지도(브이월드 장애 감지됨)' : '브이월드'} · 노선 ${routes.length}개`);
+  put('조회기', 'ok', `${document.title} · 창 방식 ${LS.get('winMode', 'new')} · 배경 ${baseFallback ? '임시 지도(브이월드 장애 감지됨)' : '브이월드'} · 데이터 ${vwDown ? '장애 → 카카오·KGEOP 대체' : '정상'} · 노선 ${routes.length}개`);
   const c = map.getCenter(), z = 15, tx = Math.floor((c.lng + 180) / 360 * 2 ** z), ty = Math.floor((1 - Math.log(Math.tan(c.lat * Math.PI / 180) + 1 / Math.cos(c.lat * Math.PI / 180)) / Math.PI) / 2 * 2 ** z);
   if(!cfg.key) put('브이월드 키', 'bad', '⚙ 설정에 브이월드 키가 없음');
   else {
