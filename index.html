@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>노선 필지 조회기 v41-1</title>
+<title>노선 필지 조회기 v44</title>
 <meta http-equiv="Cache-Control" content="no-cache">
 <style>/* required styles */
 
@@ -803,6 +803,11 @@ body.popped aside #routePane{display:block!important}
 .bc-h{display:flex;align-items:baseline;gap:6px;font-size:13.5px} .bc-h .bc-src{margin-left:auto;font-size:10.5px;padding:0 6px;border-radius:8px;background:#f3d9fa;color:#862e9c;white-space:nowrap} .bc-src.reg,.bc-src.atch{background:#d0ebff;color:#1864ab}
 .bc-sub{color:#495057;font-size:12px;margin:2px 0 5px}
 .bc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:4px 10px} .bc-grid div{display:flex;flex-direction:column;background:#f8f9fa;border-radius:5px;padding:3px 7px} .bc-grid span{font-size:10.5px;color:#868e96} .bc-grid b{font-size:13px;font-weight:600}
+#dqBar{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:1200;display:none;align-items:center;gap:6px;background:#fff;border:1.5px solid #0b7285;border-radius:8px;padding:4px 10px;box-shadow:0 3px 12px rgba(0,0,0,.2);font-size:12.5px}
+#dqBar button{padding:1px 8px;font-size:12px} #dqBar button.on{background:#0b7285;color:#fff;border-color:#0b7285}
+.bu b{font-size:12px} .bu-u{font-size:11px;background:#e7f5ff;color:#1864ab;border-radius:8px;padding:0 5px;white-space:nowrap} .bu-f{display:inline-block;font-size:10.5px;border-radius:4px;padding:0 4px;margin-top:2px} .bu-f.hi{background:#e03131;color:#fff} .bu-f.mid{background:#fff4e6;color:#d9480f;border:1px solid #ffc078} .bu-f.low{background:#f1f3f5;color:#495057}
+.bu-box{margin-bottom:6px} .bu-box th{width:92px} .dq-bu{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:4px 0;font-size:12px} .dq-bu button{font-size:11.5px;padding:1px 7px} .dq-bu button.on{background:#0b7285;color:#fff}
+.bc-more{margin-top:5px} .bc-more summary{cursor:pointer;font-size:11.5px;color:#868e96} .bc-ft{margin-top:2px}
 .bc-flr{margin-top:6px} .bc-flr summary{cursor:pointer;font-size:12px;color:#495057} .bc-ft{border-collapse:collapse;width:100%;font-size:12px;margin-top:4px} .bc-ft th,.bc-ft td{border-bottom:1px solid #f1f3f5;padding:3px 5px;text-align:left} .bc-ft th{background:#f8f9fa;font-weight:600;color:#495057} .bc-ft .num{text-align:right}
 .bc-none{font-size:12px;color:#868e96;margin:6px 0} .bc-warn{font-size:12px;color:#d9480f;background:#fff4e6;border-radius:6px;padding:5px 8px;margin:6px 0}
 .dcmp{margin-top:8px;border-top:1px dashed #dee2e6;padding-top:4px} .dcmp>summary{cursor:pointer;font-size:12px;color:#868e96}
@@ -814,6 +819,14 @@ body.popped aside #routePane{display:block!important}
 .rk-dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1px solid rgba(0,0,0,.25)} .rk-sel{font-size:12px} .ov-lnk{text-decoration:none}
 .lg-k{display:flex;align-items:center;gap:5px;cursor:pointer;font-size:12px} .rk-t{border-collapse:collapse;width:100%} .rk-t td,.rk-t th{padding:3px 4px;font-size:12px} .rk-t input[data-f=name]{width:130px} .rk-t input[type=color]{width:34px;height:24px;padding:0;border:none}
 .qs-row input{width:52px;font-size:12px} .qs-row .qsSwap{padding:0 6px;font-size:12px}
+/* v44 시인성 */
+#dispMenu{min-width:290px;padding:8px 10px} #dispMenu .dm-sec{display:grid;grid-template-columns:72px 1fr;gap:6px 8px;align-items:center;font-size:12.5px;padding:6px 0;border-bottom:1px solid #f1f3f5} #dispMenu .dm-sec:last-child{border-bottom:none} #dispMenu .dm-h{grid-column:1/-1;font-weight:700;color:#495057} #dispMenu .dm-c{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#tbl.tbl-simple .c-jm,#tbl.tbl-simple .c-ar,#tbl.tbl-simple .c-chg,#tbl.tbl-simple .c-sh{display:none} #tbl .jm-in{display:none;font-size:11.5px;color:#868e96;font-weight:400;margin-left:4px} #tbl.tbl-simple .jm-in{display:inline}
+#tbl.tbl-simple details.rd,#tbl.tbl-simple .own .org,#tbl.tbl-simple .via-tag{display:none} #tbl.tbl-simple td{padding-top:5px;padding-bottom:5px} #tbl.tbl-simple td.c-mt .small:not(.avoid),#tbl.tbl-simple .flag.f-lo{display:none}
+#tbl tbody tr.sel{outline:2px solid #339af0;outline-offset:-2px}
+.chip.more{background:#f1f3f5;color:#495057;border-style:dashed}
+details.rc-more{margin:2px 0 6px;border-top:1px dashed #dee2e6;padding-top:4px} details.rc-more>summary{cursor:pointer;font-size:12px;color:#1c7ed6;list-style:none;padding:2px 0} details.rc-more>summary::-webkit-details-marker{display:none} details.rc-more>summary::before{content:'▸ '} details.rc-more[open]>summary::before{content:'▾ '}
+.kbd-hint{font-size:11px;color:#adb5bd;margin-left:6px}
 .rc-grid{display:grid;grid-template-columns:96px 1fr;gap:4px 10px;margin:8px 0;font-size:12.5px}
 .rc-grid div:nth-child(odd){color:var(--muted)}
 .rc-acts{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
@@ -1316,7 +1329,7 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
 <div id="app">
 <header>
   <div class="hrow">
-    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v41-1</small></h1>
+    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v44</small></h1>
     <div class="grp">
       <span class="srch-wrap"><input id="search" type="text" placeholder="지번·주소·장소 검색 (예: 하계리 17-29, 17-29)" autocomplete="off"><div id="sugg"></div></span>
       <button id="btnSearch">검색</button><button id="btnJbList" title="지번 여러 개를 붙여 넣어 한꺼번에 조회 (엑셀에서 복사해 붙여넣기 가능)">📋 여러 지번</button>
@@ -1390,7 +1403,7 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
     <div class="grp">
       <button id="btnFm" title="노선과 상관없이 거리·면적·원을 잽니다 (Esc로 끝)">📏 재기</button>
       <button id="btnCalc" title="계산기 (㎡↔평 포함)">🧮 계산기</button>
-      <button id="btnDragQ" title="지도에서 끌어 네모를 그리면 그 안의 필지(지목·면적·소유)를 보여 줍니다 — Shift+끌기로도 됨">⬚ 영역 필지</button>
+      <button id="btnDragQ" title="지도에서 네모 또는 자유형(손으로 둘레 그리기)으로 영역을 정하면 그 안의 필지(지목·면적·소유)를 보여 줍니다 — Shift+끌기 = 네모">⬚ 영역 필지</button>
       <button id="btnMemoAll" title="노선과 관계없이 남긴 메모까지 모든 필지 메모를 모아 봅니다">📝 메모 모아보기</button>
     </div>
     <div class="sep"></div>
@@ -1471,6 +1484,7 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
       <label title="선 양옆 폭(도로 폭의 절반씩 = 도로 면) 안에 들어오는 필지를 선이 지나지 않아도 '양옆 폭 안'으로 함께 봅니다 — 도로 위 사유지 확인용 (기본 켜짐)"><input type="checkbox" id="chkRef"> 선 양옆 폭 안 필지 포함</label>
     </div></span>
     <input id="fText" type="text" placeholder="지번·지목 찾기" style="width:120px">
+    <button id="btnTblMode" title="표를 간단히(핵심 열만) / 자세히(모든 열) — ↑↓ 키로 필지 이동">▦ 자세히</button><span class="kbd-hint" title="표나 지도 밖에서 ↑ ↓ 키로 이전·다음 필지">↑↓ 이동</span>
     <span class="side-tools"><button id="btnPop" title="필지 목록을 별도 창으로 띄우고 지도를 넓게 씁니다">↗ 새 창</button><button id="btnCollapse" title="목록을 접어 지도를 넓게 봅니다">⇥ 접기</button></span>
   </div>
   <div id="tableWrap">
@@ -1481,7 +1495,7 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
     </div>
     <table id="tbl" style="display:none">
       <thead><tr>
-        <th>순번</th><th title="배관 판정 · 지적 밀림">판정</th><th>지번</th><th>지목</th><th class="num">면적㎡</th><th>소유구분</th><th>소유권 변동</th><th>공유</th><th>도시계획도로</th><th class="num" id="thMetric">통과m</th><th>건물</th><th>바로가기</th>
+        <th>순번</th><th title="배관 판정 · 지적 밀림">판정</th><th>지번</th><th class="c-jm">지목</th><th class="num c-ar">면적㎡</th><th>소유구분</th><th class="c-chg">소유권 변동</th><th class="c-sh">공유</th><th>도시계획도로</th><th class="num" id="thMetric">통과m</th><th>건물</th><th>바로가기</th>
       </tr></thead>
       <tbody></tbody>
     </table>
@@ -2743,14 +2757,32 @@ function bldNorm(b, src){
     metrics, floors: flrNorm(b.flr), err: b.err || '' };
 }
 function bldCardHtml(nb, opt = {}){
-  const fl = [nb.uf ? '지상 ' + nb.uf + '층' : '', Number(nb.bf) ? '지하 ' + nb.bf + '층' : ''].filter(Boolean).join(' · ');
-  const sub = [nb.use, nb.stru, fl, nb.apr ? '사용승인 ' + nb.apr : ''].filter(Boolean).map(esc).join(' · ');
-  const srcLbl = { kg: 'KGEOP', reg: '건축물대장', atch: '부속지번 · 건축물대장' }[nb.src] || nb.src;
+  /* v42: 핵심만 — 한 줄 요약(용도·연면적·층수·사용승인) + 층별현황 표, 나머지 지표는 접기 */
+  const fl = [nb.uf ? '지상 ' + nb.uf : '', Number(nb.bf) ? '지하 ' + nb.bf : ''].filter(Boolean).join('/');
+  const tot = nb.tot ? Number(nb.tot).toLocaleString('ko-KR', { maximumFractionDigits: 2 }) + '㎡' : '';
+  const sub = [nb.use, tot ? '연면적 ' + tot : '', fl ? fl + '층' : '', nb.apr ? nb.apr.slice(0, 4) + '년' : ''].filter(Boolean).map(esc).join(' · ');
+  const srcLbl = { kg: 'KGEOP', reg: '건축물대장', atch: '부속지번' }[nb.src] || nb.src;
+  const more = nb.metrics.filter(([k]) => k !== '연면적').concat(nb.stru ? [['구조', nb.stru]] : []).concat(nb.apr ? [['사용승인', nb.apr]] : []);
+  const ft = nb.floors.length ? `<table class="bc-ft"><thead><tr><th>구분</th><th>층</th><th>구조</th><th>용도</th><th class="num">면적㎡</th></tr></thead><tbody>${nb.floors.map(f => `<tr><td>${esc(f.gb)}</td><td>${esc(f.no)}</td><td>${esc(f.st)}</td><td>${esc(f.use)}</td><td class="num">${f.ar ? Number(f.ar).toLocaleString('ko-KR', { maximumFractionDigits: 2 }) : ''}</td></tr>`).join('')}</tbody></table>`
+    : opt.flrLoading ? '<div class="small" style="color:#868e96">층별현황 불러오는 중…</div>' : `<div class="small" style="color:#adb5bd">층별현황 없음${nb.src === 'kg' ? ' — 예전 KGEOP 자료면 다시 가져오기' : ''}</div>`;
   return `<div class="bcard ${nb.src}"><div class="bc-h"><b>${esc(nb.title)}</b>${nb.kind && nb.kind !== nb.title ? ` <span class="small">${esc(nb.kind)}</span>` : ''}<span class="bc-src ${nb.src}">${esc(srcLbl)}${opt.note ? ' · ' + esc(opt.note) : ''}</span></div>`
-    + (sub ? `<div class="bc-sub">${sub}</div>` : '')
-    + (nb.metrics.length ? `<div class="bc-grid">${nb.metrics.map(([k, v]) => `<div><span>${k}</span><b>${esc(v)}</b></div>`).join('')}</div>` : `<div class="small" style="color:#adb5bd">${nb.err ? '상세를 못 받음 (' + esc(nb.err) + ') — 다시 가져오기' : '면적 정보 없음'}</div>`)
-    + (nb.floors.length ? `<details class="bc-flr"${opt.open ? ' open' : ''}><summary>층별현황 ${nb.floors.length}개</summary><table class="bc-ft"><thead><tr><th>구분</th><th>층</th><th>구조</th><th>용도</th><th class="num">면적㎡</th></tr></thead><tbody>${nb.floors.map(f => `<tr><td>${esc(f.gb)}</td><td>${esc(f.no)}</td><td>${esc(f.st)}</td><td>${esc(f.use)}</td><td class="num">${f.ar ? Number(f.ar).toLocaleString('ko-KR', { maximumFractionDigits: 2 }) : ''}</td></tr>`).join('')}</tbody></table></details>` : (nb.src === 'kg' ? '<div class="small" style="color:#adb5bd">층별현황 없음 — 예전 스크립트 자료면 다시 가져오기</div>' : ''))
+    + (sub ? `<div class="bc-sub">${sub}</div>` : '') + ft
+    + (more.length ? `<details class="bc-more"><summary>기본정보 ${more.length}가지</summary><div class="bc-grid">${more.map(([k, v]) => `<div><span>${k}</span><b>${esc(v)}</b></div>`).join('')}</div></details>` : (nb.err ? `<div class="small" style="color:#adb5bd">상세를 못 받음 (${esc(nb.err)})</div>` : ''))
     + '</div>';
+}
+/* 건축물대장 층별개요(getBrFlrOulnInfo) — 필지별로 한 번 받아 건물(관리번호)별로 나눔 */
+const flrCache = new Map();
+async function fetchFlr(pnu){
+  if(flrCache.has(pnu)) return flrCache.get(pnu);
+  const pr = (async () => { if(!cfg.bldKey) return null; try{ const all = []; for(let pg = 1; pg <= 5; pg++){ const { items, total } = await bldApi('getBrFlrOulnInfo', Object.assign(pnuParams(pnu), { numOfRows: '100', pageNo: String(pg) }), 15000); all.push(...items); if(all.length >= total || !items.length) break; } return all; }catch(e){ log('층별개요 실패 ' + pnu + ': ' + e.message); return null; } })();
+  flrCache.set(pnu, pr); const v = await pr; flrCache.set(pnu, v); return v;
+}
+function flrFor(pnu, b, nBld){
+  const v = flrCache.get(pnu); if(!v || v instanceof Promise) return null;
+  const mine = b.pk ? v.filter(x => x.mgmBldrgstPk === b.pk) : [];
+  const rows = mine.length ? mine : nBld === 1 ? v : v.filter(x => b.name && [x.bldNm, x.dongNm].filter(Boolean).join(' ').trim() === b.name);
+  const ord = x => (/지하/.test(x.flrGbCdNm || '') || String(x.flrGbCd) === '10' ? -1 : 1) * (Number(x.flrNo) || 0);
+  return rows.slice().sort((a, c) => ord(a) - ord(c));
 }
 /* 건물 탭 위쪽: 판정에 쓰는 건물 (KGEOP 우선) */
 function bldPrimaryHtml(r){
@@ -2758,12 +2790,75 @@ function bldPrimaryHtml(r){
   if(kb && kb.length) return kb.map((b, i) => bldCardHtml(bldNorm(b, 'kg'), { open: kb.length === 1 && i === 0 })).join('');
   let h = '';
   if(k) h += '<div class="bc-none">KGEOP: 이 필지에 등록된 건물 없음</div>';
-  else h += `<div class="bc-warn">${kgErrOf(r) ? `KGEOP 조회 실패(${esc(kgErrOf(r).err)})` : 'KGEOP 미확인'} — 아래는 건축물대장 자료입니다. ${kgLink ? '<b>자동 조회 중…</b>' : ''}<div class="kgget"><button data-kgone="script">🔗 KGEOP에서 가져오기</button><button data-kgone="paste">📋 결과 반영</button></div></div>`;
+  else if(!(r.bld || []).length && !(r.bldAtch || []).length) h += `<div class="bc-none">건축물대장에 등록된 건물 없음${kgErrOf(r) ? ' · KGEOP 조회 실패' : ''}</div>`;
   if(!k){
-    (r.bld || []).forEach(b => { h += bldCardHtml(bldNorm(b, 'reg')); });
-    (r.bldAtch || []).forEach(x => (x.blds || []).forEach(b => { h += bldCardHtml(bldNorm(b, 'atch'), { note: '대표 지번 ' + x.jibun }); }));
+    const card = (b, pnu, n, src, note) => { const f = flrFor(pnu, b, n); const bb = Object.assign({}, b, f ? { flr: f } : {}); return bldCardHtml(bldNorm(bb, src), { note, flrLoading: !f && cfg.bldKey && !(flrCache.get(pnu) === null) }); };
+    (r.bld || []).forEach(b => { h += card(b, r.pnu, r.bld.length, 'reg'); });
+    (r.bldAtch || []).forEach(x => (x.blds || []).forEach(b => { h += card(b, x.main, (x.blds || []).length, 'atch', '대표 지번 ' + x.jibun); }));
   }
   return h;
+}
+/* ===== v43: 건물 요약 — 무허가(미등재) 의심 · 주거/영업 구분 · 실제 세대(가구·호)수 =====
+   도시가스 공급 검토 1차 분류(공급규정 정식 판정은 별도). 용도는 층별 용도 > 주용도 순으로 봄 */
+const USE_CAT = [
+  ['res', '주거', '🏠', /단독주택|다가구|다중주택|공관|공동주택|아파트|연립|다세대|기숙사|노인복지주택|주택/, '주택용'],
+  ['biz', '영업', '🏪', /근린생활|판매|숙박|음식|소매|휴게|제과|미용|세탁|위락|목욕|체육|운동|점포|상가|영업/, '일반용'],
+  ['off', '업무·공공', '🏢', /업무|사무|교육|연구|의료|노유자|종교|문화|집회|공공|방송|교정|군사|오피스텔/, '업무난방·일반용'],
+  ['ind', '공장', '🏭', /공장|위험물|제조/, '산업용'],
+  ['etc', '창고·기타', '📦', /창고|축사|동물|식물|자동차관련|분뇨|쓰레기|묘지|발전|주차|농업|퇴비|버섯/, '—']
+];
+function useCatOf(t){ t = String(t || ''); for(const c of USE_CAT) if(c[3].test(t)) return c; return null; }
+function bldUse(r){
+  if(!r) return null;
+  const key = [KGV, (r.bld || []).length, (r.bldAtch || []).length, (r.bOwn || []).length, flrCache.size].join('|');
+  if(r._bu && r._buK === key) return r._bu;
+  const kb = kgBlds(r), list = [];
+  const put = (b, src, flr) => { const rows = flrNorm(flr || b.flr), uses = rows.length ? rows.map(f => f.use) : [b.use || b.purps || ''], raw = b.raw || {};
+    list.push({ src, name: b.name || '', main: b.main || b.kind || '', use: b.use || b.purps || '', uses, hh: Number(b.hhld ?? raw.hhldCnt) || 0, fm: Number(b.fmly ?? raw.fmlyCnt) || 0, ho: Number(b.ho ?? raw.hoCnt) || 0, arch: Number(b.archArea || b.barea) || 0, apr: String(b.useApr || '').trim(), atch: /부속/.test(b.main || b.kind || '') }); };
+  if(kb && kb.length) kb.forEach(b => put(b, 'kg'));
+  else { (r.bld || []).forEach(b => put(b, 'reg', flrFor(r.pnu, b, r.bld.length))); (r.bldAtch || []).forEach(x => (x.blds || []).forEach(b => put(b, 'atch', flrFor(x.main, b, (x.blds || []).length)))); }
+  const cats = new Map(); list.forEach(b => b.uses.forEach(u => { const c = useCatOf(u); if(c) cats.set(c[0], c); }));
+  const hh = list.reduce((a, b) => a + b.hh, 0), fm = list.reduce((a, b) => a + b.fm, 0), ho = list.reduce((a, b) => a + b.ho, 0);
+  const mainUse = (list.find(b => !b.atch) || list[0] || {}).use || '';
+  /* 무허가(미등재) 의심 */
+  const onP = (r.bOwn || []).filter(x => x.rel && (x.rel.inside || x.rel.ov >= 1)), flags = [];
+  const nReg = list.length, mapA = onP.reduce((a, x) => a + (x.rel.inside ? (x.area || 0) : (x.rel.ov || 0)), 0), regA = list.reduce((a, b) => a + b.arch, 0);
+  const regKnown = !!kb || r.bld != null;
+  if(onP.length && regKnown && !nReg) flags.push(['hi', `무허가(미등재) 의심 — 지도에 건물 ${onP.length}동, 대장 없음`]);
+  else if(onP.length > nReg && nReg) flags.push(['mid', `지도 건물 ${onP.length}동 > 대장 ${nReg}동 — 일부 미등재 의심`]);
+  if(nReg && regA > 0 && mapA > regA * 1.3 + 10) flags.push(['mid', `지도상 바닥 ${fmtM2(mapA)}㎡ > 대장 건축면적 ${fmtM2(regA)}㎡ — 증축 의심`]);
+  if(nReg && !onP.length && r.bnear) flags.push(['low', '지도엔 건물 없음 — 철거·멸실 여부 확인']);
+  if(list.some(b => !b.atch && !b.apr && b.src !== 'kg')) flags.push(['low', '사용승인일 없음']);
+  { const pl = (r.pms && r.pms.list) || []; if(pl.some(x => x.kind === 'tmp')) flags.push(['low', '가설건축물']); if(pl.some(x => x.kind === 'demol')) flags.push(['low', '철거 신고']); }
+  const cs = [...cats.values()].sort((a, b) => USE_CAT.indexOf(a) - USE_CAT.indexOf(b));
+  const unit = /다가구|단독/.test(mainUse) && fm ? `${fm}가구` : hh ? `${hh}세대` : fm ? `${fm}가구` : ho ? `${ho}호` : '';
+  const out = { n: nReg, map: onP.length, cats: cs, mainUse, hh, fm, ho, unit, flags, list,
+    label: !nReg ? (onP.length ? '' : '건물 없음') : cs.length ? cs.map(c => c[2] + ' ' + c[1]).join(' + ') + (cs.length > 1 ? ' (혼재)' : '') : '용도 미상',
+    supply: cs.map(c => c[4]).filter(x => x !== '—').filter((x, i, a) => a.indexOf(x) === i).join(' + ') };
+  r._bu = out; r._buK = key; return out;
+}
+function bldUseCell(r){
+  const u = bldUse(r); if(!u) return '';
+  const fl = u.flags.filter(f => f[0] !== 'low');
+  return (u.label ? `<div class="bu"><b>${esc(u.label)}</b>${u.unit ? ` <span class="bu-u">${esc(u.unit)}</span>` : ''}</div>${u.mainUse && u.n ? `<div class="small">${esc(u.mainUse)}${u.n > 1 ? ` 외 ${u.n - 1}동` : ''}</div>` : ''}` : '')
+    + fl.map(f => `<div><span class="bu-f ${f[0]}" title="${esc(f[1])}">⚠ ${esc(f[1].split(' — ')[0])}</span></div>`).join('');
+}
+function bldUseBox(r){
+  const u = bldUse(r); if(!u) return '';
+  const rows = [];
+  rows.push(['용도', u.label ? esc(u.label) + (u.mainUse ? ` <span class="small">— 주용도 ${esc(u.mainUse)}</span>` : '') : '<span class="small">대장 건물 없음</span>']);
+  if(u.n) rows.push(['세대·가구·호', `${u.hh}세대 · ${u.fm}가구 · ${u.ho}호`]);
+  if(u.supply) rows.push(['공급 용도(1차)', esc(u.supply) + ' <span class="small">— 실사용·가스 요청에 따라 달라짐</span>']);
+  rows.push(['무허가·변동', u.flags.length ? u.flags.map(f => `<div class="bu-f ${f[0]}">⚠ ${esc(f[1])}</div>`).join('') : (u.n ? '<span style="color:#2b8a3e">대장과 지도 건물이 맞음</span>' : u.map ? '' : '<span class="small">건물 없음</span>')]);
+  return `<table class="dkv bu-box"><tbody>${rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table>`;
+}
+/* 노선 주변 필지 — 노선(본선·가지·인입관) 양옆 N m 안의 필지와 건물을 한 번에 (수요가 후보 살피기) */
+async function nearRouteQuery(m){
+  if(!isLine() || pts.length < 2){ toast('노선을 먼저 열어 주세요.', 5000); return; }
+  m = Math.max(5, Math.min(150, Number(m) || Number(LS.get('nearRouteM', '30')) || 30)); LS.set('nearRouteM', String(m));
+  let poly = null; try{ poly = unionAll(allLines().map(o => turf.buffer(o.line, m, { units: 'meters', steps: 6 }))); }catch(e){}
+  if(!poly){ toast('범위를 만들지 못했습니다.', 5000); return; }
+  dragQuery(poly, { bld: true, title: `🏘 노선 주변 ${m}m 필지·건물`, near: m });
 }
 /* 토지 탭: 쓰는 값만 한 줄씩 (출처 표시), 자료 비교는 접어 둠 */
 function landCompact(r, roadHtml){
@@ -3741,13 +3836,34 @@ function openCalc(init){
   if(init != null && init !== '') el._calcSet(init); else setTimeout(() => { const i = el.querySelector('.calc-in'); if(i) i.focus(); }, 50);
 }
 /* ---- ⬚ 끌어서 영역 안 필지 보기 (노선·조회 결과와 별개) ---- */
-let dqMode = false, dqList = [], dqSeq = 0, dqLastT = 0, dqJm = null; const dqLayer = L.layerGroup().addTo(map);
+let dqMode = false, dqList = [], dqSeq = 0, dqLastT = 0, dqJm = null, dqOpt = {}, dqCat = null; const dqLayer = L.layerGroup().addTo(map);
 map.boxZoom.disable();
-function dqSetMode(on){ dqMode = on; $('#btnDragQ').classList.toggle('on', on); document.body.classList.toggle('dqmode', on); if(on){ if(fm) fmStop(); status('⬚ 지도에서 끌어 네모를 그리면 그 안의 필지를 보여 줍니다 · Shift+끌기로도 됨 · Esc로 끝'); } }
+function dqShape(){ return LS.get('dqShape', 'rect') === 'free' ? 'free' : 'rect'; }
+function dqSetMode(on){ dqMode = on; $('#btnDragQ').classList.toggle('on', on); document.body.classList.toggle('dqmode', on);
+  let bar = byId('dqBar');
+  if(on){ if(fm) fmStop();
+    if(!bar){ bar = document.createElement('div'); bar.id = 'dqBar'; $('#mapWrap').appendChild(bar); }
+    const draw = () => { bar.innerHTML = `<b>⬚ 영역 필지</b> <button data-s="rect" class="${dqShape() === 'rect' ? 'on' : ''}">▭ 네모</button><button data-s="free" class="${dqShape() === 'free' ? 'on' : ''}">✎ 자유형</button> <span class="small">${dqShape() === 'free' ? '누른 채로 둘레를 따라 그리고 놓으면 끝' : '끌어서 네모'} · Esc 끝</span><button data-s="x" title="끝내기">✕</button>`;
+      bar.querySelectorAll('[data-s]').forEach(b => b.onclick = e => { e.stopPropagation(); if(b.dataset.s === 'x'){ dqSetMode(false); return; } LS.set('dqShape', b.dataset.s); draw(); }); };
+    draw(); bar.style.display = 'flex';
+    status(`⬚ 지도에서 ${dqShape() === 'free' ? '누른 채로 영역 둘레를 따라 그리면' : '끌어 네모를 그리면'} 그 안의 필지를 보여 줍니다 · Shift+끌기 = 네모 · Esc로 끝`);
+  } else if(bar) bar.style.display = 'none';
+}
 map.getContainer().addEventListener('mousedown', e => {
   if(e.button !== 0 || !(dqMode || e.shiftKey) || drawing || brDraw || measuring || fm) return;
   if(e.target.closest && e.target.closest('.leaflet-marker-icon, .leaflet-control, #routeEd, #fmPanel, #rvF, #review, .fpanel')) return;
   e.preventDefault(); e.stopPropagation(); map.dragging.disable();
+  if(dqMode && !e.shiftKey && dqShape() === 'free'){
+    const ll = [map.mouseEventToLatLng(e)], lp = [map.mouseEventToContainerPoint(e)], ln = L.polyline(ll, { color: '#0b7285', weight: 2.5, dashArray: '6,4', interactive: false }).addTo(map);
+    const mv = ev => { const pt = map.mouseEventToContainerPoint(ev); if(pt.distanceTo(lp[lp.length - 1]) < 5) return; lp.push(pt); ll.push(map.mouseEventToLatLng(ev)); ln.setLatLngs(ll.concat([ll[0]])); };
+    const up = () => { document.removeEventListener('mousemove', mv, true); document.removeEventListener('mouseup', up, true); map.dragging.enable(); map.removeLayer(ln); dqLastT = Date.now();
+      if(ll.length < 4) return;
+      let poly = null; try{ const ring = ll.map(q => [q.lng, q.lat]); ring.push(ring[0]); poly = turf.polygon([ring]); poly = turf.simplify(poly, { tolerance: 0.000003, highQuality: false });
+        const parts = turf.unkinkPolygon(poly).features; if(parts.length > 1) poly = unionAll(parts) || parts.sort((a2, b2) => turf.area(b2) - turf.area(a2))[0]; }catch(err){ poly = null; }
+      if(!poly || turf.area(poly) < 20) return; dragQuery(poly); };
+    document.addEventListener('mousemove', mv, true); document.addEventListener('mouseup', up, true);
+    return;
+  }
   const a = map.mouseEventToLatLng(e), rect = L.rectangle([a, a], { color: '#0b7285', weight: 2, dashArray: '6,4', fillColor: '#3bc9db', fillOpacity: .1, interactive: false }).addTo(map);
   const tip = byId('lenTip');
   const mv = ev => { const b = L.latLngBounds(a, map.mouseEventToLatLng(ev)); rect.setBounds(b); if(tip){ const wm = map.distance(b.getSouthWest(), b.getSouthEast()), hm = map.distance(b.getSouthWest(), b.getNorthWest()); tip.textContent = `${fmtM(wm)} × ${fmtM(hm)} · ${fmtM2(wm * hm)}㎡`; const pt = map.mouseEventToContainerPoint(ev); tip.style.left = (pt.x + 14) + 'px'; tip.style.top = (pt.y + 14) + 'px'; tip.style.display = 'block'; } };
@@ -3755,15 +3871,17 @@ map.getContainer().addEventListener('mousedown', e => {
     if(map.latLngToContainerPoint(b.getNorthEast()).distanceTo(map.latLngToContainerPoint(b.getSouthWest())) < 14) return; dragQuery(b); };
   document.addEventListener('mousemove', mv, true); document.addEventListener('mouseup', up, true);
 }, true);
-async function dragQuery(b){
+async function dragQuery(b, opt){ opt = opt || {}; dqOpt = opt;
   if(!cfg.key){ openSettings(); return; }
-  const bb = [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()], poly = turf.bboxPolygon(bb), areaM = turf.area(poly);
+  /* b: 지도 네모(LatLngBounds) 또는 자유형 다각형(GeoJSON) */
+  const isPoly = !!(b && (b.type === 'Feature' || b.geometry));
+  const poly = isPoly ? b : turf.bboxPolygon([b.getWest(), b.getSouth(), b.getEast(), b.getNorth()]), bb = turf.bbox(poly), areaM = turf.area(poly);
   if(areaM > 600000){ toast(`너무 넓습니다 (${fmtM2(areaM / 1e6)}㎢) — 0.6㎢ 안으로 끌어 주세요.`, 7000); return; }
-  const seq = ++dqSeq; dqLayer.clearLayers(); dqList = []; dqJm = null;
-  L.rectangle(b, { color: '#0b7285', weight: 2, dashArray: '6,4', fill: false, interactive: false }).addTo(dqLayer);
+  const seq = ++dqSeq; dqLayer.clearLayers(); dqList = []; dqJm = null; dqCat = null;
+  L.geoJSON(poly, { style: { color: '#0b7285', weight: 2, dashArray: '6,4', fill: false }, interactive: false }).addTo(dqLayer);
   openDq(); renderDq('필지 경계 가져오는 중…'); status('⬚ 영역 안 필지 경계 조회 중…');
   const by = new Map();
-  try{ await pool(areaM > 40000 ? gridBoxes(poly) : [bb], 2, async x => { (await getFeatures('LP_PA_CBND_BUBUN', x)).forEach(f => { const k = f.properties && f.properties.pnu; if(k && !by.has(k)) by.set(k, f); }); }); }
+  try{ await pool(areaM > 40000 || isPoly ? gridBoxes(poly) : [bb], 2, async x => { (await getFeatures('LP_PA_CBND_BUBUN', x)).forEach(f => { const k = f.properties && f.properties.pnu; if(k && !by.has(k)) by.set(k, f); }); }); }
   catch(e){ renderDq('경계 조회 실패: ' + e.message); return; }
   if(seq !== dqSeq) return;
   dqList = [...by.values()].map(f => { let inA = 0; try{ const g = turf.intersect(turf.featureCollection([f, poly])); inA = g ? turf.area(g) : 0; }catch(e){ inA = turf.booleanIntersects(f, poly) ? 1 : 0; } const pr = f.properties, c = labelPoint(f);
@@ -3776,20 +3894,40 @@ async function dragQuery(b){
   status(`⬚ 영역 안 필지 ${dqList.length}개 — 소유·면적 조회 중…`);
   await pool(dqList.slice(0, N), 3, fetchOne, (d, n) => { if(seq !== dqSeq) return; status(`⬚ 영역 안 필지 소유·면적 조회 중… ${d}/${n}`); if(d % 8 === 0 || d === n){ drawDq(); renderDq(); } });
   if(seq !== dqSeq) return; drawDq(); renderDq();
-  status(`⬚ 영역 안 필지 ${dqList.length}개${dqList.length > N ? ` (소유 정보는 앞 ${N}개만)` : ''} — 목록에서 누르면 상세를 봅니다.`);
+  if(opt.bld){
+    /* 건물: 지도(도로명주소 건물) → 대장 표제부 → 층별개요 */
+    status('🏘 건물 위치 확인 중…');
+    try{ const bm = new Map(); await pool(gridBoxes(poly), 2, async x => { (await getFeatures('LT_C_SPBD', x, 5)).forEach(f => { if(!f.geometry || !/Polygon/.test(f.geometry.type)) return; const id = (f.properties && (f.properties.bd_mgt_sn || f.properties.bul_man_no)) || JSON.stringify(f.geometry).slice(0, 80); bm.set(id, f); }); });
+      const blds = [...bm.values()]; dqList.forEach(r => { r.bnear = bldNear(r, blds); bldClassify(r); }); }catch(e){ log('주변 건물 조회 실패: ' + e.message); }
+    if(seq !== dqSeq) return; renderDq();
+    if(cfg.bldKey){
+      const tg = dqList.filter(r => (r.bOwn || []).length || buildable(r)).slice(0, 200);
+      await pool(tg, 4, async r => { try{ await fetchBld(r); }catch(e){} }, (d, n) => { if(seq !== dqSeq) return; status(`🏘 건축물대장 ${d}/${n}…`); if(d % 10 === 0) renderDq(); });
+      if(seq !== dqSeq) return;
+      try{ await fetchAtch(dqList); }catch(e){}
+      const fl = dqList.filter(r => (r.bld || []).length).slice(0, 80);
+      await pool(fl, 4, r => fetchFlr(r.pnu), (d, n) => { if(seq !== dqSeq) return; status(`🏘 층별 용도 ${d}/${n}…`); });
+    } else toast('건축물대장 키가 없어 건물 용도·세대수는 비어 있습니다 — ⚙ 설정에서 넣어 주세요.', 8000);
+    if(seq !== dqSeq) return; drawDq(); renderDq();
+    const us = dqList.map(bldUse);
+    status(`${opt.title || '영역'} — 필지 ${dqList.length} · 건물 있는 필지 ${us.filter(u => u.n).length} · 주거 ${us.filter(u => u.cats.some(c => c[0] === 'res')).length} · 영업 ${us.filter(u => u.cats.some(c => c[0] === 'biz')).length} · 무허가 의심 ${us.filter(u => u.flags.some(f => f[0] === 'hi')).length}`);
+  }
+  if(!opt.bld) status(`⬚ 영역 안 필지 ${dqList.length}개${dqList.length > N ? ` (소유 정보는 앞 ${N}개만)` : ''} — 목록에서 누르면 상세를 봅니다.`);
 }
 function drawDq(){
   dqLayer.eachLayer(l => { if(l._dqp) dqLayer.removeLayer(l); });
-  dqList.forEach(r => { if(dqJm && jimokName(r) !== dqJm) return; const lyr = L.geoJSON(r.feature, { style: { color: COLORS[r.ownerClass] || '#868e96', weight: 1.5, fillColor: COLORS[r.ownerClass] || '#868e96', fillOpacity: .22 } });
+  dqList.forEach(r => { if(dqJm && jimokName(r) !== dqJm) return; if(dqCat && !DQ_CAT[dqCat](bldUse(r))) return; const lyr = L.geoJSON(r.feature, { style: { color: COLORS[r.ownerClass] || '#868e96', weight: 1.5, fillColor: COLORS[r.ownerClass] || '#868e96', fillOpacity: .22 } });
     lyr._dqp = true; lyr.on('click', e => { L.DomEvent.stop(e); dqPick(r); }).bindTooltip(`${esc(riJibun(r.addr, r.jibun))} ${esc(jimokName(r))} · ${esc(ownerText(r) || '-')}`, { sticky: true }); lyr.addTo(dqLayer); });
 }
 function dqPick(r){ const c = r.center; dqLastT = Date.now(); singlePnu = null; if(c) showSingleParcel(L.latLng(c[1], c[0])); const el = byId('dqPanel'); if(el) el.querySelectorAll('tr[data-dq]').forEach(tr => tr.classList.toggle('on', tr.dataset.dq === r.pnu)); }
-function dqRows(){ return dqList.filter(r => !dqJm || jimokName(r) === dqJm); }
-function dqTsv(){ return ['순번\t소재지\t지번\t지목\t면적(㎡)\t영역 안(㎡)\t소유구분\t메모'].concat(dqRows().map(r => [r.no, areaLabel(r.addr), jibunNo(r.jibun), jimokName(r), r.area || '', Math.round(r.inBox * 10) / 10, ownerText(r), (memoOf(r.pnu) || {}).text || ''].join('\t'))).join('\n'); }
+const DQ_CAT = { res: u => u.cats.some(c => c[0] === 'res'), biz: u => u.cats.some(c => c[0] === 'biz'), off: u => u.cats.some(c => c[0] === 'off'), ind: u => u.cats.some(c => c[0] === 'ind'), etc: u => u.cats.some(c => c[0] === 'etc'), unl: u => u.flags.some(f => f[0] === 'hi' || f[0] === 'mid'), none: u => !u.n && !u.map };
+function dqRows(){ return dqList.filter(r => (!dqJm || jimokName(r) === dqJm) && (!dqCat || DQ_CAT[dqCat](bldUse(r)))); }
+function dqTsv(){ return ['순번\t소재지\t지번\t지목\t면적(㎡)\t영역 안(㎡)\t소유구분' + (dqOpt.bld ? '\t건물 용도\t주용도\t세대\t가구\t호\t무허가·변동' : '') + '\t메모'].concat(dqRows().map(r => { const u = dqOpt.bld ? bldUse(r) : null; return [r.no, areaLabel(r.addr), jibunNo(r.jibun), jimokName(r), r.area || '', Math.round(r.inBox * 10) / 10, ownerText(r)].concat(u ? [u.label, u.mainUse, u.hh, u.fm, u.ho, u.flags.map(f => f[1]).join(' / ')] : []).concat([(memoOf(r.pnu) || {}).text || '']).join('\t'); })).join('\n'); }
 function openDq(){
   const el = fpanel('dqPanel', '⬚ 영역 안 필지', 560, [80, 120]);
   el.querySelector('[data-fx]').onclick = () => { el.style.display = 'none'; dqSeq++; dqLayer.clearLayers(); dqList = []; };
-  el.querySelector('.fbtn').innerHTML = '<button data-q="copy" title="표를 복사해 엑셀에 붙여넣기">📋 표 복사</button><button data-q="again" title="다른 곳을 끌어서 다시 보기">⬚ 다시 끌기</button>';
+  el.querySelector('.fbtn').innerHTML = (dqOpt.near ? `<select data-q="nm" title="노선에서 양옆 몇 m">${[15, 30, 50, 80, 100].map(v => `<option value="${v}"${v === dqOpt.near ? ' selected' : ''}>양옆 ${v}m</option>`).join('')}</select>` : '') + '<button data-q="copy" title="표를 복사해 엑셀에 붙여넣기">📋 표 복사</button><button data-q="again" title="다른 곳을 끌어서 다시 보기">⬚ 다시 끌기</button>';
+  { const nm = el.querySelector('[data-q=nm]'); if(nm) nm.onchange = () => nearRouteQuery(nm.value); }
   el.querySelector('[data-q=copy]').onclick = async () => toast(await copyText(dqTsv()) ? '표를 복사했습니다. 엑셀에 붙여넣으세요.' : '복사하지 못했습니다.', 4000);
   el.querySelector('[data-q=again]').onclick = () => dqSetMode(true);
 }
@@ -3799,9 +3937,13 @@ function renderDq(msg){
   const L0 = dqList, rows = dqRows(), cnt = k => L0.filter(r => r.ownerClass === k).length, jm = new Map(); L0.forEach(r => { const k = jimokName(r); jm.set(k, (jm.get(k) || 0) + 1); });
   const sumA = L0.reduce((a, r) => a + (Number(r.area) || r.parcelArea || 0), 0);
   fb.innerHTML = `<div class="dq-sum"><b>필지 ${L0.length}개</b> · 면적 합 ${fmtM2(sumA)}㎡ (${fmtM2(sumA / PYEONG)}평) · <span style="color:#c92a2a">사유지 ${L0.filter(isPrivate).length}</span> (개인 ${cnt('private')} · 법인 등 ${cnt('corp')}) · 국공유 ${cnt('public')}${cnt('unknown') ? ` · 미확인 ${cnt('unknown')}` : ''}</div>
+    ${dqOpt.bld ? (() => { const us = L0.map(bldUse), n = k => us.filter(DQ_CAT[k]).length, hh = us.reduce((a, u) => a + (u.cats.some(c => c[0] === 'res') ? (u.hh || u.fm || (u.n ? 1 : 0)) : 0), 0);
+      return `<div class="dq-bu"><b>건물</b> 있는 필지 ${us.filter(u => u.n || u.map).length} · 주거 세대(가구) 합 약 <b>${hh}</b> ${[['res', '🏠 주거'], ['biz', '🏪 영업'], ['off', '🏢 업무·공공'], ['ind', '🏭 공장'], ['etc', '📦 창고·기타'], ['unl', '⚠ 무허가 의심'], ['none', '건물 없음']].filter(([k]) => n(k)).map(([k, t]) => `<button data-cat="${k}" class="${dqCat === k ? 'on' : ''}">${t} ${n(k)}</button>`).join('')}</div>`; })() : ''}
     <div class="dq-jm"><button data-jm="" class="${dqJm ? '' : 'on'}">전체</button>${[...jm.entries()].sort((a, b) => b[1] - a[1]).map(([k, n]) => `<button data-jm="${esc(k)}" class="${dqJm === k ? 'on' : ''}">${esc(k)} ${n}</button>`).join('')}</div>
-    <table class="dq-t"><tr><th>#</th><th>지번</th><th>지목</th><th>면적㎡</th><th title="네모 안에 든 넓이">안쪽㎡</th><th>소유</th><th>📝</th></tr>${rows.map(r => `<tr data-dq="${r.pnu}" class="click"><td>${r.no}</td><td><div class="small">${esc(areaLabel(r.addr))}</div><b>${esc(jibunNo(r.jibun))}</b></td><td>${esc(jimokName(r))}</td><td style="text-align:right">${r.area ? fmtM2(r.area) : (r.ownerClass !== 'unknown' || r.ownerFail || r.charFail) ? `<span class="small" title="대장 면적이 없어 지적도로 계산한 값">${fmtM2(r.parcelArea)}</span>` : '<span class="small">…</span>'}</td><td style="text-align:right">${fmtM2(r.inBox)}</td><td style="color:${COLORS[r.ownerClass]}">${esc(ownerText(r) || (r.ownerFail ? '실패' : '…'))}</td><td>${memoHas(r.pnu) ? '📝' : ''}</td></tr>`).join('')}</table>`;
+    <table class="dq-t"><tr><th>#</th><th>지번</th><th>지목</th><th>면적㎡</th><th title="네모 안에 든 넓이">안쪽㎡</th><th>소유</th>${dqOpt.bld ? '<th>건물 (용도 · 세대)</th>' : ''}<th>📝</th></tr>${rows.map(r => `<tr data-dq="${r.pnu}" class="click"><td>${r.no}</td><td><div class="small">${esc(areaLabel(r.addr))}</div><b>${esc(jibunNo(r.jibun))}</b></td><td>${esc(jimokName(r))}</td><td style="text-align:right">${r.area ? fmtM2(r.area) : (r.ownerClass !== 'unknown' || r.ownerFail || r.charFail) ? `<span class="small" title="대장 면적이 없어 지적도로 계산한 값">${fmtM2(r.parcelArea)}</span>` : '<span class="small">…</span>'}</td><td style="text-align:right">${fmtM2(r.inBox)}</td><td style="color:${COLORS[r.ownerClass]}">${esc(ownerText(r) || (r.ownerFail ? '실패' : '…'))}</td>${dqOpt.bld ? `<td>${bldUseCell(r) || '<span class="small" style="color:#adb5bd">-</span>'}</td>` : ''}<td>${memoHas(r.pnu) ? '📝' : ''}</td></tr>`).join('')}</table>`;
   fb.querySelectorAll('[data-jm]').forEach(b => b.onclick = () => { dqJm = b.dataset.jm || null; drawDq(); renderDq(); });
+  fb.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { dqCat = dqCat === b.dataset.cat ? null : b.dataset.cat; drawDq(); renderDq(); });
+  { const h = el.querySelector('.fh b'); if(h) h.textContent = dqOpt.title || '⬚ 영역 안 필지'; }
   fb.querySelectorAll('tr[data-dq]').forEach(tr => tr.onclick = () => { const r = dqList.find(x => x.pnu === tr.dataset.dq); if(r) dqPick(r); });
 }
 /* ---- 📝 메모 모아보기 (공통 메모 + 모든 노선의 필지 메모) ---- */
@@ -5790,7 +5932,7 @@ function bldJudge0(r){
   else if(own.length){ o.k = 'warn'; o.t = '대장 없는 건물'; o.sub = '미등재 가능성'; }
   return o;
 }
-function bldCell(r){ const j = bldJudge(r); return `<span class="bj bj-${j.k}">${esc(j.t)}</span>${j.sub ? `<div class="small">${esc(j.sub)}</div>` : ''}${j.oth ? `<div class="small bj-oth">${esc(j.oth)}</div>` : ''}${j.away ? '<div class="small bj-oth">지적 어긋남</div>' : ''}`; }
+function bldCell(r){ const j = bldJudge(r); const bu = bldUse(r); if(bu && (bu.n || bu.flags.length)) return bldUseCell(r); return `<span class="bj bj-${j.k}">${esc(j.t)}</span>${j.sub ? `<div class="small">${esc(j.sub)}</div>` : ''}${j.oth ? `<div class="small bj-oth">${esc(j.oth)}</div>` : ''}${j.away ? '<div class="small bj-oth">지적 어긋남</div>' : ''}`; }
 async function bldFollow(r){
   // 대장이 없는데 이 지번 건물이 있을 때만: 같은 본번 대장 + 인허가
   if(!cfg.bldKey || !r.bld || r.bld.length || !(r.buildings || []).length) return;
@@ -6065,15 +6207,15 @@ function renderTable(){
     <tr data-pnu="${esc(r.pnu)}" class="${r.pnu === selected ? 'sel' : ''}">
       <td>${r.no}${r.isNew ? '<span class="badge-new">신규</span>' : ''}${memoHas(r.pnu) ? '<div class="memo-dot" title="현장 메모 있음">📝</div>' : ''}</td>
       <td class="vdtd">${vdCell(r)}</td>
-      <td style="white-space:nowrap"><div class="small jb-loc">${esc(shortAddr(r.addr))}</div><b class="jb-no">${esc(jibunNo(r.jibun))}</b></td>
-      <td>${esc(r.jimok)}${permitOf(r) ? `<div class="perm-tag" title="점용·횡단 허가 검토 대상">${esc(permitOf(r).doc)}</div>` : ''}</td>
-      <td class="num">${r.area ? fmtM2(r.area) : ''}</td>
+      <td style="white-space:nowrap"><div class="small jb-loc">${esc(shortAddr(r.addr))}</div><b class="jb-no">${esc(jibunNo(r.jibun))}</b><span class="jm-in">${esc(r.jimok || '')}${r.area ? ' · ' + fmtM2(r.area) + '㎡' : ''}</span></td>
+      <td class="c-jm">${esc(r.jimok)}${permitOf(r) ? `<div class="perm-tag" title="점용·횡단 허가 검토 대상">${esc(permitOf(r).doc)}</div>` : ''}</td>
+      <td class="num c-ar">${r.area ? fmtM2(r.area) : ''}</td>
       <td class="own ${r.ownerClass}">${esc(r.owner || '…')}${r._kgSet ? '<span class="kg-dot" title="KGEOP 기준">K</span>' : ''}${kgDiffTag(r, '소유')}${r.org ? `<div class="small org">${esc(r.org)}</div>` : ''}${roadUseFlags(r).map(([t, c]) => `<div><span class="flag ${c}" title="${t === '현황도로 점유' ? '지목은 도로가 아닌데 실제 도로 면에 걸림' : '지목은 도로인데 실제 도로 면과 거의 안 겹침(지적선과 현황 도로가 어긋남)'}">${esc(t)}</span></div>`).join('')}</td>
-      <td style="white-space:nowrap">${esc(fmtDate(r.ownChangeDate))}${r.ownChange ? `<div class="small">${esc(r.ownChange)}</div>` : ''}</td>
-      <td class="num">${esc(r.share)}</td>
+      <td class="c-chg" style="white-space:nowrap">${esc(fmtDate(r.ownChangeDate))}${r.ownChange ? `<div class="small">${esc(r.ownChange)}</div>` : ''}</td>
+      <td class="num c-sh">${esc(r.share)}</td>
       <td class="${isRoadIn(r) ? 'road-in' : ''}"><b>${esc(roadStatus(r))}</b>${(roadEntries(r).length || r.roadArea > 0.5) ? `<details class="rd"><summary>▸ 상세${roadEntries(r).length ? ' ' + roadEntries(r).length + '건' : ''}</summary>${roadEntries(r).length ? '<div class="small">' + esc(roadEntries(r).map(x => x.name + (x.cnflc ? ' · ' + x.cnflc : '')).join(', ')) + '</div>' : ''}${r.roadArea > 0.5 ? `<div class="small">지도상 계획도로 ${r.roadArea.toFixed(1)}㎡${r.parcelArea ? ` (${Math.min(100, Math.round(r.roadArea / r.parcelArea * 100))}%)` : ''}</div>` : ''}</details>` : ''}</td>
-      <td class="num">${metricText(r)}</td>
-      <td>${bldCell(r)}${bldFlags(r).map(([t, c]) => `<span class="flag ${c}">${esc(t)}</span>`).join('')}</td>
+      <td class="num c-mt">${metricText(r)}</td>
+      <td>${bldCell(r)}${bldFlags(r).map(([t, c]) => `<span class="flag ${c}${/경과|조적/.test(t) ? ' f-lo' : ''}">${esc(t)}</span>`).join('')}</td>
       <td><div class="rv"><button data-rv="naver" title="네이버 로드뷰">N</button><button data-rv="kakao" title="카카오 로드뷰">K</button><button data-eum="1" title="토지이음에서 이 필지 토지이용계획 열기 (지번은 클립보드에도 복사됨)" style="color:#0b7285;border-color:#99e9f2">이음</button></div></td>
     </tr>`).join('');
   // 요약
@@ -6107,12 +6249,18 @@ function renderTable(){
      .concat(results.some(r => (r.bld || []).some(b => /집합/.test(b.kind))) ? [['집합건물', results.filter(r => (r.bld || []).some(b => /집합/.test(b.kind))).length, 'coll']] : [])
      .concat(isLine() && roadInLen != null ? [['노선 중 계획도로 내', fmtLen(roadInLen), 'roadIn'], ['계획도로 밖', fmtLen(Math.max(0, totalLength() - roadInLen)), 'roadOut']] : [])
      .concat(!isLine() && roadInArea != null && shapeGeom ? [['도형 중 계획도로', fmtM2(roadInArea) + '㎡', 'roadIn'], ['계획도로 밖', fmtM2(Math.max(0, turf.area(shapeGeom) - roadInArea)) + '㎡', 'roadOut']] : []));
+    const KEYC = new Set(['tPass', 'tNear', 'tRef', 'priv', 'privOut', 'shift', 'memo']), allC = LS.get('chipsAll', '0') === '1';
+    let hid = 0, seenPriv = false;
     chips.forEach(([k, v, key]) => {
+      const isKey = KEYC.has(key) && !(key === 'priv' && seenPriv); if(key === 'priv') seenPriv = true;
+      const on = chipFilter === key + '|' + k;
+      if(!allC && !isKey && !on){ hid++; return; }
       const c = document.createElement('span'); c.className = 'chip click' + (chipFilter === key + '|' + k ? ' on' : ''); c.textContent = `${k} ${v}`;
       c.title = '눌러서 이 항목만 보기 (다시 누르면 해제)';
       c.onclick = () => { chipFilter = chipFilter === key + '|' + k ? null : key + '|' + k; renderTable(); drawParcels(); };
       s.appendChild(c);
     });
+    if(hid || allC){ const c = document.createElement('span'); c.className = 'chip click more'; c.textContent = allC ? '▴ 접기' : `▾ 더보기 ${hid}`; c.title = allC ? '핵심 항목만 보기' : '소유 구분·허가·건물·계획도로 길이 등 나머지 집계 보기'; c.onclick = () => { LS.set('chipsAll', allC ? '0' : '1'); renderTable(); }; s.appendChild(c); }
   }
   renderVdCard(); vdDraw();
 }
@@ -6255,7 +6403,7 @@ function showDetail(r){
       const ev = [`지도 ${own.length}동`, `대장 ${r.bld ? r.bld.length + '동' : r.bldSkipped ? '생략' : r.bldFail ? '실패' : cfg.bldKey ? '…' : '키 없음'}`].concat(r.pms ? [`인허가 ${r.pms.list.length ? [...new Set(r.pms.list.map(x => x.st))].join(', ') : '없음'}`] : []);
       const pos = x => x.rel.inside ? '필지 위' : x.rel.ov >= 1 ? `걸침 ${fmtM2(x.rel.ov)}㎡` : `필지 밖${x.rel.dist != null ? ' ' + x.rel.dist.toFixed(1) + 'm' : ''}`;
       const road = x => [String(x.pr.rd_nm || '').trim(), String(x.pr.buld_no || '').trim()].filter(Boolean).join(' ');
-      return `<div class="bj-card bj-${j.k}"><div style="display:flex;gap:8px;align-items:flex-start"><div style="flex:1"><b>${esc(j.t)}</b>${j.sub ? ` <span class="small">· ${esc(j.sub)}</span>` : ''}${j.oth ? `<div class="small bj-oth">${esc(j.oth)}</div>` : ''}${j.away ? `<div class="small bj-oth">지적 어긋남 — 이 지번 건물 ${j.away}동이 필지 밖에 그려져 있음</div>` : ''}<div class="small" style="color:#868e96;margin-top:2px">근거: ${esc(ev.join(' · '))}</div></div><button data-d="diag" title="자료별로 자세히 비교">🔬 자세히</button></div>${r.bldSkipped ? '<div class="small" style="margin-top:4px">지목이 도로·하천 등이라 대장 조회를 생략했습니다. <button data-d="bldnow">지금 조회</button></div>' : ''}</div>`
+      return bldUseBox(r) + `<div class="bj-card bj-${j.k}"><div style="display:flex;gap:8px;align-items:flex-start"><div style="flex:1"><b>${esc(j.t)}</b>${j.sub ? ` <span class="small">· ${esc(j.sub)}</span>` : ''}${j.oth ? `<div class="small bj-oth">${esc(j.oth)}</div>` : ''}${j.away ? `<div class="small bj-oth">지적 어긋남 — 이 지번 건물 ${j.away}동이 필지 밖에 그려져 있음</div>` : ''}<div class="small" style="color:#868e96;margin-top:2px">근거: ${esc(ev.join(' · '))}</div></div><button data-d="diag" title="자료별로 자세히 비교">🔬 자세히</button></div>${r.bldSkipped ? '<div class="small" style="margin-top:4px">지목이 도로·하천 등이라 대장 조회를 생략했습니다. <button data-d="bldnow">지금 조회</button></div>' : ''}</div>`
         + bldPrimaryHtml(r)
         + `<details class="dcmp"><summary>다른 자료 — 건축물대장 ${r.bld ? r.bld.length + '동' : '-'}${(r.bldAtch || []).length ? ' · 부속지번 ' + r.bldAtch.length : ''} · 지도 ${own.length}동${oth.length ? ' · 걸친 이웃 건물 ' + oth.length : ''}</summary>`
         + ((r.bldAtch || []).length ? T(['부속지번으로 걸친 건물 · 대표 지번', '건물명', '주용도', '구조', '층', '건축면적㎡'], r.bldAtch.flatMap(x => (x.blds && x.blds.length ? x.blds : [{}]).map(b => [x.jibun, b.name || '', b.purps || '', b.strct || '', b.grnd ? b.grnd + 'F' + (b.ugrnd ? '/B' + b.ugrnd : '') : '', b.archArea ? fmtM2(b.archArea) : '']))) : '')
@@ -6284,6 +6432,7 @@ function showDetail(r){
   d.querySelector('.dclose').onclick = closeDetail;
   d.querySelector('.dpop').onclick = () => { if(d.classList.contains('float')){ setDetailFloat(false); showDetail(r); return; } if(LS.get('winMode', 'new') !== 'new'){ setDetailFloat(true); showDetail(r); return; } LS.set('detailWin2', '1'); winUndock('detail'); if(!detailWin(d, true)){ setDetailFloat(true); } showDetail(r); };
   if(tab === 'memo') bindMemoPane(d, r);
+  if(tab === 'bld' && cfg.bldKey && !kgBlds(r)){ const need = [].concat((r.bld || []).length ? [r.pnu] : [], (r.bldAtch || []).map(x => x.main)).filter(p => !flrCache.has(p)); if(need.length) Promise.all(need.map(fetchFlr)).then(() => { if(selected === r.pnu || singlePnu === r.pnu) showDetail(r); }); }
   bindVdBox(d, r); bindKgOne(d, r);
   { const c = d.querySelector('[data-d=front]'); if(c) c.onchange = () => LS.set('detailFront', c.checked ? '1' : '0'); }
   d.querySelectorAll('.dtabs [data-t]').forEach(b => b.onclick = () => { LS.set('dtab', b.dataset.t); showDetail(r); });
@@ -7741,6 +7890,7 @@ function renderRoutes(){
     else if(a === 'excel') exportExcel();
     else if(a === 'branch') startBranchDraw('br');
     else if(a === 'svc') startBranchDraw('svc');
+    else if(a === 'near') nearRouteQuery();
     else if(a === 'rmemo') openRmemo();
     else if(a === 'status'){ const was = it.done || null; it.done = was ? null : Date.now(); it.updated = Date.now(); saveRoutes(); buildEditHandles(); renderRoutes();
       toast(it.done ? `✅ '${it.name}' 완료 — 선이 잠겼습니다 (점 끌기·가지 추가 안 됨).` : `✏ '${it.name}' 다시 수정 중으로 바꿨습니다.`, 6000, { label: '되돌리기', fn: () => { it.done = was; saveRoutes(); buildEditHandles(); renderRoutes(); } }); }
@@ -7801,16 +7951,19 @@ function activeCard(it){
     let acc = 0;
     vt = `<details class="rc-vtx"><summary>꼭짓점 목록 (${pts.length}개) — 눌러서 위치로 이동</summary><table><tr><th>점</th><th>누적 거리</th><th>도로 폭</th></tr>` + pts.map((p, i) => { if(i) acc += map.distance(pts[i - 1], p); return `<tr data-v="${i}"><td>${i === 0 ? '시점' : i === pts.length - 1 ? '종점' : i}</td><td>${fmtLen(acc)}</td><td>${vW[i] ? vW[i] + 'm' : '-'} <span class="small" style="color:var(--muted)">${esc(vSrc[i] || '')}</span></td></tr>`; }).join('') + `</table></details>`;
   }
+  const MORE = new Set(['조회 범위', '계획도로 내', '허가 검토', '↪ 회피 가능', '배관', '노선 메모', '필지 메모', '도로 폭 점검']);
+  const mainRows = rows.filter(x => !MORE.has(x[0])), moreRows = rows.filter(x => MORE.has(x[0]));
+  const moreOpen = LS.get('rcMore', '0') === '1';
+  const moreHtml = (moreRows.length || vt) ? `<details class="rc-more"${moreOpen ? ' open' : ''}><summary>자세히 — ${moreRows.map(x => x[0].replace(/^↪ /, '')).concat(vt ? ['꼭짓점'] : []).join(' · ')}</summary><div class="rc-grid">${moreRows.map(([k, v]) => `<div>${k}</div><div>${v}</div>`).join('')}</div>${vt}<div class="small" style="color:var(--muted);margin-top:4px">지도에서 점을 끌어 옮기고, 가운데 + 로 점 추가, 점 우클릭으로 삭제합니다.</div></details>` : '';
   const G = (t, btns) => btns.filter(Boolean).length ? `<div class="rc-g"><span class="rc-gt">${t}</span><div class="rc-gb">${btns.filter(Boolean).join('')}</div></div>` : '';
   return `<div class="rcard on${it.parentId && routeById(it.parentId) ? ' rc-child' : ''}" data-id="${it.id}"><div class="rc-top">${it.done ? `<button class="rc-badge st done" data-a="status" title="검토 완료 — 선이 잠겨 지도에서 점을 끌어도 바뀌지 않습니다. 눌러서 다시 '수정 중'으로">✅ 완료 ${new Date(it.done).toLocaleDateString('ko-KR', { month: 'numeric', day: 'numeric' })}</button>` : `<button class="rc-badge st" data-a="status" title="검토가 끝나면 눌러서 '완료'로 — 완료한 노선은 선이 잠겨 실수로 고쳐지지 않습니다">✏ 수정 중 <span class="st-go">→ 완료로</span></button>`}${it.parentId && routeById(it.parentId) ? '<span class="rc-badge br">지선</span>' : ''}<span class="rc-name" style="flex:1"><input class="rname" value="${esc(it.name)}" title="눌러서 이름 바꾸기"></span><button class="rc-eye${rcHidden(it) ? ' off' : ''}" data-eye="${it.id}" title="${rcHidden(it) ? '숨김 — 눌러서 다시 보이기' : '지도에서 이 노선만 잠시 숨기기 (캡처용 · 지도에서 선 우클릭해도 됨)'}">${rcHidden(it) ? '🙈' : '👁'}</button><button class="rc-mv" data-mv="${it.id}" title="다른 폴더로 옮기기 (카드를 폴더로 끌어 놓아도 됨)">📁</button><button class="rc-del" data-del="${it.id}" title="이 노선 삭제 (두 번 눌러 확인)">🗑</button></div>
-    <div class="rc-grid">${rows.map(([k, v]) => `<div>${k}</div><div>${v}</div>`).join('')}</div>
-    ${vt}
+    <div class="rc-grid">${mainRows.map(([k, v]) => `<div>${k}</div><div>${v}</div>`).join('')}</div>
+    ${moreHtml}
     <div class="rc-acts2">
       ${G('필지', [`<button data-a="query" class="primary">🔍 ${lastQueryMeta ? '다시 조회' : '필지 조회'}</button>`, lastQueryMeta ? '<button data-a="list">📋 목록 보기</button>' : '', lastQueryMeta ? '<button data-a="excel">📊 엑셀</button>' : ''])}
-      ${G('노선', [line ? '<button data-a="edit" title="도로 폭 점검 · 도로 폭 · 배관 정보">✏ 노선 편집</button>' : '', line ? '<button data-a="branch" title="공급관이 갈라져 나가는 가지 — 같은 노선에 추가 (거리 겹치지 않음)">➕ 가지(공급관)</button><button data-a="svc" title="공급관에서 수요가 필지로 들어가는 인입관 — PE 63으로 집계, 끝점 필지는 수요가로 봄">🏠 인입관</button>' : '', '<button data-a="fit">📍 지도에서 보기</button>'])}
+      ${G('노선', [line ? '<button data-a="edit" title="도로 폭 점검 · 도로 폭 · 배관 정보">✏ 노선 편집</button>' : '', line ? '<button data-a="branch" title="공급관이 갈라져 나가는 가지 — 같은 노선에 추가 (거리 겹치지 않음)">➕ 가지(공급관)</button><button data-a="svc" title="공급관에서 수요가 필지로 들어가는 인입관 — PE 63으로 집계, 끝점 필지는 수요가로 봄">🏠 인입관</button><button data-a="near" title="노선 양옆 N m 안의 필지와 건물(용도·세대수·무허가 의심)을 한 번에">🏘 주변 건물</button>' : '', '<button data-a="fit">📍 지도에서 보기</button>'])}
       ${G('현장·파일', ['<button data-a="rmemo" title="노선 전체 검토 의견 + 사진 · 필지 메모 모아보기">📝 노선 메모</button>', line ? '<button data-a="rv">🎥 로드뷰 따라가기</button>' : '', '<button data-a="save">💾 파일 저장</button>'])}
-    </div>
-    <div class="small" style="color:var(--muted);margin-top:6px">지도에서 점을 끌어 옮기고, 가운데 + 로 점 추가, 점 우클릭으로 삭제합니다.</div></div>`;
+    </div></div>`;
 }
 function suggestName(){
   if(areaName) return areaName;
@@ -8687,7 +8840,7 @@ function winOpen(key, el, title, opt = {}){
   w.document.getElementById('winHost').appendChild(w.document.adoptNode(el));
   if(opt.show) opt.show(el);
   w.document.getElementById('winDock').onclick = () => { W.docking = true; LS.set('win.in.' + key, '1'); w.close(); };
-  w.document.getElementById('winX').onclick = () => w.close(); winClipHook(w); ptrWatch(w.document);
+  w.document.getElementById('winX').onclick = () => w.close(); winClipHook(w); ptrWatch(w.document); w.document.addEventListener('keydown', e => { if(typeof navKey === 'function') navKey(e); });
   /* 내용만큼 높이 맞춤 — 사용자가 창 크기를 직접 바꾸면 그 뒤로는 그대로 둠 */
   w.addEventListener('resize', () => { if(Date.now() - (W.fitT || 0) > 900) W.userSized = true; });
   { let ft = null; const fit = () => { clearTimeout(ft); ft = setTimeout(() => winFit(key), 160); };
@@ -9071,7 +9224,7 @@ function popOut(){
   w.document.open();
   w.document.write(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>필지 목록 — 노선 필지 조회기</title><style>${css}\nbody{display:flex;flex-direction:column;height:100vh;overflow:hidden;background:var(--panel)} #tableWrap{flex:1;overflow:auto} #detail{max-height:45%} #btnPop,#btnCollapse{display:none}</style></head><body></body></html>`);
   w.document.close();
-  popWin = w;
+  popWin = w; try{ w.document.addEventListener("keydown", e => navKey(e)); }catch(e){}
   w.document.body.insertAdjacentHTML('afterbegin', '<div style="display:flex;align-items:center;gap:8px;padding:6px 12px;background:#f3f8ff;border-bottom:1px solid #d0e1fb"><b>필지 목록</b><span id="popStatus" style="color:#6b7280;font-size:12px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">지도는 원래 창에 있습니다</span><button id="popDock" style="margin-left:auto">↙ 화면 안으로 넣기</button></div>');
   POP_IDS.forEach(id => { const el = byId(id); if(el) w.document.body.appendChild(w.document.adoptNode(el)); });
   w.document.getElementById('popDock').onclick = () => w.close();
@@ -9086,6 +9239,39 @@ function popOut(){
   window.addEventListener('beforeunload', () => { try{ w.close(); }catch(e){} });
 }
 byId('btnPop').onclick = popOut;
+/* v44: 색·굵기 설정을 한 메뉴로 모음 (요소 id는 그대로) */
+(function(){
+  const lineGrp = byId('routeWeight') && byId('routeWeight').closest('.grp'); if(!lineGrp) return;
+  const sp = document.createElement('span'); sp.className = 'fdrop'; sp.id = 'dispDrop';
+  sp.innerHTML = '<button id="btnDisp" title="지적선·지번 글자·도시계획도로·노선의 색과 굵기">🎨 색·굵기 ▾</button><div id="dispMenu" class="mini-menu"></div>';
+  const m = sp.querySelector('#dispMenu');
+  const sec = (h, items) => { const d = document.createElement('div'); d.className = 'dm-sec'; d.innerHTML = `<div class="dm-h">${h}</div>`; items.forEach(([lb, ids]) => { const els = ids.map(byId).filter(Boolean); if(!els.length) return; const a = document.createElement('div'); a.textContent = lb; const b = document.createElement('div'); b.className = 'dm-c'; els.forEach(e => b.appendChild(e)); d.appendChild(a); d.appendChild(b); }); m.appendChild(d); };
+  sec('지적선', [['색 · 굵기', ['cadColor', 'cadWeight']], ['지번 글자', ['labelSize']]]);
+  sec('도시계획도로', [['색 · 굵기', ['roadColor', 'roadWeight']]]);
+  sec('노선', [['기본 색', ['routeColor']], ['굵기', ['routeWeight']], ['선 모양', ['btnLineStyle']], ['다른 노선', ['ghostColor']]]);
+  [...lineGrp.querySelectorAll('.lbl')].forEach(x => { if(/다른 노선/.test(x.textContent)) x.remove(); });
+  lineGrp.appendChild(sp);
+  m.addEventListener('click', e => e.stopPropagation()); m.addEventListener('mousedown', e => e.stopPropagation());
+  byId('btnDisp').onclick = e => { e.stopPropagation(); m.classList.toggle('open'); };
+  document.addEventListener('click', e => { if(!e.target.closest('#dispDrop')) m.classList.remove('open'); });
+})();
+/* v44: 표 간단히/자세히 */
+function tblModeApply(){ const simple = LS.get('tblMode', 'simple') !== 'full'; const t = byId('tbl'); if(t) t.classList.toggle('tbl-simple', simple); const b = byId('btnTblMode'); if(b){ b.textContent = simple ? '▦ 자세히' : '▤ 간단히'; b.classList.toggle('on', !simple); } }
+byId('btnTblMode').onclick = () => { LS.set('tblMode', LS.get('tblMode', 'simple') === 'full' ? 'simple' : 'full'); tblModeApply(); };
+tblModeApply();
+document.addEventListener('toggle', e => { if(e.target && e.target.matches && e.target.matches('details.rc-more')) LS.set('rcMore', e.target.open ? '1' : '0'); }, true);
+/* v44: ↑↓ 키로 필지 목록 이동 */
+function navKey(e){
+  if(e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+  if(e.ctrlKey || e.altKey || e.metaKey) return;
+  const t = e.target; if(t && (/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(t.tagName) || t.isContentEditable || (t.closest && t.closest('#map, dialog')))) return;
+  const trs = $$('#tbl tbody tr'); if(!trs.length || byId('tbl').style.display === 'none') return;
+  let i = trs.findIndex(tr => tr.classList.contains('sel'));
+  i = i < 0 ? (e.key === 'ArrowDown' ? 0 : trs.length - 1) : Math.max(0, Math.min(trs.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)));
+  const r = results.find(x => x.pnu === trs[i].dataset.pnu); if(!r) return;
+  e.preventDefault(); select(r, true); trs[i].scrollIntoView({ block: 'nearest' });
+}
+document.addEventListener('keydown', navKey);
 (() => {
   const sp = byId('detailSplit');
   sp.addEventListener('mousedown', e => {
@@ -9145,7 +9331,7 @@ $('#dlgHelp').addEventListener('close', () => { LS.set('helpSeen', '1'); if(!cfg
 document.addEventListener('keydown', e => { if(e.key === 'F1'){ e.preventDefault(); openHelp(); } });
 if(LS.get('helpSeen', '') !== '1') setTimeout(openHelp, 300);
 else if(!cfg.key) setTimeout(openSettings, 300);
-window.__app = { get brs(){ return brs; }, startBranchDraw, rvPipeLines, rvPipeDots, roleLook, get lineStyles(){ return lineStyles; }, kgScript, get kgWaitClip(){ return kgWaitClip; }, bldNorm, kgRelayScript, get kgLink(){ return kgLink; }, get kgQ(){ return kgQ; }, kgEnqueue, get offOk(){ return offOk; }, offSummary, atchCache, get routeKinds(){ return routeKinds; }, sideStripsAll, get actOverlaps(){ return actOverlaps; }, drawGhosts, vdAll, shiftRisk, kgApply, KG, crossIv, kgScript, vdOvSet, shiftOkSet, get routes(){ return routes; }, renderRoutes, get stations(){ return stations; }, get manual(){ return manualEdits; }, setTileCors(v){ tileCors = v; }, cfg, get results(){ return results; }, map, runQuery, resetAll, get allResults(){ return allResults; }, winFit, get issues(){ return issues; }, get segPipe(){ return segPipe; }, get undoN(){ return undoStack.length; }, get freeMemos(){ return freeMemos; }, WINS, get pts(){ return pts.map(p => [p.lat, p.lng]); }, get state(){ return { drawing, drawMode, shapeKind, pts: pts.length, hasShape: !!shapeGeom }; } };
+window.__app = { bldUse, nearRouteQuery, get dqList(){ return dqList; }, get brs(){ return brs; }, startBranchDraw, rvPipeLines, rvPipeDots, roleLook, get lineStyles(){ return lineStyles; }, kgScript, get kgWaitClip(){ return kgWaitClip; }, bldNorm, kgRelayScript, get kgLink(){ return kgLink; }, get kgQ(){ return kgQ; }, kgEnqueue, get offOk(){ return offOk; }, offSummary, atchCache, get routeKinds(){ return routeKinds; }, sideStripsAll, get actOverlaps(){ return actOverlaps; }, drawGhosts, vdAll, shiftRisk, kgApply, KG, crossIv, kgScript, vdOvSet, shiftOkSet, get routes(){ return routes; }, renderRoutes, get stations(){ return stations; }, get manual(){ return manualEdits; }, setTileCors(v){ tileCors = v; }, cfg, get results(){ return results; }, map, runQuery, resetAll, get allResults(){ return allResults; }, winFit, get issues(){ return issues; }, get segPipe(){ return segPipe; }, get undoN(){ return undoStack.length; }, get freeMemos(){ return freeMemos; }, WINS, get pts(){ return pts.map(p => [p.lat, p.lng]); }, get state(){ return { drawing, drawMode, shapeKind, pts: pts.length, hasShape: !!shapeGeom }; } };
 })();
 </script>
 </body>
