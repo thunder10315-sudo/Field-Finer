@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>노선 필지 조회기 v56</title>
+<title>노선 필지 조회기 v57</title>
 <meta http-equiv="Cache-Control" content="no-cache">
 <style>/* required styles */
 
@@ -1354,7 +1354,7 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
 <div id="app">
 <header>
   <div class="hrow">
-    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v56</small></h1>
+    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v57</small></h1>
     <div class="grp">
       <span class="srch-wrap"><input id="search" type="text" placeholder="지번·주소·장소 검색 (예: 하계리 17-29, 17-29)" autocomplete="off"><div id="sugg"></div></span>
       <button id="btnSearch">검색</button><button id="btnJbList" title="지번 여러 개를 붙여 넣어 한꺼번에 조회 (엑셀에서 복사해 붙여넣기 가능)">📋 여러 지번</button>
@@ -3291,7 +3291,7 @@ let kgExtPause = 0;
 /* v56: 확장으로 KGEOP 읽기 요청 하나 (브이월드가 안 될 때 지번 검색 등) */
 const kgxWait = new Map(); let kgxN = 0;
 function kgxAsk(kind, extra, ms = 30000){ return new Promise(res => { if(!kgExt){ res({ err: '확장 연결 안 됨' }); return; } const id = 'x' + (++kgxN); const t = setTimeout(() => { kgxWait.delete(id); res({ err: '응답 시간 초과' }); }, ms); kgxWait.set(id, v => { clearTimeout(t); res(v); }); kgExtPost(Object.assign({ kind, id }, extra || {})); }); }
-window.addEventListener('message', e => { if(e.source !== window) return; const m = e.data || {}; if((m.kind === 'kgx-call-res' || m.kind === 'kgx-discover-res') && kgxWait.has(m.id)){ const f = kgxWait.get(m.id); kgxWait.delete(m.id); f(m); } });
+window.addEventListener('message', e => { if(e.source !== window) return; const m = e.data || {}; if((m.kind === 'kgx-call-res' || m.kind === 'kgx-discover-res' || m.kind === 'kgx-res') && kgxWait.has(m.id)){ const f = kgxWait.get(m.id); kgxWait.delete(m.id); f(m); } });
 function kgCall(path, params){ return kgxAsk('kgx-call', { path, params }); }
 /* KGEOP 좌표·도형 → 위경도 (좌표계를 모를 때 한국 범위에 들어오는 것을 고름) */
 function kgToLL(x, y){ x = Number(x); y = Number(y); if(!isFinite(x) || !isFinite(y)) return null; if(inKorea([x, y])) return [x, y]; if(inKorea([y, x])) return [y, x];
@@ -3893,7 +3893,7 @@ function openKgPanel(){
       <div class="kg-link" style="border-color:${kgExt ? '#8ce99a' : '#d0ebff'}">
         <b>${kgExt ? (kgLink ? '🧩 크롬 확장 연결됨' : '🧩 크롬 확장 — KGEOP 로그인 필요') : '🧩 크롬 확장 (가장 편함) — 설치 안 됨'}</b>
         <span class="small">${kgExt ? `확장 v${esc(kgExt.v || '')} · KGEOP 탭 ${kgExt.kgTab ? '열려 있음' : '없음(필요할 때 뒤에서 엶)'} — 따로 할 일 없음.` : '확장 프로그램을 한 번 설치하면 콘솔·북마크 없이 알아서 가져옵니다. 설치 방법은 확장 폴더의 README.txt 참고.'}</span>
-        ${kgExt ? '<div class="kg-row small" style="margin-top:4px"><button data-kg="extopen">KGEOP 탭 보기 (로그인 확인)</button><button data-kg="disc" title="KGEOP 탭이 지금까지 부른 요청 주소(경로·인자 이름만)를 모아 복사 — 브이월드 없이 지도에서 필지를 찾는 기능을 만들 때 씀">🔎 KGEOP 요청 주소 모으기</button></div>' : ''}
+        ${kgExt ? '<div class="kg-row small" style="margin-top:4px"><button data-kg="extopen">KGEOP 탭 보기 (로그인 확인)</button><button data-kg="test" class="primary" title="확장 → KGEOP 탭 → 주소 검색·필지 정보가 실제로 되는지 한 필지로 시험">🧪 연결 시험</button><button data-kg="disc" title="KGEOP 탭이 지금까지 부른 요청 주소(경로·인자 이름만)를 모아 복사 — 브이월드 없이 지도에서 필지를 찾는 기능을 만들 때 씀">🔎 KGEOP 요청 주소 모으기</button></div>' : ''}
       </div>
       <div class="kg-link"${kgExt ? ' style="display:none"' : ''}>
         <b>${kgLink ? '🟢 연결됨' : '⚪ 북마크 연결'}</b> <span class="small">한 번 연결해 두면 필지를 조회하거나 누를 때 KGEOP 정보를 알아서 가져옵니다.</span>
@@ -3922,6 +3922,23 @@ function openKgPanel(){
     { const bm = el.querySelector('.kg-bm'); if(bm){ bm.href = kgBookmarklet(); bm.onclick = e => { e.preventDefault(); toast('이 단추는 누르는 게 아니라 북마크바로 끌어다 놓는 것입니다 (Ctrl+Shift+B로 북마크바 보이기).', 8000); }; } }
     q('connect').onclick = () => { kgConnect(); setTimeout(draw, 500); };
     { const xo = q('extopen'); if(xo) xo.onclick = () => kgExtPost({ kind: 'kgx-open' }); }
+    { const tb = q('test'); if(tb) tb.onclick = async () => {
+      const kw = prompt('시험할 지번 (KGEOP에 있는 필지)', LS.get('kgTestKw', '증평읍 신동리 75')); if(!kw) return; LS.set('kgTestKw', kw);
+      const out = []; const say = t => { out.push(t); msg(out.join(' → ')); };
+      say('확장 v' + (kgExt ? kgExt.v : '?') + ' · KGEOP 탭 ' + (kgExt && kgExt.kgTab ? '있음' : '없음(뒤에서 엶)'));
+      const a = await kgCall('/geopass/api/getJusoList.do', { currentPage: 1, countPerPage: 5, type: 0, keyword: kw });
+      if(a.login){ say('주소 검색: KGEOP 로그인 화면이 옴 — KGEOP 탭에서 로그인 필요'); return; }
+      if(a.err || !a.json){ say('주소 검색 실패: ' + (a.err || ('HTTP ' + a.status + ' ' + (a.head || '')))); return; }
+      const L0 = ((a.json.jusoResult || {}).jusoList) || []; say(`주소 검색 OK ${L0.length}건 (응답 키: ${Object.keys(a.json).slice(0, 6).join(',')})`);
+      if(!L0.length) return; const x = L0[0]; say(`첫 후보 ${x.jibunAddr || ''} PNU ${x.addrPnu || '?'} · 좌표 ${x.parcelX ? '있음' : '없음'} · 경계 ${x.geom ? (String(x.geom).slice(0, 12) + '…') : '없음'}`);
+      if(!/^\d{19}$/.test(String(x.addrPnu || ''))) return;
+      const b = await kgxAsk('kgx-req', { pnus: [String(x.addrPnu)] }, 90000);
+      if(b.login){ say('필지 정보: 로그인 필요'); return; } if(b.err || !b.data){ say('필지 정보 실패: ' + (b.err || '응답 없음')); return; }
+      const it = (b.data.items || [])[0] || {}; if(it.err){ say('필지 정보 실패: ' + it.err); return; }
+      say(`필지 정보 OK: 지목 ${it.jimok || '-'} · 면적 ${it.area || '-'} · 소유구분 ${it.ownType || '-'} · 건물 ${(it.blds || []).length}동 · 층별 ${(it.blds || []).reduce((s2, bb) => s2 + ((bb.flr || []).length), 0)}줄`);
+      try{ await kgApply(JSON.stringify(b.data)); }catch(e){}
+      copyText('KGEOP 연결 시험: ' + out.join(' → '));
+    }; }
     { const dc = q('disc'); if(dc) dc.onclick = async () => { msg('KGEOP 탭에서 모으는 중…'); const r = await kgxAsk('kgx-discover', {}); if(r.err){ msg(r.err); return; }
       const t = (r.list || []).map(o => `${o.host}${o.path}  (${o.type}, ${o.n}회)  인자: ${o.keys.join(', ')}${o.layers.length ? '  ' + o.layers.join(' ') : ''}`).join('\n');
       const ok = await copyText(`KGEOP 요청 주소 ${r.list.length}개 — ${r.url}\n` + t); msg(ok ? `요청 주소 ${r.list.length}개를 복사했습니다 (값은 빼고 경로·인자 이름만). 채팅에 붙여 보내 주세요.` : '복사하지 못했습니다.'); }; }
@@ -6791,8 +6808,11 @@ async function kgOpenParcel(it){
   const t0 = Date.now(); const wait = () => { if(seq !== singleSeq) return; if(kgOf(r) || Date.now() - t0 > 60000){ r.loading = false; kgSync([r]); showDetail(r); status(`${it.main} — ${kgOf(r) ? 'KGEOP 정보 반영' : 'KGEOP 정보를 못 받음'}`); return; } setTimeout(wait, 1000); }; wait();
 }
 async function showSingleParcel(ll){
-  const f = await parcelAt(ll);
-  if(!f){ status('이 위치의 필지 정보를 찾지 못했습니다(지도를 조금 더 확대해 보세요).'); return; }
+  let f = null, vwErr = ''; try{ f = await parcelAt(ll); }catch(e){ vwErr = e.message || String(e); }
+  if(!f){
+    if(baseFallback || vwErr){ status('브이월드가 응답하지 않아 지도에서 필지를 고를 수 없습니다 — 위 검색창에 지번을 넣으면 KGEOP로 찾습니다.');
+      toast(`브이월드 응답 없음${vwErr ? ' (' + vwErr.slice(0, 40) + ')' : ''} — 지금은 지도 클릭으로 필지를 못 고릅니다. 검색창에 지번(예: 신동리 75)을 넣으면 ${kgExt ? 'KGEOP로 찾습니다.' : 'KGEOP 확장이 연결돼 있을 때 KGEOP로 찾습니다(지금 연결 안 됨).'}`, 10000, { label: '검색창으로', fn: () => { const i = $('#search'); i.focus(); i.select(); } }); return; }
+    status('이 위치의 필지 정보를 찾지 못했습니다(지도를 조금 더 확대해 보세요).'); return; }
   if(singlePnu === f.properties.pnu){ closeDetail(); return; } // 같은 필지를 다시 누르면 선택 해제
   const inRes = results.find(x => x.pnu === f.properties.pnu);
   if(inRes){ if(selected === inRes.pnu) closeDetail(); else select(inRes, false); return; }
@@ -9849,7 +9869,7 @@ $('#dlgHelp').addEventListener('close', () => { LS.set('helpSeen', '1'); if(!cfg
 document.addEventListener('keydown', e => { if(e.key === 'F1'){ e.preventDefault(); openHelp(); } });
 if(LS.get('helpSeen', '') !== '1') setTimeout(openHelp, 300);
 else if(!cfg.key) setTimeout(openSettings, 300);
-window.__app = { bldUse, gasCopyTsv, grNorm, gasJudge, gasTsv, gasExcel, kgFlrFill, flrCache, nearRouteQuery, get dqList(){ return dqList; }, get brs(){ return brs; }, startBranchDraw, rvPipeLines, rvPipeDots, roleLook, get lineStyles(){ return lineStyles; }, kgScript, get kgWaitClip(){ return kgWaitClip; }, bldNorm, kgRelayScript, get kgLink(){ return kgLink; }, get kgQ(){ return kgQ; }, kgEnqueue, get offOk(){ return offOk; }, offSummary, atchCache, get routeKinds(){ return routeKinds; }, sideStripsAll, get actOverlaps(){ return actOverlaps; }, drawGhosts, vdAll, shiftRisk, kgApply, KG, crossIv, kgScript, vdOvSet, shiftOkSet, get routes(){ return routes; }, renderRoutes, get stations(){ return stations; }, get manual(){ return manualEdits; }, setTileCors(v){ tileCors = v; }, cfg, get results(){ return results; }, map, runQuery, resetAll, get allResults(){ return allResults; }, winFit, get issues(){ return issues; }, get segPipe(){ return segPipe; }, get undoN(){ return undoStack.length; }, get freeMemos(){ return freeMemos; }, WINS, get pts(){ return pts.map(p => [p.lat, p.lng]); }, get state(){ return { drawing, drawMode, shapeKind, pts: pts.length, hasShape: !!shapeGeom }; } };
+window.__app = { openKgPanel, bldUse, gasCopyTsv, grNorm, gasJudge, gasTsv, gasExcel, kgFlrFill, flrCache, nearRouteQuery, get dqList(){ return dqList; }, get brs(){ return brs; }, startBranchDraw, rvPipeLines, rvPipeDots, roleLook, get lineStyles(){ return lineStyles; }, kgScript, get kgWaitClip(){ return kgWaitClip; }, bldNorm, kgRelayScript, get kgLink(){ return kgLink; }, get kgQ(){ return kgQ; }, kgEnqueue, get offOk(){ return offOk; }, offSummary, atchCache, get routeKinds(){ return routeKinds; }, sideStripsAll, get actOverlaps(){ return actOverlaps; }, drawGhosts, vdAll, shiftRisk, kgApply, KG, crossIv, kgScript, vdOvSet, shiftOkSet, get routes(){ return routes; }, renderRoutes, get stations(){ return stations; }, get manual(){ return manualEdits; }, setTileCors(v){ tileCors = v; }, cfg, get results(){ return results; }, map, runQuery, resetAll, get allResults(){ return allResults; }, winFit, get issues(){ return issues; }, get segPipe(){ return segPipe; }, get undoN(){ return undoStack.length; }, get freeMemos(){ return freeMemos; }, WINS, get pts(){ return pts.map(p => [p.lat, p.lng]); }, get state(){ return { drawing, drawMode, shapeKind, pts: pts.length, hasShape: !!shapeGeom }; } };
 })();
 </script>
 </body>
