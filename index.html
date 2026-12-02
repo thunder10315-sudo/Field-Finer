@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>노선 필지 조회기 v52</title>
+<title>노선 필지 조회기 v53</title>
 <meta http-equiv="Cache-Control" content="no-cache">
 <style>/* required styles */
 
@@ -1354,7 +1354,7 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
 <div id="app">
 <header>
   <div class="hrow">
-    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v52</small></h1>
+    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v53</small></h1>
     <div class="grp">
       <span class="srch-wrap"><input id="search" type="text" placeholder="지번·주소·장소 검색 (예: 하계리 17-29, 17-29)" autocomplete="off"><div id="sugg"></div></span>
       <button id="btnSearch">검색</button><button id="btnJbList" title="지번 여러 개를 붙여 넣어 한꺼번에 조회 (엑셀에서 복사해 붙여넣기 가능)">📋 여러 지번</button>
@@ -3253,15 +3253,18 @@ window.addEventListener('message', e => {
   if(m.kind === 'kgx-hello') kgExtPing();
   else if(m.kind === 'kgx-ready'){ const first = !kgExt; kgExt = { v: m.v, kgTab: m.kgTab };
     if(!kgLink){ kgLink = true; if(first) toast('🧩 KGEOP 확장 연결됨 — 조회한 필지·누르는 필지의 KGEOP 정보를 알아서 가져옵니다.', 6000);
-      kgEnqueue(kgTargets(false).map(r => r.pnu)); { const r = selected && results.find(x => x.pnu === selected); if(r) kgEnqueue([r.pnu], true); } if(lastSingle && !lastSingle.dq) kgEnqueue([lastSingle.pnu], true); }
+      if(first) kgEnqueue(kgTargets(false).map(r => r.pnu).slice(0, 30)); { const r = selected && results.find(x => x.pnu === selected); if(r) kgEnqueue([r.pnu], true); } if(lastSingle && !lastSingle.dq) kgEnqueue([lastSingle.pnu], true); }
     try{ renderVdCard(); }catch(x){} kgPump(); }
   else if(m.kind === 'kgx-res' && kgBusy && m.id === kgBusy.id){
-    if(m.login){ clearTimeout(kgBusy.t); const back = kgBusy.L || []; kgBusy = null; kgQ = back.concat(kgQ); kgLink = false; renderVdCard();
+    if(m.login){ clearTimeout(kgBusy.t); const back = kgBusy.L || []; kgBusy = null; kgQ = back.concat(kgQ); kgLink = false; kgExtPause = Date.now(); renderVdCard();
       toast('KGEOP에 로그인이 필요합니다 — 열린 KGEOP 탭에서 로그인한 뒤 이 화면으로 돌아오면 이어서 가져옵니다.', 12000, { label: 'KGEOP 탭 열기', fn: () => kgExtPost({ kind: 'kgx-open' }) }); return; }
-    if(m.err || !m.data){ clearTimeout(kgBusy.t); kgBusy = null; status('KGEOP 확장 조회 실패: ' + (m.err || '응답 없음')); log('KGEOP 확장 실패: ' + (m.err || '')); setTimeout(kgPump, 3000); return; }
+    if(m.err || !m.data){ clearTimeout(kgBusy.t); const back = kgBusy.L || []; kgBusy = null; kgQ = back.concat(kgQ); kgLink = false; kgExtPause = Date.now(); renderVdCard();
+      status('KGEOP 확장 조회 멈춤: ' + (m.err || '응답 없음')); log('KGEOP 확장 실패: ' + (m.err || ''));
+      toast('KGEOP 조회를 멈췄습니다 — ' + (m.err || '응답 없음') + '. KGEOP 사이트가 열리는지 확인한 뒤 [다시 시도].', 15000, { label: '다시 시도', fn: () => { kgExtPause = 0; kgExtPing(); } }); return; }
     kgResHandle(m); }
 });
-window.addEventListener('focus', () => { if(kgExt && !kgLink) kgExtPing(); });
+let kgExtPause = 0;
+window.addEventListener('focus', () => { if(kgExt && !kgLink && Date.now() - kgExtPause > 20000) kgExtPing(); });
 setTimeout(kgExtPing, 300); setTimeout(kgExtPing, 2000);
 function kgPump(){
   if(!kgLink || kgBusy) return;
@@ -3269,7 +3272,7 @@ function kgPump(){
   const L = []; while(kgQ.length && L.length < 8){ const p = kgQ.shift(); if(!L.includes(p) && !kgOf({ pnu: p })) L.push(p); }
   if(!L.length){ renderVdCard(); return; }
   const id = ++kgReqN; kgBusy = { id, L, t: setTimeout(() => { kgBusy = null; kgPump(); }, 180000) };
-  if(kgExt){ status(`KGEOP 확장 조회 중… ${L.length}필지 (남은 ${kgQ.length})`); kgExtPost({ kind: 'kgx-req', id, pnus: L }); return; }
+  if(kgExt){ if(L.length > 6){ kgQ = L.splice(6).concat(kgQ); } status(`KGEOP 확장 조회 중… ${L.length}필지 (남은 ${kgQ.length})`); kgExtPost({ kind: 'kgx-req', id, pnus: L }); return; }
   try{ kgWin.postMessage({ kind: 'kg-req', id, pnus: L }, '*'); }catch(e){ clearTimeout(kgBusy.t); kgBusy = null; kgLink = false; renderVdCard(); }
 }
 function kgEnqueue(pnus, front){
@@ -3656,8 +3659,8 @@ async function kgCollect(PRE, RELAY, OPT){
     for(let t = 0; t < 3; t++){
       try{ const r = await fetch(u, { credentials: 'same-origin', headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' } });
         if(!r.ok) throw new Error('HTTP ' + r.status);
-        const tx = await r.text(); try{ return JSON.parse(tx); }catch(e){ throw new Error('JSON 아님(' + tx.slice(0, 40).replace(/\s+/g, ' ') + ')'); } }
-      catch(e){ last = e; await sleep(700 * (t + 1)); }
+        const tx = await r.text(); try{ return JSON.parse(tx); }catch(e){ const er = new Error('JSON 아님(' + tx.slice(0, 40).replace(/\s+/g, ' ') + ')'); er.noRetry = /^\s*</.test(tx); throw er; } }
+      catch(e){ last = e; if(e.noRetry || /HTTP 40[13]/.test(e.message)) break; await sleep(700 * (t + 1)); }
     }
     throw last;
   };
@@ -3757,9 +3760,12 @@ async function kgCollect(PRE, RELAY, OPT){
   }
   /* ---- v52: 크롬 확장 모드 — 화면 표시 없이 결과만 돌려줌 ---- */
   if(OPT && OPT.ret){
-    const list = (Array.isArray(PRE) ? PRE : []).map(String).filter(x => /^\d{19}$/.test(x)).slice(0, 50), items = []; let nx = 0;
-    const w = async () => { while(nx < list.length){ const q = list[nx++]; try{ items.push(...await one(q)); }catch(err){ items.push({ q, err: String(err.message || err) }); } } };
-    await Promise.all(Array.from({ length: Math.min(4, list.length) }, w));
+    const list = (Array.isArray(PRE) ? PRE : []).map(String).filter(x => /^\d{19}$/.test(x)).slice(0, 50), items = []; let nx = 0, stop = false;
+    const isLogin = x => x && x.err && /JSON 아님\(\s*<|HTTP 40[13]/.test(x.err);
+    const w = async () => { while(nx < list.length && !stop){ const q = list[nx++]; try{ items.push(...await one(q)); }catch(err){ items.push({ q, err: String(err.message || err) }); }
+      if(items.length >= 2 && items.every(isLogin)){ stop = true; break; } await sleep(OPT.gap || 250); } };
+    await Promise.all(Array.from({ length: Math.min(OPT.conc || 2, list.length) }, w));
+    if(stop) return { kind: 'kgeop-parcels', v: 7, at: new Date().toISOString(), items, src: 'ext', login: true };
     return { kind: 'kgeop-parcels', v: 7, at: new Date().toISOString(), items, src: 'ext' };
   }
   /* ---- 한 번에 모으기 ---- */
@@ -3830,7 +3836,7 @@ function openKgPanel(){
       <label class="small"><input type="checkbox" data-kg="all"${all ? ' checked' : ''}> 선 밖(양옆 폭 안) 국·공유지까지 전부</label> <label class="small"><input type="checkbox" data-kg="need"${only ? ' checked' : ''}> 아직 없는 필지만 (${need.length}곳)</label>
       <div class="kg-link" style="border-color:${kgExt ? '#8ce99a' : '#d0ebff'}">
         <b>${kgExt ? (kgLink ? '🧩 크롬 확장 연결됨' : '🧩 크롬 확장 — KGEOP 로그인 필요') : '🧩 크롬 확장 (가장 편함) — 설치 안 됨'}</b>
-        <span class="small">${kgExt ? `확장 v${esc(kgExt.v || '')} · KGEOP 탭 ${kgExt.kgTab ? '열려 있음' : '없음(필요할 때 뒤에서 엶)'} — 따로 할 일 없음.` : '확장 프로그램을 한 번 설치하면 콘솔·북마크 없이 알아서 가져옵니다. 설치 방법은 함께 받은 안내 파일(설치방법.txt) 참고.'}</span>
+        <span class="small">${kgExt ? `확장 v${esc(kgExt.v || '')} · KGEOP 탭 ${kgExt.kgTab ? '열려 있음' : '없음(필요할 때 뒤에서 엶)'} — 따로 할 일 없음.` : '확장 프로그램을 한 번 설치하면 콘솔·북마크 없이 알아서 가져옵니다. 설치 방법은 확장 폴더의 README.txt 참고.'}</span>
         ${kgExt ? '<div class="kg-row small" style="margin-top:4px"><button data-kg="extopen">KGEOP 탭 보기 (로그인 확인)</button></div>' : ''}
       </div>
       <div class="kg-link"${kgExt ? ' style="display:none"' : ''}>
