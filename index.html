@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>노선 필지 조회기 v58</title>
+<title>노선 필지 조회기 v59</title>
 <meta http-equiv="Cache-Control" content="no-cache">
 <style>/* required styles */
 
@@ -1354,7 +1354,7 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
 <div id="app">
 <header>
   <div class="hrow">
-    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v58</small></h1>
+    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v59</small></h1>
     <div class="grp">
       <span class="srch-wrap"><input id="search" type="text" placeholder="지번·주소·장소 검색 (예: 하계리 17-29, 17-29)" autocomplete="off"><div id="sugg"></div></span>
       <button id="btnSearch">검색</button><button id="btnJbList" title="지번 여러 개를 붙여 넣어 한꺼번에 조회 (엑셀에서 복사해 붙여넣기 가능)">📋 여러 지번</button>
@@ -1411,7 +1411,7 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
       <button id="btnLoadRoute" title="GeoJSON·KML·DXF(CAD)·CSV/엑셀 좌표">불러오기</button>
       <button id="btnHelp" title="사용 방법 (F1)">❓ 사용법</button>
       <button id="btnSettings">⚙ 설정</button>
-      <button id="btnLog" title="통신 기록">로그</button>
+      <button id="btnLog" title="통신 기록">로그</button><button id="btnDiag" title="브이월드·건축물대장·카카오·KGEOP 연결이 되는지 한 번에 점검">🩺 점검</button>
     </div>
   </div>
   <div class="hrow toolbar">
@@ -9250,6 +9250,37 @@ $('#chkLabel').onchange = e => { cfg.showLabels = e.target.checked; LS.set('show
 $('#labelSize').value = LS.get('labelScale', '1'); if(!$('#labelSize').value) $('#labelSize').value = '1';
 $('#labelSize').onchange = e => { LS.set('labelScale', e.target.value); if(!cfg.showLabels){ cfg.showLabels = true; $('#chkLabel').checked = true; LS.set('showLabels', '1'); } scheduleLabels(); };
 $('#btnSettings').onclick = openSettings;
+/* v59: 오류 모으기 + 🩺 점검 */
+const errLog = [];
+window.addEventListener('error', e => { errLog.push(new Date().toLocaleTimeString('ko-KR') + ' ' + String(e.message || e.error || '').slice(0, 160) + (e.lineno ? ` (줄 ${e.lineno})` : '')); if(errLog.length > 20) errLog.shift(); try{ log('⚠ 오류: ' + e.message); }catch(x){} });
+window.addEventListener('unhandledrejection', e => { const m = e.reason && (e.reason.message || String(e.reason)); errLog.push(new Date().toLocaleTimeString('ko-KR') + ' (비동기) ' + String(m || '').slice(0, 160)); if(errLog.length > 20) errLog.shift(); });
+async function runDiag(){
+  const el = fpanel('diagAll', '🩺 연결 점검', 520, [120, 110]); const fb = el.querySelector('.fb');
+  const rows = [], put = (k, st, t) => { const i = rows.findIndex(x => x[0] === k); if(i >= 0) rows[i] = [k, st, t]; else rows.push([k, st, t]);
+    fb.innerHTML = `<table class="dkv" style="width:100%">${rows.map(([a, b, c]) => `<tr><th style="white-space:nowrap">${esc(a)}</th><td>${b === 'ok' ? '✅' : b === 'bad' ? '❌' : b === 'warn' ? '⚠️' : '⏳'} ${esc(c || '')}</td></tr>`).join('')}</table><div class="kg-row" style="margin-top:8px"><button data-dg="copy" class="primary">📋 결과 복사</button><button data-dg="again">다시 점검</button></div>`;
+    fb.querySelector('[data-dg=copy]').onclick = async () => toast(await copyText('조회기 점검 ' + new Date().toLocaleString('ko-KR') + '\n' + rows.map(([a, b, c]) => `${b === 'ok' ? 'OK' : b === 'bad' ? 'X ' : b === 'warn' ? '! ' : '..'} ${a}: ${c}`).join('\n') + (errLog.length ? '\n최근 오류:\n' + errLog.join('\n') : '')) ? '점검 결과를 복사했습니다 — 채팅에 붙여 보내 주세요.' : '복사 실패', 5000);
+    fb.querySelector('[data-dg=again]').onclick = runDiag; };
+  const T = async (k, fn) => { put(k, 'wait', '확인 중…'); const t0 = Date.now(); try{ const r = await fn(); put(k, r[0], r[1] + ` (${((Date.now() - t0) / 1000).toFixed(1)}초)`); return r; }catch(e){ put(k, 'bad', (e.message || String(e)).slice(0, 140)); return ['bad']; } };
+  const tm = (p2, ms) => Promise.race([p2, new Promise((_, rj) => setTimeout(() => rj(new Error('응답 시간 초과')), ms))]);
+  put('조회기', 'ok', `${document.title} · 창 방식 ${LS.get('winMode', 'new')} · 배경 ${baseFallback ? '임시 지도(브이월드 장애 감지됨)' : '브이월드'} · 노선 ${routes.length}개`);
+  const c = map.getCenter(), z = 15, tx = Math.floor((c.lng + 180) / 360 * 2 ** z), ty = Math.floor((1 - Math.log(Math.tan(c.lat * Math.PI / 180) + 1 / Math.cos(c.lat * Math.PI / 180)) / Math.PI) / 2 * 2 ** z);
+  if(!cfg.key) put('브이월드 키', 'bad', '⚙ 설정에 브이월드 키가 없음');
+  else {
+    await T('브이월드 배경지도', () => tm(new Promise((res, rj) => { const im = new Image(); im.onload = () => res(['ok', `타일 받음 (${im.naturalWidth}px)`]); im.onerror = () => rj(new Error('타일을 못 받음 — 브이월드 지도 서버 응답 없음·키/도메인 확인')); im.src = `https://api.vworld.kr/req/wmts/1.0.0/${encodeURIComponent(cfg.key)}/Base/${z}/${ty}/${tx}.png?t=${Date.now()}`; }), 12000));
+    const fr = await T('브이월드 필지(지적)', async () => { const d = 0.0004; const fs = await tm(getFeatures('LP_PA_CBND_BUBUN', [c.lng - d, c.lat - d, c.lng + d, c.lat + d], 1), 20000); return fs.length ? ['ok', `화면 가운데 필지 ${fs.length}개 (${esc((fs[0].properties || {}).addr || '')})`] : ['warn', '필지 0개 — 바다·산 등이면 정상, 시내면 브이월드 데이터 API 확인']; });
+    await T('브이월드 검색', async () => { const r = await tm(vworldOnce('/req/search', { service: 'search', request: 'search', version: '2.0', crs: 'EPSG:4326', size: '1', page: '1', query: '증평군청', type: 'place', format: 'json', errorformat: 'json' }, 10000), 12000); const st = r && r.response && r.response.status; return st === 'OK' || st === 'NOT_FOUND' ? ['ok', '검색 서버 응답 됨'] : ['bad', '검색 응답: ' + (st || '없음') + (r && r.response && r.response.error ? ' ' + (r.response.error.text || '') : '')]; });
+  }
+  if(!cfg.bldKey) put('건축물대장 키', 'warn', '⚙ 설정에 공공데이터포털(건축HUB) 키가 없음 — 건물·층별현황 안 나옴');
+  else await T('건축물대장(공공데이터포털)', async () => { const r = await tm(bldApi('getBrTitleInfo', { sigunguCd: '43745', bjdongCd: '25021', platGbCd: '0', bun: '0075', ji: '0000', numOfRows: '1' }, 12000), 14000); return ['ok', `응답 받음 (표제부 ${r.total}건 — 증평 신동리 75로 시험)`]; });
+  if(!cfg.kakaoKey) put('카카오', 'warn', '카카오 키 없음 — 로드뷰·브이월드 장애 때 지도 클릭 대체가 안 됨');
+  else if(!kakaoUsable()) put('카카오', 'warn', '파일로 열어서 카카오를 못 씀 (GitHub 주소로 여세요)');
+  else await T('카카오(로드뷰·주소)', async () => { await tm(loadKakao(), 12000); if(!(kakao.maps.services && kakao.maps.services.Geocoder)) return ['warn', '지도 SDK는 되지만 주소 변환(services) 없음 — 새로고침(Ctrl+F5) 후 다시']; const k = await tm(kakaoParcelAt(c), 10000); return k ? ['ok', `주소 변환 됨: ${k.addr} → PNU ${k.pnu}`] : ['warn', '주소 변환 결과 없음 (바다·산이면 정상)']; });
+  if(KGX_OFF) put('KGEOP 확장', 'warn', '안전 모드(?noext)라 확장을 안 씀');
+  else if(!kgExt) put('KGEOP 확장', 'warn', '연결 안 됨 — 확장이 설치·켜져 있는지, 조회기를 새로고침했는지 확인');
+  else await T('KGEOP 확장', async () => { const a = await kgCall('/geopass/api/getJusoList.do', { currentPage: 1, countPerPage: 1, type: 0, keyword: '증평읍 신동리 75' }); if(a.login) return ['bad', 'KGEOP 로그인 화면이 옴 — KGEOP 탭에서 로그인']; if(a.err || !a.json) return ['bad', '실패: ' + (a.err || 'HTTP ' + a.status + ' ' + (a.head || ''))]; const n = (((a.json.jusoResult || {}).jusoList) || []).length; return n ? ['ok', `확장 v${kgExt.v} · KGEOP 주소 검색 됨 (${n}건)`] : ['warn', `확장 v${kgExt.v} · KGEOP 응답은 왔는데 결과 0건 (응답 키: ${Object.keys(a.json).slice(0, 5).join(',')})`]; });
+  put('최근 오류', errLog.length ? 'warn' : 'ok', errLog.length ? errLog.slice(-5).join(' / ') : '없음');
+}
+$('#btnDiag').onclick = runDiag;
 $('#btnLog').onclick = () => { const l = $('#log'); l.style.display = l.style.display === 'block' ? 'none' : 'block'; };
 $('#btnSearch').onclick = () => suggest($('#search').value, true);
 $('#search').addEventListener('input', e => { clearTimeout(suggTimer); suggTimer = setTimeout(() => suggest(e.target.value), 350); });
