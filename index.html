@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>노선 필지 조회기 v47</title>
+<title>노선 필지 조회기 v49</title>
 <meta http-equiv="Cache-Control" content="no-cache">
 <style>/* required styles */
 
@@ -868,7 +868,17 @@ details.rc-more{margin:2px 0 6px;border-top:1px dashed #dee2e6;padding-top:4px} 
 .ge-t tr.ge-f td{padding:3px 5px;border-bottom:1px solid #f1f3f5;vertical-align:middle;overflow:hidden;text-overflow:ellipsis} .ge-t tr.ge-f.odd td{background:#fbfdff} .ge-t tr.ge-f.ex td{opacity:.45} .ge-t tr.ge-f td:nth-child(n+4){background:#fffdf0} .ge-t tr.ge-f.odd td:nth-child(n+4){background:#fffbe6}
 .ge-fl{white-space:nowrap} .ge-bn{font-size:10.5px;color:#868e96} .ge-use{white-space:nowrap} .ge-sg{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ge-in{width:100%;box-sizing:border-box;font-size:12px;padding:3px 4px;border:1px solid #dee2e6;border-radius:4px;background:#fff} .ge-in:focus{outline:2px solid #339af0;border-color:#339af0} .ge-hh{text-align:right}
-.ge-arw{color:#adb5bd} .ge-prog{font-size:12px;color:#1971c2;font-weight:700}
+.ge-arw{color:#adb5bd} .gcm{position:absolute;z-index:3000;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.2);padding:10px 12px;width:440px;font-size:12.5px}
+.gcm-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px} .gcm-sel{display:flex;flex-wrap:wrap;gap:4px;padding:6px;background:#e7f5ff;border-radius:6px;min-height:28px} .gcm-chip{background:#1c7ed6;color:#fff;border-radius:12px;padding:2px 9px;cursor:pointer;font-size:12px} .gcm-chip:hover{background:#e03131}
+.gcm-all{display:flex;flex-wrap:wrap;gap:3px;margin:6px 0} .gcm-all button{font-size:11.5px;padding:1px 7px;border:1px dashed #adb5bd;background:#fff;border-radius:10px;color:#495057}
+.gcm-opt{display:flex;flex-wrap:wrap;gap:4px 12px;margin:4px 0} .gcm-opt label{cursor:pointer} .gcm-pv{margin:6px 0;max-height:110px;overflow:auto} .gcm-pv table{border-collapse:collapse} .gcm-pv td,.gcm-pv th{border:1px solid #e9ecef;padding:1px 5px;white-space:nowrap} .gcm-pv th{background:#f8f9fa}
+.gcm-b{display:flex;gap:6px;align-items:center}
+.ge-help{margin:2px 0 6px;color:#495057;background:#f8f9fa;border-radius:6px;padding:5px 8px}
+.ge-lns{padding:3px 5px!important} .ge-ln{display:grid;grid-template-columns:minmax(110px,1fr) 74px 92px 18px;gap:4px;align-items:center;margin:2px 0} .ge-ln + .ge-ln{border-top:1px dashed #f0c36d;padding-top:3px}
+.ge-hhw{display:flex;align-items:center} .ge-hhw .ge-hh{text-align:center;width:40px;border-radius:0;font-weight:700} .ge-st{width:24px;height:24px;padding:0;border:1px solid #dee2e6;background:#fff;font-size:14px;line-height:1;cursor:pointer} .ge-st:first-child{border-radius:4px 0 0 4px} .ge-st:last-child{border-radius:0 4px 4px 0} .ge-st:hover{background:#e7f5ff}
+.ge-in::placeholder{color:#c5cad0;font-weight:400} .ge-lh{margin:0;font-weight:700} .ge-x{border:none;background:none;color:#ced4da;cursor:pointer;padding:0;font-size:12px} .ge-x:hover{color:#e03131} 
+.ge-add,.ge-q{font-size:11px;padding:0 6px;margin:2px 4px 0 0;border:1px dashed #adb5bd;background:#fff;color:#495057;border-radius:4px;cursor:pointer} .ge-q{border-style:solid;color:#2b8a3e;border-color:#b2f2bb}
+.ge-prog{font-size:12px;color:#1971c2;font-weight:700}
 .dq-more{margin:4px 0} .dq-more>summary{cursor:pointer;font-size:12px;color:#1c7ed6}
 .dq-t{width:100%;border-collapse:collapse;font-size:12px} .dq-t th{background:#f8f9fa;text-align:left;padding:3px 5px;position:sticky;top:-8px} .dq-t td{padding:3px 5px;border-bottom:1px solid #f1f3f5;vertical-align:top} .dq-t tr.on td{background:#fff4e6}
 body.dqmode #map{cursor:crosshair} #btnDragQ.on{background:#e3fafc;border-color:#0b7285;font-weight:700}
@@ -1342,7 +1352,7 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
 <div id="app">
 <header>
   <div class="hrow">
-    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v47</small></h1>
+    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v49</small></h1>
     <div class="grp">
       <span class="srch-wrap"><input id="search" type="text" placeholder="지번·주소·장소 검색 (예: 하계리 17-29, 17-29)" autocomplete="off"><div id="sugg"></div></span>
       <button id="btnSearch">검색</button><button id="btnJbList" title="지번 여러 개를 붙여 넣어 한꺼번에 조회 (엑셀에서 복사해 붙여넣기 가능)">📋 여러 지번</button>
@@ -2960,14 +2970,58 @@ function gasFloorChips(fr){
     return `<div class="fl-b">${multi ? `<i>${esc(rows[0].b)}</i>` : ''}${g.map(c => `<span class="fl-c gzc-${c.lv}${c.gb === '-' ? ' nofl' : ''}" title="${esc(c.raw)}${c.ar ? ' · ' + fmtM2(c.ar) + '㎡' : ''}\n${esc(c.why)}">${c.k1 ? `<b>${esc(c.k2 ? c.k1.replace('F', '') + '~' + c.k2 : c.k1)}</b> ` : ''}${esc(c.u || '용도?')}</span>`).join('')}</div>`; }).join('') + (byB.size > 3 ? `<div class="small">외 ${byB.size - 3}동</div>` : '');
 }
 /* 표 복사(TSV) — 엑셀에 붙여넣어 필터·피벗하기 좋게: 한 칸에 한 값 */
-const GAS_P_COLS = ['순번', '소재지', '지번', '지목', '소유구분', '확정 판단', '실제 용도', '실제 세대', '입력 메모', '판단(제안)', '공급 용도(제안)', '판단 근거', '주거 세대·가구', '세대', '가구', '호', '건물 수', '층별 요약', '무허가·변동', '메모', 'PNU'];
-const GAS_F_COLS = ['순번', '소재지', '지번', '소유구분', '건물', '구분', '층', '층 순서', '용도(대장)', '용도(줄임)', '면적㎡', '확정 판단', '실제 용도', '실제 세대', '입력 메모', '판단(제안)', '공급 용도(제안)', '판단 근거', '건물 세대', '건물 가구', '자료', 'PNU'];
-function gasPRow(r){ const j = gasJudge(r); const sumTxt = (() => { const byB = new Map(); j.fr.forEach(x => { if(!byB.has(x.bi)) byB.set(x.bi, []); byB.get(x.bi).push(x); }); return [...byB.values()].map(rows => (byB.size > 1 ? rows[0].b + ': ' : '') + rows.map(x => (x.gb === '-' ? '' : (x.gb === '옥탑' ? '옥탑' : x.gb === '지하' ? 'B' + ((String(x.no).match(/\d+/) || [''])[0]) : (String(x.no).match(/\d+/) || [''])[0] + 'F') + ' ') + x.short).join(', ')).join(' / '); })();
-  const es = gasEntSum(r);
-  return [r.no, areaLabel(r.addr), jibunNo(r.jibun), jimokName(r), ownerText(r) || '', es ? GAS_LV_X[es.lv][0] : '', es ? es.sup : '', es && es.hh ? es.hh : '', es ? es.memo : '', GAS_LV[j.lv][0], j.sup, j.why, j.units || '', j.hh || '', j.fm || '', j.ho || '', j.nb || '', sumTxt, j.unl ? j.unl[1] : '', (memoOf(r.pnu) || {}).text || '', r.pnu]; }
-function gasFRows(r){ return gasJudge(r).fr.map(x => [r.no, areaLabel(r.addr), jibunNo(r.jibun), ownerText(r) || '', x.b, x.gb, x.no, x.rank, x.use, x.short, x.ar ? Math.round(x.ar * 100) / 100 : '', ...(e => [e && e.lv ? GAS_LV_X[e.lv][0] : '', (e && e.sup) || '', e && e.hh !== '' && e.hh != null ? e.hh : '', (e && e.memo) || ''])(gasEntOf(r, x)), GAS_LV[x.lv][0], x.sup, x.why, x.hh || '', x.fm || '', x.src, r.pnu]); }
+/* v48: 내보내기 — '입력표' = 입력 줄(용도·등급·세대) 하나당 한 행. 한 층에 여러 줄이면 행이 나뉨. 입력 없는 층도 한 행 */
+const GAS_L_COLS = ['순번', '소재지', '지번', '지목', '소유구분', '건물', '층', '층 순서', '대장 용도', '면적㎡', '확정 판단', '실제 용도', '등급', '세대수', '메모', '판단(제안)', '공급 용도(제안)', '판단 근거', '대장 세대', '대장 가구', '자료', 'PNU'];
+const GAS_S_COLS = ['순번', '소재지', '지번', '지목', '소유구분', '확정 판단', '입력 세대 합', '용도·등급별 세대', '입력 메모', '판단(제안)', '공급 용도(제안)', '판단 근거', '대장 세대', '대장 가구', '건물 수', '층별 요약', '무허가·변동', 'PNU'];
+function gasLineRows(r){
+  const j = gasJudge(r), base = [r.no, areaLabel(r.addr), jibunNo(r.jibun), jimokName(r), ownerText(r) || ''];
+  if(!j.fr.length) return [base.concat(['', '', '', '', '', '', '', '', '', '', GAS_LV[j.lv][0], '', j.why, '', '', '', r.pnu])];
+  return j.fr.flatMap(x => { const e = gasEntOf(r, x) || {}, ls = gasLines(e), lv = e.lv ? GAS_LV_X[e.lv][0] : '';
+    const pre = base.concat([x.b, gasFlrLabel(x), x.rank, x.use, x.ar ? Math.round(x.ar * 100) / 100 : '']), post = [GAS_LV[x.lv][0], x.sup, x.why, x.hh || '', x.fm || '', x.src, r.pnu];
+    return (ls.length ? ls : [{}]).map((L1, li) => pre.concat([lv, L1.sup || '', L1.gr || '', L1.hh !== '' && L1.hh != null ? L1.hh : '', li === 0 ? e.memo || '' : '']).concat(post)); });
+}
+function gasSumRow(r){ const j = gasJudge(r), es = gasEntSum(r);
+  const sumTxt = (() => { const byB = new Map(); j.fr.forEach(x => { if(!byB.has(x.bi)) byB.set(x.bi, []); byB.get(x.bi).push(x); }); return [...byB.values()].map(rows => (byB.size > 1 ? rows[0].b + ': ' : '') + rows.map(x => (x.gb === '-' ? '' : gasFlrLabel(x) + ' ') + x.short).join(', ')).join(' / '); })();
+  return [r.no, areaLabel(r.addr), jibunNo(r.jibun), jimokName(r), ownerText(r) || '', es ? GAS_LV_X[es.lv][0] : '', es && es.hh ? es.hh : '', es ? es.byUse : '', es ? es.memo : '', GAS_LV[j.lv][0], j.sup, j.why, j.hh || '', j.fm || '', j.nb || '', sumTxt, j.unl ? j.unl[1] : '', r.pnu]; }
 const tsvCell = v => String(v == null ? '' : v).replace(/[\t\r\n]+/g, ' ');
-function gasTsv(kind){ const rs = dqRows(); return kind === 'f' ? [GAS_F_COLS].concat(rs.flatMap(gasFRows)).map(a => a.map(tsvCell).join('\t')).join('\n') : [GAS_P_COLS].concat(rs.map(gasPRow)).map(a => a.map(tsvCell).join('\t')).join('\n'); }
+/* v49: 필요한 열만 골라 클립보드로 (LS gasCopyCols) */
+const GAS_COPY_DEF = ['지번', '건물', '층', '실제 용도', '등급', '세대수', '메모'];
+function gasCopyCfg(){ let c; try{ c = JSON.parse(LS.get('gasCopyCfg', '') || 'null'); }catch(e){ c = null; } c = c || {}; return { cols: Array.isArray(c.cols) && c.cols.length ? c.cols.filter(x => GAS_L_COLS.includes(x)) : GAS_COPY_DEF.slice(), only: c.only !== false, head: c.head !== false, rep: c.rep !== false }; }
+function gasCopyTsv(){
+  const cf = gasCopyCfg(), idx = cf.cols.map(c => GAS_L_COLS.indexOf(c)).filter(i => i >= 0), iSup = GAS_L_COLS.indexOf('실제 용도'), iGr = GAS_L_COLS.indexOf('등급'), iHh = GAS_L_COLS.indexOf('세대수'), iLv = GAS_L_COLS.indexOf('확정 판단'), iMemo = GAS_L_COLS.indexOf('메모'), iJb = GAS_L_COLS.indexOf('지번');
+  let rows = dqRows().flatMap(gasLineRows);
+  if(cf.only) rows = rows.filter(a => a[iSup] || a[iGr] || a[iHh] !== '' || a[iMemo] || (a[iLv] && a[iLv] !== ''));
+  if(cf.only) rows = rows.filter(a => a[iLv] !== '제외');
+  const PARCEL = new Set(['순번', '소재지', '지번', '지목', '소유구분', 'PNU']);
+  const out = rows.map((a, i) => idx.map(k => (!cf.rep && i > 0 && PARCEL.has(GAS_L_COLS[k]) && rows[i - 1][iJb] === a[iJb] && rows[i - 1][0] === a[0]) ? '' : a[k]));
+  return { n: rows.length, text: (cf.head ? [cf.cols] : []).concat(out).map(a => a.map(tsvCell).join('\t')).join('\n') };
+}
+function gasCopyMenu(btn){
+  const doc = btn.ownerDocument; let m = doc.getElementById('gasCopyMenu'); if(m){ m.remove(); return; }
+  const cf = gasCopyCfg();
+  m = doc.createElement('div'); m.id = 'gasCopyMenu'; m.className = 'gcm';
+  const draw = () => { const c = gasCopyCfg();
+    m.innerHTML = `<div class="gcm-h"><b>클립보드로 보낼 열</b><span class="small">누른 순서 = 엑셀 열 순서</span></div>
+      <div class="gcm-sel">${c.cols.map((k, i) => `<span class="gcm-chip" data-rm="${esc(k)}" title="빼기">${i + 1}. ${esc(k)} ✕</span>`).join('') || '<span class="small">아래에서 고르세요</span>'}</div>
+      <div class="gcm-all">${GAS_L_COLS.filter(k => !c.cols.includes(k)).map(k => `<button data-ad="${esc(k)}">＋ ${esc(k)}</button>`).join('')}</div>
+      <div class="gcm-opt"><label><input type="checkbox" data-o="only" ${c.only ? 'checked' : ''}> 입력한 줄만 (제외 뺌)</label><label><input type="checkbox" data-o="head" ${c.head ? 'checked' : ''}> 머리글 줄</label><label title="끄면 같은 지번의 두 번째 줄부터 지번·소유 칸을 비움 (보기 좋게) — 켜면 줄마다 채움 (필터·피벗용)"><input type="checkbox" data-o="rep" ${c.rep ? 'checked' : ''}> 지번 줄마다 반복</label></div>
+      <div class="gcm-pv small"></div>
+      <div class="gcm-b"><button data-g="def">기본으로</button><span style="flex:1"></span><button data-g="go" class="primary">📋 복사 (<span class="gcm-n"></span>행)</button></div>`;
+    const set = o => { LS.set('gasCopyCfg', JSON.stringify(Object.assign(gasCopyCfg(), o))); draw(); };
+    m.querySelectorAll('[data-rm]').forEach(x => x.onclick = () => set({ cols: gasCopyCfg().cols.filter(k => k !== x.dataset.rm) }));
+    m.querySelectorAll('[data-ad]').forEach(x => x.onclick = () => set({ cols: gasCopyCfg().cols.concat([x.dataset.ad]) }));
+    m.querySelectorAll('[data-o]').forEach(x => x.onchange = () => set({ [x.dataset.o]: x.checked }));
+    m.querySelector('[data-g=def]').onclick = () => { LS.set('gasCopyCfg', ''); draw(); };
+    const t = gasCopyTsv(); m.querySelector('.gcm-n').textContent = t.n;
+    m.querySelector('.gcm-pv').innerHTML = (() => { const L = t.text.split('\n').slice(0, 4).map(r => r.split('\t')); return L.length ? `<table>${L.map((r, i) => `<tr>${r.map(v => i === 0 && c.head ? `<th>${esc(v)}</th>` : `<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</table>` : ''; })();
+    m.querySelector('[data-g=go]').onclick = async () => { const tt = gasCopyTsv(); if(!tt.n){ toast('보낼 줄이 없습니다 — 입력한 줄만 체크를 끄거나 값을 넣어 주세요.'); return; } toast(await copyText(tt.text) ? `${tt.n}행 · ${gasCopyCfg().cols.length}열을 복사했습니다 — 엑셀에서 붙여넣기(Ctrl+V)` : '복사하지 못했습니다.', 4500); m.remove(); };
+  };
+  draw();
+  const rc = btn.getBoundingClientRect(); m.style.left = Math.max(8, rc.left) + 'px'; m.style.top = (rc.bottom + 4 + (doc.defaultView.scrollY || 0)) + 'px';
+  doc.body.appendChild(m);
+  setTimeout(() => doc.addEventListener('mousedown', function off(ev){ if(!m.isConnected){ doc.removeEventListener('mousedown', off, true); return; } if(!m.contains(ev.target) && ev.target !== btn){ m.remove(); doc.removeEventListener('mousedown', off, true); } }, true), 0);
+}
+function gasTsv(kind){ const rs = dqRows(); const t = kind === 's' ? [GAS_S_COLS].concat(rs.map(gasSumRow)) : [GAS_L_COLS].concat(rs.flatMap(gasLineRows)); return t.map(a => a.map(tsvCell).join('\t')).join('\n'); }
 async function gasExcel(){
   const rs = dqRows(); if(!rs.length){ toast('표에 필지가 없습니다.'); return; }
   const wb = new ExcelJS.Workbook(); wb.creator = '노선 필지 조회기';
@@ -2977,87 +3031,134 @@ async function gasExcel(){
     rows.forEach(a => { const row = ws.addRow(a); const f = FILL[a[lvCol]]; if(f) row.getCell(lvCol + 1).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: f } }; });
     ws.autoFilter = { from: { row: 1, column: 1 }, to: { row: 1, column: cols.length } };
     cols.forEach((c, i) => ws.getColumn(i + 1).width = widths[i] || 12); return ws; };
-  const wsP = sheet('필지', GAS_P_COLS, rs.map(gasPRow), 9, [6, 14, 10, 6, 16, 11, 20, 9, 24, 10, 18, 36, 10, 6, 6, 6, 7, 40, 30, 24, 21]);
-  const wsF = sheet('층별', GAS_F_COLS, rs.flatMap(gasFRows), 15, [6, 14, 10, 14, 14, 6, 10, 7, 30, 12, 9, 11, 20, 9, 24, 10, 18, 36, 8, 8, 10, 21]);
-  /* 입력 칸(노란 바탕) + 확정 판단 고르기 목록 + 필지 경계 굵은 선 */
+  const wsL = sheet('입력표', GAS_L_COLS, rs.flatMap(gasLineRows), 15, [6, 14, 10, 6, 16, 14, 9, 7, 30, 9, 11, 22, 8, 8, 24, 10, 18, 36, 8, 8, 10, 21]);
+  sheet('필지 요약', GAS_S_COLS, rs.map(gasSumRow), 9, [6, 14, 10, 6, 16, 11, 9, 40, 24, 10, 18, 36, 8, 8, 7, 40, 30, 21]);
   const YEL = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFFF9DB' } };
-  [[wsP, 6], [wsF, 12]].forEach(([ws, c0]) => { ws.getRow(1).eachCell((c, i) => { if(i >= c0 && i < c0 + 4) c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFFE066' } }; });
-    for(let i = 2; i <= ws.rowCount; i++){ for(let c = c0; c < c0 + 4; c++) ws.getRow(i).getCell(c).fill = YEL;
-      ws.getRow(i).getCell(c0).dataValidation = { type: 'list', allowBlank: true, formulae: ['"수요 높음,확인 필요,수요 낮음,제외"'] };
-      ws.getRow(i).getCell(c0 + 1).dataValidation = { type: 'list', allowBlank: true, showErrorMessage: false, formulae: ['"' + GAS_SUP_LIST.filter(v => !v.includes(',')).join(',') + '"'] }; } });
-  for(let i = 3; i <= wsF.rowCount; i++) if(wsF.getRow(i).getCell(3).value !== wsF.getRow(i - 1).getCell(3).value) wsF.getRow(i).eachCell({ includeEmpty: true }, c => { c.border = { top: { style: 'medium', color: { argb: 'FF868E96' } } }; });
+  wsL.getRow(1).eachCell((c, i) => { if(i >= 11 && i <= 15) c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFFE066' } }; });
+  for(let i = 2; i <= wsL.rowCount; i++){ const row = wsL.getRow(i); for(let c = 11; c <= 15; c++) row.getCell(c).fill = YEL;
+    row.getCell(11).dataValidation = { type: 'list', allowBlank: true, formulae: ['"수요 높음,확인 필요,수요 낮음,제외"'] };
+    row.getCell(12).dataValidation = { type: 'list', allowBlank: true, showErrorMessage: false, formulae: ['"' + GAS_SUP_LIST.filter(v => !v.includes(',')).join(',') + '"'] };
+    row.getCell(13).dataValidation = { type: 'list', allowBlank: true, showErrorMessage: false, formulae: ['"' + GAS_GR_LIST.join(',') + '"'] };
+    row.getCell(14).dataValidation = { type: 'whole', operator: 'greaterThanOrEqual', allowBlank: true, showErrorMessage: true, formulae: [0] };
+    if(i > 2 && row.getCell(3).value !== wsL.getRow(i - 1).getCell(3).value) row.eachCell({ includeEmpty: true }, c => { c.border = { top: { style: 'medium', color: { argb: 'FF868E96' } } }; }); }
   const ws = wb.addWorksheet('판단 기준'); ws.getColumn(1).width = 14; ws.getColumn(2).width = 60; ws.getColumn(3).width = 22; ws.getColumn(4).width = 40;
   ws.addRow(['판단 기준 — 층 용도(건축물대장 층별현황 주용도·기타용도)로 1차 분류, 필지는 층 중 가장 높은 단계']).font = { bold: true };
   ws.addRow(['수요 높음', '주거(단독·다가구·다세대·아파트 등), 음식·숙박·세탁·미용, 목욕·체육']); ws.addRow(['확인 필요', '근린생활(업종 미상)·업무·공공·공장·오피스텔·고시원, 용도 정보 없음, 지도엔 건물이 있는데 대장 없음(무허가 의심)']); ws.addRow(['수요 낮음', '창고·축사·주차·옥탑·설비 공간']); ws.addRow([]);
   ws.addRow(['판단', '용도에 들어 있는 말', '공급 용도(1차)', '이유']).font = { bold: true };
   GAS_RULES.forEach(g => ws.addRow([GAS_LV[g.lv][0], g.re.source.replace(/\[\.·\]\?/g, '').replace(/\\/g, '').split('|').join(', '), g.sup, g.why]));
-  ws.addRow([]); ws.addRow(['주의', '공급규정상 정식 용도·요금·설치 가능 여부는 실사용·가스 요청(취사/난방)·계량기 수에 따라 달라짐 — 현장 확인 후 확정']);
+  ws.addRow([]); ws.addRow(['입력표', '층마다 입력한 줄(실제 용도·등급·세대수) 하나가 한 행 — 한 층에 용도·등급이 다른 세대가 섞이면 줄을 나눠 적음. 세대수 합계는 피벗·SUMIF로']);
+  ws.addRow(['주의', '공급규정상 정식 용도·요금·설치 가능 여부는 실사용·가스 요청(취사/난방)·계량기 수에 따라 달라짐 — 현장 확인 후 확정']);
   ws.addRow(['자료', `층별: 건축물대장 층별개요(국토교통부 건축HUB) 또는 KGEOP · 세대·가구: 건축물대장 표제부 · 만든 날 ${new Date().toLocaleString('ko-KR')}`]);
   const buf = await wb.xlsx.writeBuffer();
-  await offerSave(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), '건물·층별 판단 엑셀', (dqOpt.title || '영역 필지').replace(/[^\w가-힣 ·-]/g, '').trim() + '_층별판단', '.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+  await offerSave(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), '건물·층별 입력 엑셀', (dqOpt.title || '영역 필지').replace(/[^\w가-힣 ·-]/g, '').trim() + '_층별입력', '.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
 }
 function gasRuleHtml(){ return `<details class="dq-rule"><summary>판단 기준 보기</summary><div class="small" style="margin:4px 0">층 용도(대장 원문)로 나누고, 필지는 층 중 <b>가장 높은 단계</b>로 정합니다. 칩에 마우스를 올리면 근거가 보입니다.</div><table class="dq-rt">${GAS_RULES.map(g => `<tr><td>${gasLvTag(g.lv)}</td><td>${esc(g.why)}</td><td class="small">${esc(g.sup)}</td></tr>`).join('')}<tr><td>${gasLvTag('ck')}</td><td>지도엔 건물이 있는데 대장 없음(무허가 의심) · 용도 정보 없음</td><td class="small">현장 확인</td></tr></table><div class="small" style="color:#868e96;margin-top:4px">1차 분류입니다. 정식 용도·요금·설치 가능 여부는 실사용·가스 요청(취사/난방)·계량기 수로 현장 확인 후 확정.</div></details>`; }
 
-/* ===== v47: 층별 직접 입력 — 확정 판단 · 실제 용도 · 세대수 · 메모 (브라우저에 저장, 엑셀로 나감) ===== */
+/* ===== v48: 층별 직접 입력 — 층마다 '줄'(실제 용도 · 등급 · 세대수) 여러 개 + 확정 판단 · 메모 =====
+   저장 LS gasEntry {key: {lv, memo, lines:[{sup, gr, hh}], t}} (v47 {sup, hh}도 읽음) */
 const GAS_SUP_LIST = ['주택용(취사)', '주택용(개별난방)', '주택용(취사+개별난방)', '주택용(중앙난방)', '일반용1(영업용1)', '일반용2(영업용2)', '업무난방용', '산업용', '냉난방공조용', '연료전지용', '해당 없음(미사용)', '공실', '현장 확인 필요'];
+const GAS_GR_LIST = ['1.6등급', '2.5등급', '4등급', '6등급', '10등급', '16등급', '25등급', '40등급', '65등급', '100등급'];
+/* '2.5' · 'g2.5' · 'G2.5' · '2.5등급' → '2.5등급' (숫자가 없으면 쓴 그대로) */
+function grNorm(v){ const t = String(v == null ? '' : v).trim(); if(!t) return ''; const m = t.replace(/\s/g, '').match(/^[gG]?(\d+(?:\.\d+)?)(?:등급)?$/); return m ? m[1] + '등급' : t; }
 const GAS_IN_LV = [['', '— 제안대로'], ['hi', '수요 높음'], ['ck', '확인 필요'], ['lo', '수요 낮음'], ['x', '제외']];
 let gasEnt = (() => { try{ return JSON.parse(LS.get('gasEntry', '') || '{}') || {}; }catch(e){ return {}; } })();
-function gasEntSave(){ try{ LS.set('gasEntry', JSON.stringify(gasEnt)); }catch(e){ toast('입력값 저장 공간이 부족합니다 — 엑셀로 내보내 두세요.'); } }
+let gasGrLast = (() => { try{ return JSON.parse(LS.get('gasGrLast', '') || '{}') || {}; }catch(e){ return {}; } })();
+function gasEntSave(){ try{ LS.set('gasEntry', JSON.stringify(gasEnt)); LS.set('gasGrLast', JSON.stringify(gasGrLast)); }catch(e){ toast('입력값 저장 공간이 부족합니다 — 엑셀로 내보내 두세요.'); } }
 function gasKey(r, x){ return [r.pnu, x.bi, x.rank, String(x.use || '').slice(0, 40)].join('|'); }
+function gasLines(e){ if(!e) return []; if(Array.isArray(e.lines)) return e.lines.map(L1 => L1 && L1.gr && /^[gG]/.test(L1.gr) ? Object.assign({}, L1, { gr: grNorm(L1.gr) }) : L1); return (e.sup || (e.hh !== '' && e.hh != null)) ? [{ sup: e.sup || '', gr: e.gr || '', hh: e.hh }] : []; }
+function gasLineFilled(L1){ return !!(L1 && (L1.sup || L1.gr || (L1.hh !== '' && L1.hh != null))); }
 function gasEntOf(r, x){ return gasEnt[gasKey(r, x)] || null; }
-function gasEntFilled(e){ return !!(e && (e.lv || e.sup || e.hh !== '' && e.hh != null || e.memo)); }
+function gasEntFilled(e){ return !!(e && (e.lv || e.memo || gasLines(e).some(gasLineFilled))); }
 const GAS_LV_X = Object.assign({}, GAS_LV, { x: ['제외', -1] });
-/* 필지의 확정 값 합 (입력이 있는 층만) */
 function gasEntSum(r){
   const fr = gasJudge(r).fr, es = fr.map(x => gasEntOf(r, x)).filter(gasEntFilled);
   if(!es.length) return null;
   const lvs = fr.map(x => { const e = gasEntOf(r, x); return e && e.lv ? e.lv : x.lv; }).filter(v => v !== 'x');
   const top = lvs.length ? Math.max(...lvs.map(v => GAS_LV[v][1])) : -1;
-  const sups = [...new Set(fr.map(x => (gasEntOf(r, x) || {}).sup).filter(Boolean))];
-  const hh = fr.reduce((a, x) => a + (Number((gasEntOf(r, x) || {}).hh) || 0), 0);
-  return { lv: top < 0 ? 'x' : Object.keys(GAS_LV).find(k => GAS_LV[k][1] === top), sup: sups.join(' + '), hh, n: es.length, of: fr.length, memo: fr.map(x => (gasEntOf(r, x) || {}).memo).filter(Boolean).join(' / ') };
+  const by = new Map(); let hh = 0;
+  fr.forEach(x => { const e = gasEntOf(r, x); if(!e || e.lv === 'x') return; gasLines(e).filter(gasLineFilled).forEach(L1 => { const k = [L1.sup || '용도?', L1.gr].filter(Boolean).join(' '); const n = Number(L1.hh) || 0; by.set(k, (by.get(k) || 0) + n); hh += n; }); });
+  return { lv: top < 0 ? 'x' : Object.keys(GAS_LV).find(k => GAS_LV[k][1] === top), sup: [...new Set([...by.keys()].map(k => k.replace(/ G[\d.]+$/, '')))].join(' + '), byUse: [...by.entries()].map(([k, n]) => `${k} ×${n}`).join(' / '), hh, n: es.length, of: fr.length, memo: fr.map(x => (gasEntOf(r, x) || {}).memo).filter(Boolean).join(' / ') };
 }
-function gasFlrLabel(x){ return x.gb === '-' ? '(층별 없음)' : x.gb === '옥탑' ? '옥탑' + ((String(x.no).match(/\d+/) || [''])[0] > 1 ? (String(x.no).match(/\d+/) || [''])[0] : '') : x.gb === '지하' ? '지하 ' + ((String(x.no).match(/\d+/) || [''])[0]) + '층' : ((String(x.no).match(/\d+/) || [x.no])[0]) + '층'; }
+function gasFlrLabel(x){ const d = (String(x.no).match(/\d+/) || [''])[0]; return x.gb === '-' ? '(층별 없음)' : x.gb === '옥탑' ? '옥탑' + (d > 1 ? d : '') : x.gb === '지하' ? '지하' + d + '층' : (d || x.no) + '층'; }
+function gasSumHtml(r){ const j = gasJudge(r), es = gasEntSum(r);
+  return `제안 ${gasLvTag(j.lv)}${j.units ? ` <span class="small">대장 ${j.hh ? j.hh + '세대' : j.fm ? j.fm + '가구' : '1가구'}</span>` : ''}${es ? ` <span class="ge-arw">→</span> 확정 ${es.lv === 'x' ? '<span class="gz gz-no">제외</span>' : gasLvTag(es.lv)}${es.hh ? ` <b>${es.hh}세대</b>` : ''}${es.byUse ? ` <span class="small">${esc(es.byUse)}</span>` : ''}` : ''}`; }
+function gasLineHtml(L1, li, hint){ return `<div class="ge-ln" data-li="${li}"><input class="ge-in" data-f="sup" list="gasSupList" value="${esc(L1.sup || '')}" placeholder="${esc(hint.sup || '용도')}"><input class="ge-in ge-gr" data-f="gr" list="gasGrList" value="${esc(L1.gr || '')}" placeholder="${esc(grNorm(gasGrLast[L1.sup || hint.sup]) || '등급')}"><span class="ge-hhw"><button class="ge-st" data-st="-1" tabindex="-1">−</button><input class="ge-in ge-hh" data-f="hh" inputmode="numeric" value="${L1.hh !== '' && L1.hh != null ? esc(L1.hh) : ''}" placeholder="${esc(hint.hh || '')}"><button class="ge-st" data-st="1" tabindex="-1">+</button></span><button class="ge-x" data-lx tabindex="-1" title="이 줄 지우기">✕</button></div>`; }
 function gasEntryHtml(rows){
-  let nF = 0, nE = 0;
-  const body = rows.map((r, pi) => { const j = gasJudge(r), es = gasEntSum(r);
-    const head = `<tr class="ge-p${pi % 2 ? ' odd' : ''}" data-dq="${r.pnu}"><td colspan="7"><span class="ge-no">${r.no}</span><b class="ge-jb">${esc(jibunNo(r.jibun))}</b> <span class="small">${esc(areaLabel(r.addr))} · ${esc(jimokName(r))}</span> <span style="color:${COLORS[r.ownerClass]};font-size:12px">${esc(ownerText(r) || '')}</span>
-      <span class="ge-sum">${gasSumHtml(r)}</span>
-      ${j.fr.length ? `<button class="ge-fill" data-fill="${r.pnu}" title="빈 칸만 제안 값으로 채움 (판단·공급 용도, 주거 층에 대장 세대)">↓ 제안대로</button>` : ''}${j.unl ? `<div class="bu-f ${j.unl[0]}" style="font-size:11px;margin-top:2px">⚠ ${esc(j.unl[1])}</div>` : ''}</td></tr>`;
-    if(!j.fr.length) return head + `<tr class="ge-f${pi % 2 ? ' odd' : ''}"><td></td><td colspan="6" class="small" style="color:#adb5bd">${j.lv === 'ck' ? '지도엔 건물이 있는데 대장 없음 — 현장 확인' : '건물 없음'}</td></tr>`;
-    let lastB = null;
-    return head + j.fr.map(x => { nF++; const e = gasEntOf(r, x) || {}; if(gasEntFilled(e)) nE++; const k = gasKey(r, x), bnm = x.bi !== lastB && j.nb > 1 ? x.b : ''; lastB = x.bi;
+  const body = rows.map((r, pi) => { const j = gasJudge(r);
+    const head = `<tr class="ge-p${pi % 2 ? ' odd' : ''}" data-dq="${r.pnu}"><td colspan="6"><span class="ge-no">${r.no}</span><b class="ge-jb">${esc(jibunNo(r.jibun))}</b> <span class="small">${esc(areaLabel(r.addr))} · ${esc(jimokName(r))}</span> <span style="color:${COLORS[r.ownerClass]};font-size:12px">${esc(ownerText(r) || '')}</span>
+      <span class="ge-sum">${gasSumHtml(r)}</span>${j.fr.length ? `<button class="ge-fill" data-fill="${r.pnu}" title="빈 칸만 제안 값으로 채움 (판단·용도, 주거 층에 대장 세대)">↓ 제안대로</button>` : ''}${j.unl ? `<div class="bu-f ${j.unl[0]}" style="font-size:11px;margin-top:2px">⚠ ${esc(j.unl[1])}</div>` : ''}</td></tr>`;
+    if(!j.fr.length) return head + `<tr class="ge-f${pi % 2 ? ' odd' : ''}"><td></td><td colspan="5" class="small" style="color:#adb5bd">${j.lv === 'ck' ? '지도엔 건물이 있는데 대장 없음 — 현장 확인' : '건물 없음'}</td></tr>`;
+    let lastB = null; const firstRes = new Set();
+    return head + j.fr.map(x => { const e = gasEntOf(r, x) || {}, k = gasKey(r, x), bnm = x.bi !== lastB && j.nb > 1 ? x.b : ''; lastB = x.bi;
+      let hh = ''; if(x.sup.startsWith('주택용') && !firstRes.has(x.bi)){ firstRes.add(x.bi); hh = x.hh || x.fm || ''; }
+      const hint = { sup: x.sup === '-' ? '' : x.sup, hh }, ls = gasLines(e);
       return `<tr class="ge-f${pi % 2 ? ' odd' : ''}${e.lv === 'x' ? ' ex' : ''}" data-k="${esc(k)}"><td class="ge-fl">${bnm ? `<div class="ge-bn">${esc(bnm)}</div>` : ''}<b>${esc(gasFlrLabel(x))}</b></td>
-        <td class="ge-use" title="${esc(x.use)}${x.ar ? ' · ' + fmtM2(x.ar) + '㎡' : ''}">${esc(x.short || x.use || '-')}${x.ar ? `<span class="small"> ${fmtM2(x.ar)}㎡</span>` : ''}</td>
-        <td><span class="fl-c gzc-${x.lv}" title="${esc(x.why)}">${esc(GAS_LV[x.lv][0])}</span><div class="small ge-sg">${esc(x.sup === '-' ? '' : x.sup)}</div></td>
+        <td class="ge-use" title="${esc(x.use)}${x.ar ? ' · ' + fmtM2(x.ar) + '㎡' : ''}">${esc(x.short || x.use || '-')}${x.ar ? `<div class="small">${fmtM2(x.ar)}㎡</div>` : ''}</td>
+        <td><span class="fl-c gzc-${x.lv}" title="${esc(x.why)}">${esc(GAS_LV[x.lv][0])}</span></td>
         <td><select class="ge-in" data-f="lv">${GAS_IN_LV.map(([v, t]) => `<option value="${v}"${(e.lv || '') === v ? ' selected' : ''}>${t}</option>`).join('')}</select></td>
-        <td><input class="ge-in" data-f="sup" list="gasSupList" value="${esc(e.sup || '')}" placeholder="${esc(x.sup === '-' ? '' : x.sup)}"></td>
-        <td><input class="ge-in ge-hh" data-f="hh" type="number" min="0" step="1" value="${e.hh != null ? esc(e.hh) : ''}" placeholder="${x.sup.startsWith('주택용') && x.hh && x === j.fr.find(y => y.bi === x.bi && y.sup.startsWith('주택용')) ? x.hh : ''}"></td>
+        <td class="ge-lns" data-hint='${esc(JSON.stringify(hint))}'>${(ls.length ? ls : [{}]).map((L1, li) => gasLineHtml(L1, li, hint)).join('')}<button class="ge-add" data-add tabindex="-1" title="이 층에 용도·등급이 다른 세대가 섞여 있으면 줄을 더함 (Ctrl+Enter)">＋ 줄 추가</button>${hh ? `<button class="ge-q" data-q="${esc(hh)}" tabindex="-1" title="대장 세대수를 넣음">대장 ${esc(hh)}</button>` : ''}</td>
         <td><input class="ge-in ge-memo" data-f="memo" value="${esc(e.memo || '')}" placeholder="현장 메모"></td></tr>`; }).join('');
   }).join('');
-  return { html: `<datalist id="gasSupList">${GAS_SUP_LIST.map(v => `<option value="${esc(v)}">`).join('')}</datalist><table class="ge-t"><colgroup><col style="width:74px"><col><col style="width:82px"><col style="width:104px"><col style="width:150px"><col style="width:58px"><col style="width:22%"></colgroup><thead><tr><th>층</th><th>대장 용도</th><th>제안</th><th class="ge-h">확정 판단</th><th class="ge-h">실제 용도</th><th class="ge-h">세대</th><th class="ge-h">메모</th></tr></thead><tbody>${body}</tbody></table>`, nF, nE };
+  return { html: `<datalist id="gasSupList">${GAS_SUP_LIST.map(v => `<option value="${esc(v)}">`).join('')}</datalist><datalist id="gasGrList">${GAS_GR_LIST.map(v => `<option value="${v}">`).join('')}</datalist>
+    <div class="ge-help small">층마다 <b>실제 용도 · 등급 · 세대수</b>를 적습니다. 한 층에 다른 용도·등급이 섞이면 <b>＋ 줄 추가</b>(Ctrl+Enter) — 엑셀·복사에선 줄마다 한 행. <b>Enter</b> 아래 칸 · <b>Ctrl+D</b> 위 칸 값 복사 · 세대 칸에서 <b>↑↓</b> 또는 −/+ 로 1씩.</div>
+    <table class="ge-t"><colgroup><col style="width:70px"><col style="width:96px"><col style="width:72px"><col style="width:104px"><col><col style="width:22%"></colgroup><thead><tr><th>층</th><th>대장 용도</th><th>제안</th><th class="ge-h">확정 판단</th><th class="ge-h"><div class="ge-ln ge-lh"><span>실제 용도</span><span>등급</span><span style="text-align:center">세대수</span><span></span></div></th><th class="ge-h">메모</th></tr></thead><tbody>${body}</tbody></table>` };
 }
-function gasSumHtml(r){ const j = gasJudge(r), es = gasEntSum(r);
-  return `제안 ${gasLvTag(j.lv)}${j.units ? ` <span class="small">대장 ${j.hh ? j.hh + '세대' : j.fm ? j.fm + '가구' : '1가구'}</span>` : ''}${es ? ` <span class="ge-arw">→</span> 확정 ${es.lv === 'x' ? '<span class="gz gz-no">제외</span>' : gasLvTag(es.lv)}${es.hh ? ` <b>${es.hh}세대</b>` : ''}${es.sup ? ` <span class="small">${esc(es.sup)}</span>` : ''}` : ''}`; }
+function gasRowSave(fb, tr){
+  const k = tr.dataset.k, e = Object.assign({}, gasEnt[k] || {});
+  const lv = tr.querySelector('[data-f=lv]'), memo = tr.querySelector('[data-f=memo]');
+  e.lv = lv ? lv.value : ''; e.memo = memo ? memo.value.trim() : '';
+  e.lines = [...tr.querySelectorAll('.ge-ln')].map(d => { const g = f => d.querySelector(`[data-f=${f}]`).value.trim(); const hv = g('hh').replace(/[^\d]/g, ''); return { sup: g('sup'), gr: grNorm(g('gr')), hh: hv === '' ? '' : Number(hv) }; });
+  e.lines.forEach(L1 => { if(L1.sup && L1.gr) gasGrLast[L1.sup] = L1.gr; });
+  delete e.sup; delete e.hh; e.t = Date.now();
+  if(gasEntFilled(e)) gasEnt[k] = e; else delete gasEnt[k];
+  gasEntSave(); tr.classList.toggle('ex', e.lv === 'x'); gasEntProg(fb);
+  const pnu = k.split('|')[0], r = dqList.find(x => x.pnu === pnu), hd = r && fb.querySelector(`tr.ge-p[data-dq="${pnu}"] .ge-sum`); if(hd) hd.innerHTML = gasSumHtml(r);
+}
 function gasEntryBind(fb){
-  const doc = fb.ownerDocument;
-  const save = el => { const tr = el.closest('tr[data-k]'); if(!tr) return; const k = tr.dataset.k, e = Object.assign({}, gasEnt[k] || {});
-    e[el.dataset.f] = el.dataset.f === 'hh' ? (el.value === '' ? '' : Math.max(0, Math.round(Number(el.value)))) : el.value.trim(); e.t = Date.now();
-    if(gasEntFilled(e)) gasEnt[k] = e; else delete gasEnt[k]; gasEntSave(); tr.classList.toggle('ex', e.lv === 'x'); gasEntProg(fb);
-    const pnu = k.split('|')[0], r = dqList.find(x => x.pnu === pnu), hd = r && fb.querySelector(`tr.ge-p[data-dq="${pnu}"] .ge-sum`); if(hd) hd.innerHTML = gasSumHtml(r); };
-  fb.querySelectorAll('.ge-in').forEach(el => { el.addEventListener('change', () => save(el)); el.addEventListener('click', ev => ev.stopPropagation());
-    el.addEventListener('keydown', ev => { if(ev.key !== 'Enter' && !(ev.key === 'ArrowDown' && el.tagName === 'INPUT' && el.type !== 'number') && !(ev.key === 'ArrowUp' && el.tagName === 'INPUT' && el.type !== 'number')) return; ev.preventDefault(); ev.stopPropagation(); save(el);
-      const col = [...fb.querySelectorAll(`.ge-in[data-f="${el.dataset.f}"]`)], i = col.indexOf(el), nx = col[i + (ev.key === 'ArrowUp' || (ev.key === 'Enter' && ev.shiftKey) ? -1 : 1)]; if(nx){ nx.focus(); if(nx.select) nx.select(); } }); });
+  const cols = f => [...fb.querySelectorAll(`.ge-in[data-f="${f}"]`)];
+  const bindIn = el => {
+    const tr = () => el.closest('tr[data-k]');
+    el.addEventListener('change', () => { if(el.dataset.f === 'gr') el.value = grNorm(el.value); gasRowSave(fb, tr()); });
+    el.addEventListener('click', ev => ev.stopPropagation());
+    el.addEventListener('focus', () => { if(el.select && el.tagName === 'INPUT') setTimeout(() => { try{ el.select(); }catch(x){} }, 0); });
+    el.addEventListener('keydown', ev => {
+      const f = el.dataset.f;
+      if(f === 'hh' && (ev.key === 'ArrowUp' || ev.key === 'ArrowDown') && !ev.ctrlKey){ ev.preventDefault(); ev.stopPropagation(); const v = Math.max(0, (Number(el.value || el.placeholder) || 0) + (ev.key === 'ArrowUp' ? 1 : -1)); el.value = v; gasRowSave(fb, tr()); return; }
+      if(ev.ctrlKey && (ev.key === 'd' || ev.key === 'D')){ ev.preventDefault(); ev.stopPropagation(); const c = cols(f), i = c.indexOf(el); const up = c.slice(0, i).reverse().find(x => x.value); if(up){ el.value = up.value; gasRowSave(fb, tr()); } return; }
+      if(ev.ctrlKey && ev.key === 'Enter'){ ev.preventDefault(); ev.stopPropagation(); const t = tr(); gasRowSave(fb, t); gasAddLine(fb, t, el.closest('.ge-ln')); return; }
+      const nav = ev.key === 'Enter' || (ev.key === 'ArrowDown' && f !== 'lv' && f !== 'hh') || (ev.key === 'ArrowUp' && f !== 'lv' && f !== 'hh');
+      if(!nav) return; ev.preventDefault(); ev.stopPropagation();
+      if(el.tagName === 'INPUT' && !el.value && el.placeholder && f === 'hh' && ev.key === 'Enter' && /^\d+$/.test(el.placeholder)){ el.value = el.placeholder; }
+      gasRowSave(fb, tr());
+      const c = cols(f), i = c.indexOf(el), nx = c[i + (ev.key === 'ArrowUp' || (ev.key === 'Enter' && ev.shiftKey) ? -1 : 1)]; if(nx) nx.focus(); });
+  };
+  fb.querySelectorAll('.ge-in').forEach(bindIn);
+  const lineBind = d => { d.querySelectorAll('.ge-in').forEach(bindIn); lineBind2(d); };
+  fb.querySelectorAll('.ge-ln').forEach(lineBind2);
+  function lineBind2(d){ d.querySelectorAll('[data-st]').forEach(b => b.onclick = ev => { ev.stopPropagation(); const inp = d.querySelector('[data-f=hh]'); inp.value = Math.max(0, (Number(inp.value || (b.dataset.st > 0 ? 0 : inp.placeholder)) || 0) + Number(b.dataset.st)); gasRowSave(fb, d.closest('tr[data-k]')); });
+    const x = d.querySelector('[data-lx]'); if(x) x.onclick = ev => { ev.stopPropagation(); const t = d.closest('tr[data-k]'), box = d.parentNode; if(box.querySelectorAll('.ge-ln').length > 1) d.remove(); else d.querySelectorAll('.ge-in').forEach(i => i.value = ''); gasRowSave(fb, t); }; }
+  fb._geLineBind = lineBind;
+  fb.querySelectorAll('[data-add]').forEach(b => b.onclick = ev => { ev.stopPropagation(); const t = b.closest('tr[data-k]'); const ls = t.querySelectorAll('.ge-ln'); gasAddLine(fb, t, ls[ls.length - 1]); });
+  fb.querySelectorAll('[data-q]').forEach(b => b.onclick = ev => { ev.stopPropagation(); const t = b.closest('tr[data-k]'), inp = t.querySelector('.ge-ln [data-f=hh]'); inp.value = b.dataset.q; gasRowSave(fb, t); });
   fb.querySelectorAll('[data-fill]').forEach(b => b.onclick = ev => { ev.stopPropagation(); const r = dqList.find(x => x.pnu === b.dataset.fill); if(!r) return; gasFillSuggest(r); renderDq(); });
   fb.querySelectorAll('tr.ge-p').forEach(tr => tr.onclick = ev => { if(ev.target.closest('button,select,input')) return; const r = dqList.find(x => x.pnu === tr.dataset.dq); if(r) dqPick(r); });
 }
+function gasAddLine(fb, tr, after){
+  const box = tr.querySelector('.ge-lns'), hint = (() => { try{ return JSON.parse(box.dataset.hint || '{}'); }catch(e){ return {}; } })();
+  const n = box.querySelectorAll('.ge-ln').length, prev = after ? { sup: after.querySelector('[data-f=sup]').value, gr: '', hh: '' } : {};
+  const tmp = fb.ownerDocument.createElement('div'); tmp.innerHTML = gasLineHtml(prev, n, { sup: hint.sup });
+  const d = tmp.firstElementChild; (after && after.nextSibling ? box.insertBefore(d, after.nextSibling) : box.insertBefore(d, box.querySelector('[data-add]')));
+  fb._geLineBind(d); const g = d.querySelector('[data-f=gr]'); g.focus();
+}
 function gasFillSuggest(r){ const j = gasJudge(r); const firstRes = new Set();
-  j.fr.forEach(x => { const k = gasKey(r, x), e = Object.assign({}, gasEnt[k] || {});
-    if(!e.lv) e.lv = x.lv; if(!e.sup && x.sup && x.sup !== '-') e.sup = x.sup;
-    if((e.hh === '' || e.hh == null) && x.sup.startsWith('주택용') && !firstRes.has(x.bi)){ firstRes.add(x.bi); const v = x.hh || x.fm || 1; e.hh = v; }
-    e.t = Date.now(); gasEnt[k] = e; });
+  j.fr.forEach(x => { const k = gasKey(r, x), e = Object.assign({}, gasEnt[k] || {}), ls = gasLines(e).map(L1 => Object.assign({}, L1));
+    if(!e.lv) e.lv = x.lv; if(!ls.length) ls.push({ sup: '', gr: '', hh: '' });
+    if(!ls[0].sup && x.sup && x.sup !== '-') ls[0].sup = x.sup;
+    if(!ls[0].gr && ls[0].sup && gasGrLast[ls[0].sup]) ls[0].gr = grNorm(gasGrLast[ls[0].sup]);
+    if((ls[0].hh === '' || ls[0].hh == null) && x.sup.startsWith('주택용') && !firstRes.has(x.bi)){ firstRes.add(x.bi); ls[0].hh = x.hh || x.fm || 1; }
+    e.lines = ls; delete e.sup; delete e.hh; e.t = Date.now(); gasEnt[k] = e; });
   gasEntSave(); }
-function gasEntProg(fb){ const el = fb.querySelector('.ge-prog'); if(!el) return; const rows = dqRows(); let n = 0, f = 0; rows.forEach(r => gasJudge(r).fr.forEach(x => { n++; if(gasEntFilled(gasEntOf(r, x))) f++; })); el.textContent = `입력 ${f}/${n}층`; }
+function gasEntProg(fb){ const el = fb.querySelector('.ge-prog'); if(!el) return; const rows = dqRows(); let n = 0, f = 0, hh = 0; rows.forEach(r => { gasJudge(r).fr.forEach(x => { n++; if(gasEntFilled(gasEntOf(r, x))) f++; }); const es = gasEntSum(r); if(es) hh += es.hh; }); el.textContent = `입력 ${f}/${n}층 · 입력 세대 합 ${hh}`; }
 function bldUseBox(r){
   const u = bldUse(r); if(!u) return '';
   const rows = [];
@@ -4168,7 +4269,7 @@ function openDq(){
   el.querySelector('[data-fx]').onclick = () => { el.style.display = 'none'; dqSeq++; dqLayer.clearLayers(); dqList = []; };
   el.querySelector('.fbtn').innerHTML = (dqOpt.near ? `<select data-q="nm" title="노선에서 양옆 몇 m">${[15, 30, 50, 80, 100].map(v => `<option value="${v}"${v === dqOpt.near ? ' selected' : ''}>양옆 ${v}m</option>`).join('')}</select>` : '') + '<button data-q="copy" title="표를 복사해 엑셀에 붙여넣기">📋 표 복사</button><button data-q="again" title="다른 곳을 끌어서 다시 보기">⬚ 다시 끌기</button>';
   { const nm = el.querySelector('[data-q=nm]'); if(nm) nm.onchange = () => nearRouteQuery(nm.value); }
-  el.querySelector('[data-q=copy]').onclick = async () => toast(await copyText(dqOpt.bld ? gasTsv('p') : dqTsv()) ? '표를 복사했습니다. 엑셀에 붙여넣으세요.' : '복사하지 못했습니다.', 4000);
+  el.querySelector('[data-q=copy]').onclick = async () => toast(await copyText(dqOpt.bld ? gasTsv('l') : dqTsv()) ? '표를 복사했습니다. 엑셀에 붙여넣으세요.' : '복사하지 못했습니다.', 4000);
   el.querySelector('[data-q=again]').onclick = () => dqSetMode(true);
 }
 function renderDq(msg){
@@ -4182,18 +4283,20 @@ function renderDq(msg){
   fb.innerHTML = `<div class="dq-sum"><b>필지 ${L0.length}</b>${dqOpt.bld ? ` · 건물 있는 필지 <b>${us.filter(u => u.n || u.map).length}</b> · 주거 세대(가구) 약 <b>${units}</b>` : ''} · <span style="color:#c92a2a">사유지 ${L0.filter(isPrivate).length}</span>${dqOpt.bld ? `<label style="margin-left:8px;font-size:12px;cursor:pointer" title="건물 없는 필지는 표에서 뺌 (지도에는 그대로)"><input type="checkbox" data-ob ${dqOnlyB() ? 'checked' : ''}> 건물 있는 필지만</label>` : ''}</div>
     ${dqOpt.bld ? `<div class="dq-bu">${[['g_hi', '수요 높음'], ['g_ck', '확인 필요'], ['g_lo', '수요 낮음'], ['unl', '⚠ 무허가 의심']].filter(([k]) => nc(k)).map(([k, t]) => `<button data-cat="${k}" class="${dqCat === k ? 'on' : ''}">${t} ${nc(k)}</button>`).join('')}</div>${gasRuleHtml()}
       <div class="dq-tools"><span class="dq-view"><button data-v="sum" class="${dqView() === 'sum' ? 'on' : ''}">📋 요약</button><button data-v="in" class="${dqView() === 'in' ? 'on' : ''}" title="층마다 한 줄 — 확정 판단·실제 용도·세대·메모를 직접 적음">✏ 층별 입력</button></span>${dqView() === 'in' ? '<span class="ge-prog"></span><button data-x="fillall" title="표에 보이는 필지의 빈 칸을 제안 값으로 채움">↓ 모두 제안대로</button><button data-x="clr" title="표에 보이는 필지의 입력값 지우기">입력 지우기</button>' : ''}</div>
-      <div class="dq-tools"><b style="font-size:12px">엑셀로</b><button data-x="xlsx" title="필지 시트 + 층별 시트 + 판단 기준 시트 (필터·틀 고정)">📊 엑셀 파일 (필지·층별)</button><button data-x="p" title="필지 한 줄씩 — 판단·공급 용도·세대·층별 요약">📋 필지표 복사</button><button data-x="f" title="층 한 줄씩 — 피벗·필터하기 좋음">📋 층별표 복사</button><span class="small" style="color:#868e96">지금 표에 보이는 ${rows.length}필지</span></div>` : ''}
+      <div class="dq-tools"><b style="font-size:12px">엑셀로</b><button data-x="xlsx" title="입력표(줄마다 한 행) + 필지 요약 + 판단 기준 시트 (필터·틀 고정·목록 선택)">📊 엑셀 파일</button><button data-x="pick" class="primary" title="필요한 열만 골라 클립보드로 — 입력 줄(용도·등급·세대수) 하나당 한 행">📋 골라서 복사 ▾</button><button data-x="l" title="입력표 모든 열 (입력 줄마다 한 행)">전체 입력표</button><button data-x="s" title="필지 한 줄씩 — 확정 판단·세대 합·용도·등급별 세대">📋 필지 요약 복사</button><span class="small" style="color:#868e96">지금 표에 보이는 ${rows.length}필지</span></div>` : ''}
     <details class="dq-more"${dqJm ? ' open' : ''}><summary>지목·면적 ${dqJm ? '— ' + esc(dqJm) + '만 보는 중' : ''}</summary><div class="small" style="margin:2px 0">면적 합 ${fmtM2(sumA)}㎡ (${fmtM2(sumA / PYEONG)}평) · 개인 ${cnt('private')} · 법인 등 ${cnt('corp')} · 국공유 ${cnt('public')}${cnt('unknown') ? ` · 미확인 ${cnt('unknown')}` : ''}</div><div class="dq-jm"><button data-jm="" class="${dqJm ? '' : 'on'}">전체</button>${[...jm.entries()].sort((a, b) => b[1] - a[1]).map(([k, n]) => `<button data-jm="${esc(k)}" class="${dqJm === k ? 'on' : ''}">${esc(k)} ${n}</button>`).join('')}</div></details>
     ${dqOpt.bld && dqView() === 'in' ? (GE = gasEntryHtml(rows)).html : `<table class="dq-t"><tr><th>#</th><th>지번</th><th>소유</th>${dqOpt.bld ? '<th>판단</th><th>층별현황 <span class="small" style="font-weight:400">(색 = 판단 · 흐린 칩 = 층별 자료 없어 주용도로)</span></th><th title="주거 세대·가구 (건축물대장)">세대</th>' : '<th class="num">면적㎡</th>'}</tr>${rows.map(r => { const j = dqOpt.bld ? gasJudge(r) : null;
       return `<tr data-dq="${r.pnu}" class="click"><td>${r.no}</td><td style="white-space:nowrap"><b>${esc(jibunNo(r.jibun))}</b> <span class="small">${esc(jimokName(r))}</span>${memoHas(r.pnu) ? ' 📝' : ''}</td><td style="color:${COLORS[r.ownerClass]};white-space:nowrap">${esc(ownerText(r) || (r.ownerFail ? '실패' : '…'))}</td>`
         + (j ? `<td title="${esc(j.why)}">${gasLvTag(j.lv)}${j.sup ? `<div class="small" style="white-space:nowrap">${esc(j.sup)}</div>` : ''}</td><td>${j.fr.length ? gasFloorChips(j.fr) : `<span class="small" style="color:${j.lv === 'ck' ? '#d9480f' : '#ced4da'}">${esc(j.lv === 'ck' ? '지도엔 건물 · 대장 없음' : '-')}</span>`}${j.unl ? `<div class="bu-f ${j.unl[0]}" style="font-size:11px">⚠ ${esc(j.unl[1])}</div>` : ''}</td><td class="num" style="white-space:nowrap">${j.units ? (j.hh ? j.hh + '세대' : j.fm ? j.fm + '가구' : '1가구') : ''}${j.mix ? '<div class="small">+영업</div>' : ''}</td>`
            : `<td style="text-align:right">${r.area ? fmtM2(r.area) : fmtM2(r.parcelArea)}</td>`) + '</tr>'; }).join('')}</table>`}`;
-  if(dqOpt.bld && dqView() === 'in'){ gasEntryBind(fb); gasEntProg(fb); const pn = fb.closest('.fpanel'); if(pn && !pn.classList.contains('inwin') && pn.offsetWidth < 820) pn.style.width = '860px'; }
+  if(dqOpt.bld && dqView() === 'in'){ gasEntryBind(fb); gasEntProg(fb); const pn = fb.closest('.fpanel'); if(pn && !pn.classList.contains('inwin') && pn.offsetWidth < 940){ pn._w0 = pn.style.width; pn.style.width = '980px'; } }
+  else { const pn = fb.closest('.fpanel'); if(pn && pn._w0){ pn.style.width = pn._w0; pn._w0 = null; } }
   fb.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { LS.set('dqView', b.dataset.v); renderDq(); });
   fb.querySelectorAll('[data-x]').forEach(b => b.onclick = async () => { const k = b.dataset.x;
+    if(k === 'pick'){ gasCopyMenu(b); return; }
     if(k === 'fillall'){ dqRows().forEach(gasFillSuggest); renderDq(); toast('빈 칸을 제안 값으로 채웠습니다 — 다른 곳만 고치세요.', 3500); return; }
     if(k === 'clr'){ if(b.dataset.sure !== '1'){ b.dataset.sure = '1'; b.textContent = '한 번 더 누르면 지움'; setTimeout(() => { b.dataset.sure = ''; b.textContent = '입력 지우기'; }, 3000); return; } dqRows().forEach(r => gasJudge(r).fr.forEach(x => delete gasEnt[gasKey(r, x)])); gasEntSave(); renderDq(); return; }
-    if(k === 'xlsx'){ try{ await gasExcel(); }catch(e){ toast('엑셀 만들기 실패: ' + e.message); } return; } toast(await copyText(gasTsv(k)) ? `${k === 'f' ? '층별표(층 한 줄씩)' : '필지표(필지 한 줄씩)'}를 복사했습니다 — 엑셀 A1에 붙여넣으세요.` : '복사하지 못했습니다.', 4500); });
+    if(k === 'xlsx'){ try{ await gasExcel(); }catch(e){ toast('엑셀 만들기 실패: ' + e.message); } return; } toast(await copyText(gasTsv(k)) ? `${k === 's' ? '필지 요약(필지 한 줄씩)' : '입력표(입력 줄마다 한 행)'}를 복사했습니다 — 엑셀 A1에 붙여넣으세요.` : '복사하지 못했습니다.', 4500); });
   fb.querySelectorAll('[data-jm]').forEach(b => b.onclick = () => { dqJm = b.dataset.jm || null; drawDq(); renderDq(); });
   { const ob = fb.querySelector('[data-ob]'); if(ob) ob.onchange = () => { LS.set('dqOnlyB', ob.checked ? '1' : '0'); renderDq(); }; }
   fb.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { dqCat = dqCat === b.dataset.cat ? null : b.dataset.cat; drawDq(); renderDq(); });
@@ -9587,7 +9690,7 @@ $('#dlgHelp').addEventListener('close', () => { LS.set('helpSeen', '1'); if(!cfg
 document.addEventListener('keydown', e => { if(e.key === 'F1'){ e.preventDefault(); openHelp(); } });
 if(LS.get('helpSeen', '') !== '1') setTimeout(openHelp, 300);
 else if(!cfg.key) setTimeout(openSettings, 300);
-window.__app = { bldUse, gasJudge, gasTsv, gasExcel, kgFlrFill, flrCache, nearRouteQuery, get dqList(){ return dqList; }, get brs(){ return brs; }, startBranchDraw, rvPipeLines, rvPipeDots, roleLook, get lineStyles(){ return lineStyles; }, kgScript, get kgWaitClip(){ return kgWaitClip; }, bldNorm, kgRelayScript, get kgLink(){ return kgLink; }, get kgQ(){ return kgQ; }, kgEnqueue, get offOk(){ return offOk; }, offSummary, atchCache, get routeKinds(){ return routeKinds; }, sideStripsAll, get actOverlaps(){ return actOverlaps; }, drawGhosts, vdAll, shiftRisk, kgApply, KG, crossIv, kgScript, vdOvSet, shiftOkSet, get routes(){ return routes; }, renderRoutes, get stations(){ return stations; }, get manual(){ return manualEdits; }, setTileCors(v){ tileCors = v; }, cfg, get results(){ return results; }, map, runQuery, resetAll, get allResults(){ return allResults; }, winFit, get issues(){ return issues; }, get segPipe(){ return segPipe; }, get undoN(){ return undoStack.length; }, get freeMemos(){ return freeMemos; }, WINS, get pts(){ return pts.map(p => [p.lat, p.lng]); }, get state(){ return { drawing, drawMode, shapeKind, pts: pts.length, hasShape: !!shapeGeom }; } };
+window.__app = { bldUse, gasCopyTsv, grNorm, gasJudge, gasTsv, gasExcel, kgFlrFill, flrCache, nearRouteQuery, get dqList(){ return dqList; }, get brs(){ return brs; }, startBranchDraw, rvPipeLines, rvPipeDots, roleLook, get lineStyles(){ return lineStyles; }, kgScript, get kgWaitClip(){ return kgWaitClip; }, bldNorm, kgRelayScript, get kgLink(){ return kgLink; }, get kgQ(){ return kgQ; }, kgEnqueue, get offOk(){ return offOk; }, offSummary, atchCache, get routeKinds(){ return routeKinds; }, sideStripsAll, get actOverlaps(){ return actOverlaps; }, drawGhosts, vdAll, shiftRisk, kgApply, KG, crossIv, kgScript, vdOvSet, shiftOkSet, get routes(){ return routes; }, renderRoutes, get stations(){ return stations; }, get manual(){ return manualEdits; }, setTileCors(v){ tileCors = v; }, cfg, get results(){ return results; }, map, runQuery, resetAll, get allResults(){ return allResults; }, winFit, get issues(){ return issues; }, get segPipe(){ return segPipe; }, get undoN(){ return undoStack.length; }, get freeMemos(){ return freeMemos; }, WINS, get pts(){ return pts.map(p => [p.lat, p.lng]); }, get state(){ return { drawing, drawMode, shapeKind, pts: pts.length, hasShape: !!shapeGeom }; } };
 })();
 </script>
 </body>
