@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>노선 필지 조회기 v44</title>
+<title>노선 필지 조회기 v45</title>
 <meta http-equiv="Cache-Control" content="no-cache">
 <style>/* required styles */
 
@@ -822,7 +822,7 @@ body.popped aside #routePane{display:block!important}
 /* v44 시인성 */
 #dispMenu{min-width:290px;padding:8px 10px} #dispMenu .dm-sec{display:grid;grid-template-columns:72px 1fr;gap:6px 8px;align-items:center;font-size:12.5px;padding:6px 0;border-bottom:1px solid #f1f3f5} #dispMenu .dm-sec:last-child{border-bottom:none} #dispMenu .dm-h{grid-column:1/-1;font-weight:700;color:#495057} #dispMenu .dm-c{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 #tbl.tbl-simple .c-jm,#tbl.tbl-simple .c-ar,#tbl.tbl-simple .c-chg,#tbl.tbl-simple .c-sh{display:none} #tbl .jm-in{display:none;font-size:11.5px;color:#868e96;font-weight:400;margin-left:4px} #tbl.tbl-simple .jm-in{display:inline}
-#tbl.tbl-simple details.rd,#tbl.tbl-simple .own .org,#tbl.tbl-simple .via-tag{display:none} #tbl.tbl-simple td{padding-top:5px;padding-bottom:5px} #tbl.tbl-simple td.c-mt .small:not(.avoid),#tbl.tbl-simple .flag.f-lo{display:none}
+#tbl.tbl-simple details.rd,#tbl.tbl-simple .own .org,#tbl.tbl-simple .via-tag{display:none} #tbl.tbl-simple td{padding-top:5px;padding-bottom:5px} #tbl .c-flr{display:none} #tbl.tbl-simple .c-flr{display:block} #tbl.tbl-simple .c-bfull .small,#tbl.tbl-simple .c-bfull .bu-sub{display:none} #tbl.tbl-simple td.c-mt .small:not(.avoid),#tbl.tbl-simple .flag.f-lo{display:none}
 #tbl tbody tr.sel{outline:2px solid #339af0;outline-offset:-2px}
 .chip.more{background:#f1f3f5;color:#495057;border-style:dashed}
 details.rc-more{margin:2px 0 6px;border-top:1px dashed #dee2e6;padding-top:4px} details.rc-more>summary{cursor:pointer;font-size:12px;color:#1c7ed6;list-style:none;padding:2px 0} details.rc-more>summary::-webkit-details-marker{display:none} details.rc-more>summary::before{content:'▸ '} details.rc-more[open]>summary::before{content:'▾ '}
@@ -857,6 +857,8 @@ details.rc-more{margin:2px 0 6px;border-top:1px dashed #dee2e6;padding-top:4px} 
 .calc-h{max-height:150px;overflow:auto;font-size:12px;color:#495057;border-top:1px solid #eee;padding-top:4px} .calc-h div{padding:2px 4px;cursor:pointer;border-radius:4px} .calc-h div:hover{background:#f3f8ff}
 .rm-name{margin:0 0 6px}
 .dq-sum{margin:0 0 6px;font-size:12.5px} .dq-jm{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 6px} .dq-jm button{font-size:11.5px;padding:1px 7px} .dq-jm button.on{background:#e3fafc;border-color:#0b7285;font-weight:700}
+.fl-b{line-height:1.7} .fl-b i{font-style:normal;color:#868e96;font-size:11px;margin-right:3px} .fl-c{display:inline-block;padding:0 5px;margin:1px 3px 1px 0;border-radius:4px;font-size:11.5px;background:#f1f3f5;color:#343a40;white-space:nowrap} .fl-c b{font-weight:700;margin-right:1px} .fl-c.res{background:#ebfbee;color:#2b8a3e} .fl-c.biz{background:#fff4e6;color:#d9480f} .fl-c.off{background:#e7f5ff;color:#1864ab} .fl-c.ind{background:#f3f0ff;color:#5f3dc4}
+.dq-more{margin:4px 0} .dq-more>summary{cursor:pointer;font-size:12px;color:#1c7ed6}
 .dq-t{width:100%;border-collapse:collapse;font-size:12px} .dq-t th{background:#f8f9fa;text-align:left;padding:3px 5px;position:sticky;top:-8px} .dq-t td{padding:3px 5px;border-bottom:1px solid #f1f3f5;vertical-align:top} .dq-t tr.on td{background:#fff4e6}
 body.dqmode #map{cursor:crosshair} #btnDragQ.on{background:#e3fafc;border-color:#0b7285;font-weight:700}
 .ma-top{display:flex;gap:6px;margin-bottom:6px} .ma-top .ma-q{flex:1;padding:4px 6px;border:1px solid #ced4da;border-radius:5px}
@@ -1329,7 +1331,7 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
 <div id="app">
 <header>
   <div class="hrow">
-    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v44</small></h1>
+    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v45</small></h1>
     <div class="grp">
       <span class="srch-wrap"><input id="search" type="text" placeholder="지번·주소·장소 검색 (예: 하계리 17-29, 17-29)" autocomplete="off"><div id="sugg"></div></span>
       <button id="btnSearch">검색</button><button id="btnJbList" title="지번 여러 개를 붙여 넣어 한꺼번에 조회 (엑셀에서 복사해 붙여넣기 가능)">📋 여러 지번</button>
@@ -2737,9 +2739,9 @@ function flrNorm(rows){
   return (rows || []).map(x => { if(!x) return null;
     let gb = bkPick(x, ['flrGbCdNm', 'flrGbNm', 'flrSeNm', 'flrSe', 'flrGb', 'flrGbCd']) || bkFuzzy(x, /flrGb|flrSe/i) || ''; if(GB[gb]) gb = GB[gb];
     const no = bkPick(x, ['flrNoNm', 'flrNm', 'flrNo']) || bkFuzzy(x, /flrNo|flrNm/i) || '';
-    const st = bkPick(x, ['strctCdNm', 'strctNm', 'struNm', 'etcStrct']) || '';
-    const mu = bkPick(x, ['mainPurpsCdNm', 'mainPurpsNm', 'mainUseNm', 'useNm', 'purpsNm']) || '', eu = bkPick(x, ['etcPurps', 'etcUse', 'etcPurpsNm']) || '';
-    const ar = Number(bkPick(x, ['area', 'flrArea', 'totArea', 'ar']) || bkFuzzy(x, /area/i)) || null;
+    const st = bkPick(x, ['strctCdNm', 'strctNm', 'struNm', 'etcStrct']) || bkFuzzy(x, /stru|strct/i) || '';
+    const mu = bkPick(x, ['mainPurpsCdNm', 'mainPurpsNm', 'mainUseNm', 'useNm', 'purpsNm', 'prposNm']) || bkFuzzy(x, /^(?!.*etc).*(purps|prpos|use).*nm$/i) || '', eu = bkPick(x, ['etcPurps', 'etcUse', 'etcPurpsNm']) || '';
+    const ar = Number(bkPick(x, ['area', 'flrArea', 'flrAr', 'totArea', 'ar']) || bkFuzzy(x, /area$|Ar$/)) || null;
     return { gb: String(gb), no: String(no), st: String(st), use: mu && eu && !String(mu).includes(eu) ? `${mu}(${eu})` : String(mu || eu), ar };
   }).filter(f => f && (f.no || f.use || f.ar));
 }
@@ -2764,7 +2766,7 @@ function bldCardHtml(nb, opt = {}){
   const srcLbl = { kg: 'KGEOP', reg: '건축물대장', atch: '부속지번' }[nb.src] || nb.src;
   const more = nb.metrics.filter(([k]) => k !== '연면적').concat(nb.stru ? [['구조', nb.stru]] : []).concat(nb.apr ? [['사용승인', nb.apr]] : []);
   const ft = nb.floors.length ? `<table class="bc-ft"><thead><tr><th>구분</th><th>층</th><th>구조</th><th>용도</th><th class="num">면적㎡</th></tr></thead><tbody>${nb.floors.map(f => `<tr><td>${esc(f.gb)}</td><td>${esc(f.no)}</td><td>${esc(f.st)}</td><td>${esc(f.use)}</td><td class="num">${f.ar ? Number(f.ar).toLocaleString('ko-KR', { maximumFractionDigits: 2 }) : ''}</td></tr>`).join('')}</tbody></table>`
-    : opt.flrLoading ? '<div class="small" style="color:#868e96">층별현황 불러오는 중…</div>' : `<div class="small" style="color:#adb5bd">층별현황 없음${nb.src === 'kg' ? ' — 예전 KGEOP 자료면 다시 가져오기' : ''}</div>`;
+    : opt.flrLoading ? '<div class="small" style="color:#868e96">층별현황 불러오는 중…</div>' : `<div class="small" style="color:#adb5bd">층별현황 없음${nb.src === 'kg' ? (cfg.bldKey ? ' — 건축물대장 층별개요에서도 맞는 건물을 못 찾음 (아래 \'다른 자료\' 확인)' : ' — ⚙ 설정에 건축물대장 키를 넣으면 건축물대장 층별현황으로 채움') : ''}</div>`;
   return `<div class="bcard ${nb.src}"><div class="bc-h"><b>${esc(nb.title)}</b>${nb.kind && nb.kind !== nb.title ? ` <span class="small">${esc(nb.kind)}</span>` : ''}<span class="bc-src ${nb.src}">${esc(srcLbl)}${opt.note ? ' · ' + esc(opt.note) : ''}</span></div>`
     + (sub ? `<div class="bc-sub">${sub}</div>` : '') + ft
     + (more.length ? `<details class="bc-more"><summary>기본정보 ${more.length}가지</summary><div class="bc-grid">${more.map(([k, v]) => `<div><span>${k}</span><b>${esc(v)}</b></div>`).join('')}</div></details>` : (nb.err ? `<div class="small" style="color:#adb5bd">상세를 못 받음 (${esc(nb.err)})</div>` : ''))
@@ -2784,10 +2786,28 @@ function flrFor(pnu, b, nBld){
   const ord = x => (/지하/.test(x.flrGbCdNm || '') || String(x.flrGbCd) === '10' ? -1 : 1) * (Number(x.flrNo) || 0);
   return rows.slice().sort((a, c) => ord(a) - ord(c));
 }
+/* v45: KGEOP 건물 ↔ 건축물대장 층별개요 맞추기 (KGEOP 응답에 층 목록이 없을 때) */
+function kgFlrFill(r, b, i, n){
+  if(flrNorm(b.flr).length) return { flr: b.flr, src: 'kg' };
+  const v = flrCache.get(r.pnu); if(!Array.isArray(v) || !v.length) return null;
+  const groups = new Map(); v.forEach(x => { const k = x.mgmBldrgstPk || '_'; if(!groups.has(k)) groups.set(k, []); groups.get(k).push(x); });
+  const ord = x => { const g = String(x.flrGbCdNm || ''), c = String(x.flrGbCd || ''), no = Number(x.flrNo) || 0; return /지하/.test(g) || c === '10' ? -no : /옥탑/.test(g) || c === '30' ? 1000 + no : no; };
+  const srt = a => a.slice().sort((p, q) => ord(p) - ord(q));
+  if(groups.size === 1) return n === 1 ? { flr: srt(v), src: 'reg' } : null;
+  const regs = r.bld || [], ga = Number(b.garea) || 0, nm = String([b.name, b.dong].filter(Boolean).join(' ')).trim();
+  let hit = regs.find(x => x.pk && nm && x.name && x.name.replace(/\s/g, '') === nm.replace(/\s/g, ''))
+    || (ga ? regs.filter(x => x.pk && x.totArea).sort((p, q) => Math.abs(p.totArea - ga) - Math.abs(q.totArea - ga)).find(x => Math.abs(x.totArea - ga) <= Math.max(1, ga * 0.02)) : null);
+  if(!hit && n === regs.filter(x => x.pk).length) hit = regs.filter(x => x.pk)[i];
+  if(hit && groups.has(hit.pk)) return { flr: srt(groups.get(hit.pk)), src: 'reg' };
+  /* 면적 합으로 맞추기 */
+  if(ga){ for(const [, rows] of groups){ const t = rows.filter(x => !/옥탑/.test(x.flrGbCdNm || '')).reduce((a, x) => a + (Number(x.area) || 0), 0); if(Math.abs(t - ga) <= Math.max(1, ga * 0.03)) return { flr: srt(rows), src: 'reg' }; } }
+  return null;
+}
 /* 건물 탭 위쪽: 판정에 쓰는 건물 (KGEOP 우선) */
 function bldPrimaryHtml(r){
   const kb = kgBlds(r), k = kgOf(r);
-  if(kb && kb.length) return kb.map((b, i) => bldCardHtml(bldNorm(b, 'kg'), { open: kb.length === 1 && i === 0 })).join('');
+  if(kb && kb.length) return kb.map((b, i) => { const f = kgFlrFill(r, b, i, kb.length); const bb = f ? Object.assign({}, b, { flr: f.flr }) : b;
+    return bldCardHtml(bldNorm(bb, 'kg'), { open: kb.length === 1 && i === 0, note: f && f.src === 'reg' ? '층별현황: 건축물대장' : '', flrLoading: !f && cfg.bldKey && flrCache.get(r.pnu) instanceof Promise }); }).join('');
   let h = '';
   if(k) h += '<div class="bc-none">KGEOP: 이 필지에 등록된 건물 없음</div>';
   else if(!(r.bld || []).length && !(r.bldAtch || []).length) h += `<div class="bc-none">건축물대장에 등록된 건물 없음${kgErrOf(r) ? ' · KGEOP 조회 실패' : ''}</div>`;
@@ -2815,7 +2835,7 @@ function bldUse(r){
   const kb = kgBlds(r), list = [];
   const put = (b, src, flr) => { const rows = flrNorm(flr || b.flr), uses = rows.length ? rows.map(f => f.use) : [b.use || b.purps || ''], raw = b.raw || {};
     list.push({ src, name: b.name || '', main: b.main || b.kind || '', use: b.use || b.purps || '', uses, hh: Number(b.hhld ?? raw.hhldCnt) || 0, fm: Number(b.fmly ?? raw.fmlyCnt) || 0, ho: Number(b.ho ?? raw.hoCnt) || 0, arch: Number(b.archArea || b.barea) || 0, apr: String(b.useApr || '').trim(), atch: /부속/.test(b.main || b.kind || '') }); };
-  if(kb && kb.length) kb.forEach(b => put(b, 'kg'));
+  if(kb && kb.length) kb.forEach((b, i) => { const f = kgFlrFill(r, b, i, kb.length); put(b, 'kg', f ? f.flr : null); });
   else { (r.bld || []).forEach(b => put(b, 'reg', flrFor(r.pnu, b, r.bld.length))); (r.bldAtch || []).forEach(x => (x.blds || []).forEach(b => put(b, 'atch', flrFor(x.main, b, (x.blds || []).length)))); }
   const cats = new Map(); list.forEach(b => b.uses.forEach(u => { const c = useCatOf(u); if(c) cats.set(c[0], c); }));
   const hh = list.reduce((a, b) => a + b.hh, 0), fm = list.reduce((a, b) => a + b.fm, 0), ho = list.reduce((a, b) => a + b.ho, 0);
@@ -2842,6 +2862,36 @@ function bldUseCell(r){
   const fl = u.flags.filter(f => f[0] !== 'low');
   return (u.label ? `<div class="bu"><b>${esc(u.label)}</b>${u.unit ? ` <span class="bu-u">${esc(u.unit)}</span>` : ''}</div>${u.mainUse && u.n ? `<div class="small">${esc(u.mainUse)}${u.n > 1 ? ` 외 ${u.n - 1}동` : ''}</div>` : ''}` : '')
     + fl.map(f => `<div><span class="bu-f ${f[0]}" title="${esc(f[1])}">⚠ ${esc(f[1].split(' — ')[0])}</span></div>`).join('');
+}
+/* v45: 층별현황 한 줄 요약 (영역 필지 표·필지 표) — 같은 용도 층은 묶음 (1~2F 근생) */
+function shortUse(t){ t = String(t || '');
+  const m = t.match(/^(.*?)\((.*)\)$/); let main = m ? m[1] : t, etc = m ? m[2] : '';
+  const S = [[/제1종근린생활시설/, '1종근생'], [/제2종근린생활시설/, '2종근생'], [/근린생활시설/, '근생'], [/다가구주택/, '다가구'], [/다세대주택/, '다세대'], [/단독주택/, '단독'], [/공동주택/, '공동주택'], [/업무시설/, '업무'], [/판매시설/, '판매'], [/숙박시설/, '숙박'], [/교육연구시설/, '교육'], [/의료시설/, '의료'], [/종교시설/, '종교'], [/노유자시설/, '노유자'], [/공장/, '공장'], [/창고시설/, '창고'], [/위험물저장및처리시설/, '위험물'], [/동[.·]?식물관련시설/, '동식물'], [/자동차관련시설/, '자동차']];
+  const sh = x => { for(const [re, v] of S) if(re.test(x)) return v; return x; };
+  if(etc && etc.length <= 8 && !/근린생활시설/.test(etc)) return etc;  /* 기타용도가 구체적이면(주택·점포·사무소·옥탑…) 그걸 씀 */
+  return sh(main || etc);
+}
+function flrNoShort(f){ const g = String(f.gb || ''), n = String(f.no || ''); const d = (n.match(/\d+/) || [''])[0];
+  if(/옥탑/.test(g + n)) return '옥탑' + (d && d !== '1' ? d : ''); if(/지하/.test(g + n)) return 'B' + (d || ''); return (d || n) + 'F'; }
+function flrLines(r){
+  const kb = kgBlds(r), out = [];
+  if(kb && kb.length) kb.forEach((b, i) => { const f = kgFlrFill(r, b, i, kb.length); out.push({ name: [b.name, b.dong].filter(Boolean).join(' '), main: b.use || '', uf: b.uflr, bf: b.bflr, atch: /부속/.test(b.kind || ''), fl: flrNorm(f ? f.flr : b.flr), src: 'kg' }); });
+  else {
+    (r.bld || []).forEach(b => out.push({ name: b.name, main: b.purps, uf: b.grnd, bf: b.ugrnd, atch: /부속/.test(b.main || ''), fl: flrNorm(flrFor(r.pnu, b, r.bld.length) || []), src: 'reg' }));
+    (r.bldAtch || []).forEach(x => (x.blds || []).forEach(b => out.push({ name: b.name, main: b.purps, uf: b.grnd, bf: b.ugrnd, note: '대표 ' + x.jibun, fl: flrNorm(flrFor(x.main, b, (x.blds || []).length) || []), src: 'atch' })));
+  }
+  return out.sort((a, b) => a.atch - b.atch);
+}
+function flrBriefHtml(r, max = 3){
+  const ls = flrLines(r); if(!ls.length) return '';
+  const cat = u => { const c = useCatOf(u); return c ? c[0] : 'etc'; };
+  const one = L0 => {
+    if(!L0.fl.length) return `<span class="fl-c ${cat(L0.main)}">${esc(shortUse(L0.main) || '용도?')}</span><span class="small"> ${L0.uf ? '지상 ' + L0.uf + '층' : ''}${Number(L0.bf) ? '/지하 ' + L0.bf : ''} · 층별 없음</span>`;
+    const g = []; L0.fl.forEach(f => { const u = shortUse(f.use), k = flrNoShort(f); const last = g[g.length - 1];
+      if(last && last.u === u && !/옥탑|B/.test(k) && !/옥탑|B/.test(last.k1)) { last.k2 = k; last.ar += f.ar || 0; } else g.push({ u, k1: k, k2: null, ar: f.ar || 0, raw: f.use }); });
+    return g.map(x => `<span class="fl-c ${cat(x.raw)}" title="${esc(x.raw)}${x.ar ? ' · ' + fmtM2(x.ar) + '㎡' : ''}"><b>${esc(x.k2 ? x.k1.replace('F', '') + '~' + x.k2 : x.k1)}</b> ${esc(x.u)}</span>`).join('');
+  };
+  return ls.slice(0, max).map(L0 => `<div class="fl-b">${ls.length > 1 && (L0.name || L0.atch) ? `<i>${esc(L0.name || '부속')}</i>` : ''}${one(L0)}${L0.note ? `<span class="small"> (${esc(L0.note)})</span>` : ''}</div>`).join('') + (ls.length > max ? `<div class="small">외 ${ls.length - max}동</div>` : '');
 }
 function bldUseBox(r){
   const u = bldUse(r); if(!u) return '';
@@ -3301,6 +3351,25 @@ async function kgCollect(PRE, RELAY, OPT){
   const findKey = (o, k, d = 0) => { if(!o || typeof o !== 'object' || d > 6) return undefined; if(!Array.isArray(o) && o[k] != null && o[k] !== '') return o[k]; for(const v of Array.isArray(o) ? o : Object.values(o)){ const x = findKey(v, k, d + 1); if(x !== undefined) return x; } return undefined; };
   const findArr = (o, test, d = 0) => { if(!o || typeof o !== 'object' || d > 6) return null; if(Array.isArray(o)){ if(o.some(x => x && typeof x === 'object' && test(x))) return o; for(const v of o){ const a = findArr(v, test, d + 1); if(a) return a; } return null; } for(const v of Object.values(o)){ const a = findArr(v, test, d + 1); if(a) return a; } return null; };
   const findBlds = (o, path, acc, d = 0) => { if(!o || typeof o !== 'object' || d > 6) return acc; if(Array.isArray(o)){ if(o.some(x => x && typeof x === 'object' && (x.buldIdno || x.bldgIdno || x.buldKndCode))){ acc.keys.push(path); o.forEach(x => { if(x && (x.buldIdno || x.bldgIdno)) acc.list.push(x); }); } else o.forEach(v => findBlds(v, path, acc, d + 1)); return acc; } Object.entries(o).forEach(([k, v]) => { if(/^(bldg|buld|bld)/i.test(k)) acc.seen.push(k); findBlds(v, path ? path + '.' + k : k, acc, d + 1); }); return acc; };
+  /* v7: 층별현황 — 건물 기본정보 응답에 없으면 KGEOP '층별현황' 탭이 부르는 주소를 찾아 부름.
+     ① 이 탭에서 이미 층별현황을 한 번 열었다면 그 요청 주소(performance 기록)를 배워 씀 ② 아니면 이름 후보를 한 번씩만 시험 */
+  const get1 = async u => { const r = await fetch(u, { credentials: 'same-origin', headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' } }); if(!r.ok) throw new Error('HTTP ' + r.status); return JSON.parse(await r.text()); };
+  const isFlr = x => x && typeof x === 'object' && Object.keys(x).some(k => /flr|floor|cflr/i.test(k));
+  const FLR_OPS = ['estateOne-bldg-flr', 'estateOne-bldg-flr-info', 'estateOne-bldg-flrInfo', 'estateOne-bldg-floor', 'estateOne-bldg-floor-info', 'estateOne-flr-info', 'estateOne-bldg-flrList'];
+  const flrLearn = () => { try{ return performance.getEntriesByType('resource').map(e => e.name).filter(u => /\/geopass\//.test(u) && /flr|floor/i.test(u)).pop() || null; }catch(e){ return null; } };
+  let flrProbe = null;
+  async function getFlr(b, pnu, id){
+    const tryU = async u => { const r = await get1(u); const fl = findArr(r, isFlr); return Array.isArray(fl) && fl.length ? fl : null; };
+    const L = flrLearn();
+    if(L){ try{ const u = new URL(L, location.href); [...u.searchParams.keys()].forEach(k => { if(/pnu/i.test(k)) u.searchParams.set(k, pnu); else if(/idno|bldgId|buldId/i.test(k)) u.searchParams.set(k, id || ''); else if(/knd/i.test(k)) u.searchParams.set(k, b.buldKndCode || ''); });
+      const f = await tryU(u.pathname + u.search); if(f) return { f, how: 'page:' + u.pathname }; }catch(e){} }
+    const q = `buldKndCode=${encodeURIComponent(b.buldKndCode || '')}&pnu=${pnu}&buldIdno=${encodeURIComponent(id || '')}`;
+    const U = op => `/geopass/api/${op}.do?${q}`;
+    if(window.__kgFlrOp == null){ if(!flrProbe) flrProbe = (async () => { for(const op of FLR_OPS){ try{ if(await tryU(U(op))){ window.__kgFlrOp = op; return; } }catch(e){} } window.__kgFlrOp = false; })(); await flrProbe; }
+    if(!window.__kgFlrOp) return null;
+    try{ const f = await tryU(U(window.__kgFlrOp)); if(f) return { f, how: 'op:' + window.__kgFlrOp }; }catch(e){}
+    return null;
+  }
   const shape = o => { const s = {}; if(o && typeof o === 'object') Object.entries(o).forEach(([k, v]) => { s[k] = Array.isArray(v) ? v.length : v && typeof v === 'object' ? 'obj' : v == null || v === '' ? 0 : 1; }); return s; };
   async function one(q){
     const out = [];
@@ -3338,6 +3407,8 @@ async function kgCollect(PRE, RELAY, OPT){
           if(Array.isArray(fl)) bi.flr = fl.slice(0, 60).map(prim);
           diag.bldResp = diag.bldResp || shape(r); }
         catch(e){ bi.err = String(e.message || e); }
+        if(!bi.flr || !bi.flr.length){ try{ const g = await getFlr(b, c.pnu, id); if(g){ bi.flr = g.f.slice(0, 60).map(prim); diag.flr = g.how; } else diag.flr = diag.flr || 'none'; }catch(e){ diag.flr = 'err'; } }
+        else diag.flr = 'resp';
         return bi;
       };
       for(let k = 0; k < todo.length; k += 3) it.blds.push(...await Promise.all(todo.slice(k, k + 3).map(detail)));
@@ -3361,7 +3432,7 @@ async function kgCollect(PRE, RELAY, OPT){
         const items = [], list = (m.pnus || []).filter(x => /^\d{19}$/.test(String(x))).slice(0, 50); let nx = 0, dn = 0;
         const w = async () => { while(nx < list.length){ const q = list[nx++]; try{ items.push(...await one(q)); }catch(err){ items.push({ q, err: String(err.message || err) }); } dn++; say(`조회 중 ${dn}/${list.length}`); try{ e.source.postMessage({ kind: 'kg-prog', id: m.id, done: dn, n: list.length }, tgt); }catch(x){} } };
         await Promise.all(Array.from({ length: Math.min(4, list.length) }, w));
-        try{ e.source.postMessage({ kind: 'kg-res', id: m.id, data: { kind: 'kgeop-parcels', v: 6, at: new Date().toISOString(), items } }, tgt); }catch(x){}
+        try{ e.source.postMessage({ kind: 'kg-res', id: m.id, data: { kind: 'kgeop-parcels', v: 7, at: new Date().toISOString(), items } }, tgt); }catch(x){}
         say(`대기 중 (방금 ${list.length}필지)`);
       });
     }
@@ -3379,13 +3450,14 @@ async function kgCollect(PRE, RELAY, OPT){
   show(); await Promise.all(Array.from({ length: Math.min(4, qs.length) }, worker));
   out.splice(0, out.length, ...out.flat());
   pg.remove(); document.title = 'KGEOP 모으기 끝';
+  const nfl = out.filter(x => !x.err).reduce((a, x) => a + x.blds.filter(b => b.flr && b.flr.length).length, 0), nbd = out.filter(x => !x.err).reduce((a, x) => a + x.blds.length, 0);
   const ok = out.filter(x => !x.err), nb = ok.filter(x => x.blds.length).length, nl = ok.filter(x => x.diag && x.diag.ledger !== 'ok').length, be = ok.reduce((a, x) => a + x.blds.filter(b => b.err).length, 0);
-  const data = { kind: 'kgeop-parcels', v: 6, at: new Date().toISOString(), items: out }, s = JSON.stringify(data), secs = Math.round((Date.now() - t0) / 1000);
+  const data = { kind: 'kgeop-parcels', v: 7, at: new Date().toISOString(), items: out }, s = JSON.stringify(data), secs = Math.round((Date.now() - t0) / 1000);
   /* 조회기에서 연 탭이면 붙여넣기 없이 바로 보냄 */
   let sent = false; try{ if(window.opener && OPT && OPT.origin){ window.opener.postMessage({ kind: 'kg-batch', data }, OPT.origin === 'null' ? '*' : OPT.origin); sent = true; } }catch(e){}
   let copied = false; try{ await navigator.clipboard.writeText(s); copied = true; }catch(e){}
   const box = document.createElement('div'); box.style.cssText = 'position:fixed;inset:40px;z-index:999999;background:#fff;border:2px solid #1971c2;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px;font:14px sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.4)';
-  box.innerHTML = `<b style="font-size:16px">KGEOP ${out.length}필지 모음 (${secs}초) — 건물 있는 필지 ${nb} · 토지대장 빈 필지 ${nl} · 건물 상세 실패 ${be} · 오류 ${out.filter(x => x.err).length}</b><div style="font-size:15px">${sent ? '✅ <b>조회기로 바로 보냈습니다</b> — 조회기 화면으로 돌아가면 반영돼 있습니다.' : copied ? '✅ <b>클립보드에 복사했습니다</b> — 조회기 화면으로 돌아가면 자동으로 반영됩니다(처음 한 번 클립보드 허용).' : '아래 [📋 복사하고 닫기]를 누른 뒤 조회기 화면으로 돌아가세요.'} 소유자 이름·주소는 넣지 않았습니다.</div><textarea style="flex:1;font:12px monospace"></textarea><div><button style="font-size:15px;padding:6px 14px">📋 복사하고 닫기</button> <button>닫기</button></div>`;
+  box.innerHTML = `<b style="font-size:16px">KGEOP ${out.length}필지 모음 (${secs}초) — 건물 있는 필지 ${nb} · 토지대장 빈 필지 ${nl} · 건물 상세 실패 ${be} · 오류 ${out.filter(x => x.err).length} · 층별현황 ${nfl}/${nbd}동</b>${nbd && !nfl ? '<div style="color:#c92a2a">층별현황을 못 찾았습니다 — 이 KGEOP 탭에서 아무 건물이나 [건물 정보 → 층별현황] 탭을 한 번 연 뒤 다시 실행하면 그 주소를 배워 가져옵니다. (못 가져와도 조회기가 건축물대장 층별현황으로 채움)</div>' : ''}<div style="font-size:15px">${sent ? '✅ <b>조회기로 바로 보냈습니다</b> — 조회기 화면으로 돌아가면 반영돼 있습니다.' : copied ? '✅ <b>클립보드에 복사했습니다</b> — 조회기 화면으로 돌아가면 자동으로 반영됩니다(처음 한 번 클립보드 허용).' : '아래 [📋 복사하고 닫기]를 누른 뒤 조회기 화면으로 돌아가세요.'} 소유자 이름·주소는 넣지 않았습니다.</div><textarea style="flex:1;font:12px monospace"></textarea><div><button style="font-size:15px;padding:6px 14px">📋 복사하고 닫기</button> <button>닫기</button></div>`;
   const ta = box.querySelector('textarea'); ta.value = s; document.body.appendChild(box); const [bc, bx] = box.querySelectorAll('button');
   bc.onclick = async () => { try{ await navigator.clipboard.writeText(s); }catch(e){ ta.select(); document.execCommand('copy'); } bc.textContent = '✅ 복사됨'; setTimeout(() => box.remove(), 700); };
   bx.onclick = () => box.remove();
@@ -3871,7 +3943,7 @@ map.getContainer().addEventListener('mousedown', e => {
     if(map.latLngToContainerPoint(b.getNorthEast()).distanceTo(map.latLngToContainerPoint(b.getSouthWest())) < 14) return; dragQuery(b); };
   document.addEventListener('mousemove', mv, true); document.addEventListener('mouseup', up, true);
 }, true);
-async function dragQuery(b, opt){ opt = opt || {}; dqOpt = opt;
+async function dragQuery(b, opt){ opt = opt || {}; if(opt.bld == null) opt.bld = !!cfg.bldKey; dqOpt = opt;
   if(!cfg.key){ openSettings(); return; }
   /* b: 지도 네모(LatLngBounds) 또는 자유형 다각형(GeoJSON) */
   const isPoly = !!(b && (b.type === 'Feature' || b.geometry));
@@ -3905,8 +3977,8 @@ async function dragQuery(b, opt){ opt = opt || {}; dqOpt = opt;
       await pool(tg, 4, async r => { try{ await fetchBld(r); }catch(e){} }, (d, n) => { if(seq !== dqSeq) return; status(`🏘 건축물대장 ${d}/${n}…`); if(d % 10 === 0) renderDq(); });
       if(seq !== dqSeq) return;
       try{ await fetchAtch(dqList); }catch(e){}
-      const fl = dqList.filter(r => (r.bld || []).length).slice(0, 80);
-      await pool(fl, 4, r => fetchFlr(r.pnu), (d, n) => { if(seq !== dqSeq) return; status(`🏘 층별 용도 ${d}/${n}…`); });
+      const fl = [...new Set(dqList.filter(r => (r.bld || []).length || (kgBlds(r) || []).length).map(r => r.pnu).concat(dqList.flatMap(r => (r.bldAtch || []).map(x => x.main))))].slice(0, 120);
+      await pool(fl, 4, p => fetchFlr(p), (d, n) => { if(seq !== dqSeq) return; status(`🏘 층별 용도 ${d}/${n}…`); });
     } else toast('건축물대장 키가 없어 건물 용도·세대수는 비어 있습니다 — ⚙ 설정에서 넣어 주세요.', 8000);
     if(seq !== dqSeq) return; drawDq(); renderDq();
     const us = dqList.map(bldUse);
@@ -3921,8 +3993,9 @@ function drawDq(){
 }
 function dqPick(r){ const c = r.center; dqLastT = Date.now(); singlePnu = null; if(c) showSingleParcel(L.latLng(c[1], c[0])); const el = byId('dqPanel'); if(el) el.querySelectorAll('tr[data-dq]').forEach(tr => tr.classList.toggle('on', tr.dataset.dq === r.pnu)); }
 const DQ_CAT = { res: u => u.cats.some(c => c[0] === 'res'), biz: u => u.cats.some(c => c[0] === 'biz'), off: u => u.cats.some(c => c[0] === 'off'), ind: u => u.cats.some(c => c[0] === 'ind'), etc: u => u.cats.some(c => c[0] === 'etc'), unl: u => u.flags.some(f => f[0] === 'hi' || f[0] === 'mid'), none: u => !u.n && !u.map };
-function dqRows(){ return dqList.filter(r => (!dqJm || jimokName(r) === dqJm) && (!dqCat || DQ_CAT[dqCat](bldUse(r)))); }
-function dqTsv(){ return ['순번\t소재지\t지번\t지목\t면적(㎡)\t영역 안(㎡)\t소유구분' + (dqOpt.bld ? '\t건물 용도\t주용도\t세대\t가구\t호\t무허가·변동' : '') + '\t메모'].concat(dqRows().map(r => { const u = dqOpt.bld ? bldUse(r) : null; return [r.no, areaLabel(r.addr), jibunNo(r.jibun), jimokName(r), r.area || '', Math.round(r.inBox * 10) / 10, ownerText(r)].concat(u ? [u.label, u.mainUse, u.hh, u.fm, u.ho, u.flags.map(f => f[1]).join(' / ')] : []).concat([(memoOf(r.pnu) || {}).text || '']).join('\t'); })).join('\n'); }
+function dqOnlyB(){ return !!dqOpt.bld && LS.get('dqOnlyB', '1') === '1' && dqCat !== 'none'; }
+function dqRows(){ return dqList.filter(r => (!dqJm || jimokName(r) === dqJm) && (!dqCat || DQ_CAT[dqCat](bldUse(r))) && (!dqOnlyB() || (() => { const u = bldUse(r); return u && (u.n || u.map); })())); }
+function dqTsv(){ return ['순번\t소재지\t지번\t지목\t면적(㎡)\t영역 안(㎡)\t소유구분' + (dqOpt.bld ? '\t층별현황\t건물 용도\t주용도\t세대\t가구\t호\t무허가·변동' : '') + '\t메모'].concat(dqRows().map(r => { const u = dqOpt.bld ? bldUse(r) : null; return [r.no, areaLabel(r.addr), jibunNo(r.jibun), jimokName(r), r.area || '', Math.round(r.inBox * 10) / 10, ownerText(r)].concat(u ? [(() => { const d = document.createElement('div'); d.innerHTML = flrBriefHtml(r, 9).replace(/<\/div>/g, ' / </div>').replace(/<\/span>/g, ' </span>'); return d.textContent.replace(/\s+/g, ' ').replace(/\s*\/\s*$/, '').trim(); })(), u.label, u.mainUse, u.hh, u.fm, u.ho, u.flags.map(f => f[1]).join(' / ')] : []).concat([(memoOf(r.pnu) || {}).text || '']).join('\t'); })).join('\n'); }
 function openDq(){
   const el = fpanel('dqPanel', '⬚ 영역 안 필지', 560, [80, 120]);
   el.querySelector('[data-fx]').onclick = () => { el.style.display = 'none'; dqSeq++; dqLayer.clearLayers(); dqList = []; };
@@ -3936,12 +4009,17 @@ function renderDq(msg){
   if(msg){ fb.innerHTML = `<div class="small" style="padding:10px">${esc(msg)}</div>`; return; }
   const L0 = dqList, rows = dqRows(), cnt = k => L0.filter(r => r.ownerClass === k).length, jm = new Map(); L0.forEach(r => { const k = jimokName(r); jm.set(k, (jm.get(k) || 0) + 1); });
   const sumA = L0.reduce((a, r) => a + (Number(r.area) || r.parcelArea || 0), 0);
-  fb.innerHTML = `<div class="dq-sum"><b>필지 ${L0.length}개</b> · 면적 합 ${fmtM2(sumA)}㎡ (${fmtM2(sumA / PYEONG)}평) · <span style="color:#c92a2a">사유지 ${L0.filter(isPrivate).length}</span> (개인 ${cnt('private')} · 법인 등 ${cnt('corp')}) · 국공유 ${cnt('public')}${cnt('unknown') ? ` · 미확인 ${cnt('unknown')}` : ''}</div>
-    ${dqOpt.bld ? (() => { const us = L0.map(bldUse), n = k => us.filter(DQ_CAT[k]).length, hh = us.reduce((a, u) => a + (u.cats.some(c => c[0] === 'res') ? (u.hh || u.fm || (u.n ? 1 : 0)) : 0), 0);
-      return `<div class="dq-bu"><b>건물</b> 있는 필지 ${us.filter(u => u.n || u.map).length} · 주거 세대(가구) 합 약 <b>${hh}</b> ${[['res', '🏠 주거'], ['biz', '🏪 영업'], ['off', '🏢 업무·공공'], ['ind', '🏭 공장'], ['etc', '📦 창고·기타'], ['unl', '⚠ 무허가 의심'], ['none', '건물 없음']].filter(([k]) => n(k)).map(([k, t]) => `<button data-cat="${k}" class="${dqCat === k ? 'on' : ''}">${t} ${n(k)}</button>`).join('')}</div>`; })() : ''}
-    <div class="dq-jm"><button data-jm="" class="${dqJm ? '' : 'on'}">전체</button>${[...jm.entries()].sort((a, b) => b[1] - a[1]).map(([k, n]) => `<button data-jm="${esc(k)}" class="${dqJm === k ? 'on' : ''}">${esc(k)} ${n}</button>`).join('')}</div>
-    <table class="dq-t"><tr><th>#</th><th>지번</th><th>지목</th><th>면적㎡</th><th title="네모 안에 든 넓이">안쪽㎡</th><th>소유</th>${dqOpt.bld ? '<th>건물 (용도 · 세대)</th>' : ''}<th>📝</th></tr>${rows.map(r => `<tr data-dq="${r.pnu}" class="click"><td>${r.no}</td><td><div class="small">${esc(areaLabel(r.addr))}</div><b>${esc(jibunNo(r.jibun))}</b></td><td>${esc(jimokName(r))}</td><td style="text-align:right">${r.area ? fmtM2(r.area) : (r.ownerClass !== 'unknown' || r.ownerFail || r.charFail) ? `<span class="small" title="대장 면적이 없어 지적도로 계산한 값">${fmtM2(r.parcelArea)}</span>` : '<span class="small">…</span>'}</td><td style="text-align:right">${fmtM2(r.inBox)}</td><td style="color:${COLORS[r.ownerClass]}">${esc(ownerText(r) || (r.ownerFail ? '실패' : '…'))}</td>${dqOpt.bld ? `<td>${bldUseCell(r) || '<span class="small" style="color:#adb5bd">-</span>'}</td>` : ''}<td>${memoHas(r.pnu) ? '📝' : ''}</td></tr>`).join('')}</table>`;
+  const us = dqOpt.bld ? L0.map(bldUse) : [], nc = k => us.filter(DQ_CAT[k]).length;
+  const hh = us.reduce((a, u) => a + (u.cats.some(c => c[0] === 'res') ? (u.hh || u.fm || (u.n ? 1 : 0)) : 0), 0);
+  fb.innerHTML = `<div class="dq-sum"><b>필지 ${L0.length}</b>${dqOpt.bld ? ` · 건물 있는 필지 <b>${us.filter(u => u.n || u.map).length}</b> · 주거 세대(가구) 약 <b>${hh}</b>` : ''} · <span style="color:#c92a2a">사유지 ${L0.filter(isPrivate).length}</span>${dqOpt.bld ? `<label style="margin-left:8px;font-size:12px;cursor:pointer" title="건물 없는 필지는 표에서 뺌 (지도에는 그대로)"><input type="checkbox" data-ob ${dqOnlyB() ? 'checked' : ''}${dqCat === 'none' ? ' disabled' : ''}> 건물 있는 필지만</label>` : ''}</div>
+    ${dqOpt.bld ? `<div class="dq-bu">${[['res', '🏠 주거'], ['biz', '🏪 영업'], ['off', '🏢 업무'], ['ind', '🏭 공장'], ['etc', '📦 기타'], ['unl', '⚠ 무허가 의심'], ['none', '건물 없음']].filter(([k]) => nc(k)).map(([k, t]) => `<button data-cat="${k}" class="${dqCat === k ? 'on' : ''}">${t} ${nc(k)}</button>`).join('')}</div>` : ''}
+    <details class="dq-more"${dqJm ? ' open' : ''}><summary>지목·면적 ${dqJm ? '— ' + esc(dqJm) + '만 보는 중' : ''}</summary><div class="small" style="margin:2px 0">면적 합 ${fmtM2(sumA)}㎡ (${fmtM2(sumA / PYEONG)}평) · 개인 ${cnt('private')} · 법인 등 ${cnt('corp')} · 국공유 ${cnt('public')}${cnt('unknown') ? ` · 미확인 ${cnt('unknown')}` : ''}</div><div class="dq-jm"><button data-jm="" class="${dqJm ? '' : 'on'}">전체</button>${[...jm.entries()].sort((a, b) => b[1] - a[1]).map(([k, n]) => `<button data-jm="${esc(k)}" class="${dqJm === k ? 'on' : ''}">${esc(k)} ${n}</button>`).join('')}</div></details>
+    <table class="dq-t"><tr><th>#</th><th>지번</th><th>소유</th>${dqOpt.bld ? '<th>층별현황</th><th title="세대·가구 (주거)">세대</th>' : '<th class="num">면적㎡</th>'}</tr>${rows.map(r => { const u = dqOpt.bld ? bldUse(r) : null, fb2 = dqOpt.bld ? flrBriefHtml(r) : '', unl = u && u.flags.find(f => f[0] === 'hi' || f[0] === 'mid');
+      return `<tr data-dq="${r.pnu}" class="click"><td>${r.no}</td><td style="white-space:nowrap"><b>${esc(jibunNo(r.jibun))}</b> <span class="small">${esc(jimokName(r))}</span>${memoHas(r.pnu) ? ' 📝' : ''}</td><td style="color:${COLORS[r.ownerClass]};white-space:nowrap">${esc(ownerText(r) || (r.ownerFail ? '실패' : '…'))}</td>`
+        + (dqOpt.bld ? `<td>${fb2 || (u && u.map ? '<span class="fl-c">지도엔 건물 · 대장 없음</span>' : '<span class="small" style="color:#ced4da">-</span>')}${unl ? `<div class="bu-f ${unl[0]}" style="font-size:11px">⚠ ${esc(unl[1])}</div>` : ''}</td><td class="num">${u && u.n && (u.hh || u.fm || u.ho) ? esc([u.hh ? u.hh + '세대' : '', u.fm ? u.fm + '가구' : '', !u.hh && !u.fm && u.ho ? u.ho + '호' : ''].filter(Boolean).join(' ')) : ''}</td>`
+           : `<td style="text-align:right">${r.area ? fmtM2(r.area) : fmtM2(r.parcelArea)}</td>`) + '</tr>'; }).join('')}</table>`;
   fb.querySelectorAll('[data-jm]').forEach(b => b.onclick = () => { dqJm = b.dataset.jm || null; drawDq(); renderDq(); });
+  { const ob = fb.querySelector('[data-ob]'); if(ob) ob.onchange = () => { LS.set('dqOnlyB', ob.checked ? '1' : '0'); renderDq(); }; }
   fb.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { dqCat = dqCat === b.dataset.cat ? null : b.dataset.cat; drawDq(); renderDq(); });
   { const h = el.querySelector('.fh b'); if(h) h.textContent = dqOpt.title || '⬚ 영역 안 필지'; }
   fb.querySelectorAll('tr[data-dq]').forEach(tr => tr.onclick = () => { const r = dqList.find(x => x.pnu === tr.dataset.dq); if(r) dqPick(r); });
@@ -5405,6 +5483,7 @@ async function runQuery(){
       status('공식 자료 보강 중… (축척·토지이동·부속지번 건물)'); progress(90);
       try{ if(tg.length) await fetchOfficial(tg[0]); /* 첫 필지로 기능 이름 확인 뒤 나머지 */ await pool(tg.slice(1), 6, fetchOfficial, (d, n) => { if(d % 10 === 0) status(`공식 자료 보강 중… ${d}/${n}`); }); }catch(e){ log('공식 자료(토지) 보강 실패: ' + e.message); }
       let na = 0; try{ na = await fetchAtch(results); }catch(e){ log('부속지번 조회 실패: ' + e.message); }
+      if(cfg.bldKey){ const fl = [...new Set(results.filter(r => (r.bld || []).length || (kgBlds(r) || []).length).map(r => r.pnu).concat(results.flatMap(r => (r.bldAtch || []).map(x => x.main))))].slice(0, 120); if(fl.length){ status(`층별현황(건축물대장 층별개요) ${fl.length}필지…`); try{ await pool(fl, 4, p => fetchFlr(p), () => {}); }catch(e){} log(`층별개요: ${fl.filter(p => Array.isArray(flrCache.get(p)) && flrCache.get(p).length).length}/${fl.length}필지 받음`); } }
       vdV++;
       log(`공식 자료 보강: 축척 ${tg.filter(r => r.scaleV).length} · 토지이동 이력 ${tg.filter(r => (r.movesV || []).length).length} · 부속지번 건물 ${results.filter(r => (r.bldAtch || []).length).length}필지 (${offSummary()})`);
       if(Object.keys(OFF_OPS).some(k => offNone.has(k)) && !window.__offWarned){ window.__offWarned = true; setTimeout(() => toast(`브이월드 '${Object.keys(OFF_OPS).filter(k => offNone.has(k)).map(k => OFF_OPS[k].t).join(', ')}' 기능을 쓰지 못했습니다 — 키의 활용 서비스에 없거나 기능 이름이 다를 수 있습니다. [로그]에 응답이 남아 있습니다.`, 12000), 1500); }
@@ -6215,7 +6294,7 @@ function renderTable(){
       <td class="num c-sh">${esc(r.share)}</td>
       <td class="${isRoadIn(r) ? 'road-in' : ''}"><b>${esc(roadStatus(r))}</b>${(roadEntries(r).length || r.roadArea > 0.5) ? `<details class="rd"><summary>▸ 상세${roadEntries(r).length ? ' ' + roadEntries(r).length + '건' : ''}</summary>${roadEntries(r).length ? '<div class="small">' + esc(roadEntries(r).map(x => x.name + (x.cnflc ? ' · ' + x.cnflc : '')).join(', ')) + '</div>' : ''}${r.roadArea > 0.5 ? `<div class="small">지도상 계획도로 ${r.roadArea.toFixed(1)}㎡${r.parcelArea ? ` (${Math.min(100, Math.round(r.roadArea / r.parcelArea * 100))}%)` : ''}</div>` : ''}</details>` : ''}</td>
       <td class="num c-mt">${metricText(r)}</td>
-      <td>${bldCell(r)}${bldFlags(r).map(([t, c]) => `<span class="flag ${c}${/경과|조적/.test(t) ? ' f-lo' : ''}">${esc(t)}</span>`).join('')}</td>
+      <td>${(() => { const fb = flrBriefHtml(r, 2); return fb ? `<div class="c-flr">${fb}</div><div class="c-bfull">${bldCell(r)}</div>` : bldCell(r); })()}${bldFlags(r).map(([t, c]) => `<span class="flag ${c}${/경과|조적/.test(t) ? ' f-lo' : ''}">${esc(t)}</span>`).join('')}</td>
       <td><div class="rv"><button data-rv="naver" title="네이버 로드뷰">N</button><button data-rv="kakao" title="카카오 로드뷰">K</button><button data-eum="1" title="토지이음에서 이 필지 토지이용계획 열기 (지번은 클립보드에도 복사됨)" style="color:#0b7285;border-color:#99e9f2">이음</button></div></td>
     </tr>`).join('');
   // 요약
@@ -6403,10 +6482,11 @@ function showDetail(r){
       const ev = [`지도 ${own.length}동`, `대장 ${r.bld ? r.bld.length + '동' : r.bldSkipped ? '생략' : r.bldFail ? '실패' : cfg.bldKey ? '…' : '키 없음'}`].concat(r.pms ? [`인허가 ${r.pms.list.length ? [...new Set(r.pms.list.map(x => x.st))].join(', ') : '없음'}`] : []);
       const pos = x => x.rel.inside ? '필지 위' : x.rel.ov >= 1 ? `걸침 ${fmtM2(x.rel.ov)}㎡` : `필지 밖${x.rel.dist != null ? ' ' + x.rel.dist.toFixed(1) + 'm' : ''}`;
       const road = x => [String(x.pr.rd_nm || '').trim(), String(x.pr.buld_no || '').trim()].filter(Boolean).join(' ');
-      return bldUseBox(r) + `<div class="bj-card bj-${j.k}"><div style="display:flex;gap:8px;align-items:flex-start"><div style="flex:1"><b>${esc(j.t)}</b>${j.sub ? ` <span class="small">· ${esc(j.sub)}</span>` : ''}${j.oth ? `<div class="small bj-oth">${esc(j.oth)}</div>` : ''}${j.away ? `<div class="small bj-oth">지적 어긋남 — 이 지번 건물 ${j.away}동이 필지 밖에 그려져 있음</div>` : ''}<div class="small" style="color:#868e96;margin-top:2px">근거: ${esc(ev.join(' · '))}</div></div><button data-d="diag" title="자료별로 자세히 비교">🔬 자세히</button></div>${r.bldSkipped ? '<div class="small" style="margin-top:4px">지목이 도로·하천 등이라 대장 조회를 생략했습니다. <button data-d="bldnow">지금 조회</button></div>' : ''}</div>`
-        + bldPrimaryHtml(r)
+      const PRI = bldPrimaryHtml(r);
+      return PRI + bldUseBox(r) + `<div class="bj-card bj-${j.k}"><div style="display:flex;gap:8px;align-items:flex-start"><div style="flex:1"><b>${esc(j.t)}</b>${j.sub ? ` <span class="small">· ${esc(j.sub)}</span>` : ''}${j.oth ? `<div class="small bj-oth">${esc(j.oth)}</div>` : ''}${j.away ? `<div class="small bj-oth">지적 어긋남 — 이 지번 건물 ${j.away}동이 필지 밖에 그려져 있음</div>` : ''}<div class="small" style="color:#868e96;margin-top:2px">근거: ${esc(ev.join(' · '))}</div></div><button data-d="diag" title="자료별로 자세히 비교">🔬 자세히</button></div>${r.bldSkipped ? '<div class="small" style="margin-top:4px">지목이 도로·하천 등이라 대장 조회를 생략했습니다. <button data-d="bldnow">지금 조회</button></div>' : ''}</div>`
         + `<details class="dcmp"><summary>다른 자료 — 건축물대장 ${r.bld ? r.bld.length + '동' : '-'}${(r.bldAtch || []).length ? ' · 부속지번 ' + r.bldAtch.length : ''} · 지도 ${own.length}동${oth.length ? ' · 걸친 이웃 건물 ' + oth.length : ''}</summary>`
         + ((r.bldAtch || []).length ? T(['부속지번으로 걸친 건물 · 대표 지번', '건물명', '주용도', '구조', '층', '건축면적㎡'], r.bldAtch.flatMap(x => (x.blds && x.blds.length ? x.blds : [{}]).map(b => [x.jibun, b.name || '', b.purps || '', b.strct || '', b.grnd ? b.grnd + 'F' + (b.ugrnd ? '/B' + b.ugrnd : '') : '', b.archArea ? fmtM2(b.archArea) : '']))) : '')
+        + ((kgBlds(r) || []).length && r.bld && r.bld.length ? '<div class="small" style="margin:6px 0 2px;color:#495057"><b>건축물대장 (국토교통부 건축HUB · 표제부 + 층별개요)</b></div>' + r.bld.map(b => { const f = flrFor(r.pnu, b, r.bld.length); return bldCardHtml(bldNorm(Object.assign({}, b, f ? { flr: f } : {}), 'reg'), { flrLoading: !f && cfg.bldKey && flrCache.get(r.pnu) instanceof Promise }); }).join('') : '')
         + (r.bld && r.bld.length ? (bldFlags(r).length ? `<div style="margin:4px 0">${bldFlags(r).map(([t, c]) => `<span class="flag ${c}">${esc(t)}</span>`).join(' ')}</div>` : '') + T(['건축물대장 · 건물명·동', '주용도', '구조', '층수', '연면적㎡', '사용승인'], bl.map(b => [b.name || (b.main || '-'), b.purps, b.strct, `${b.grnd}/${b.ugrnd ? 'B' + b.ugrnd : '-'}`, b.totArea ? fmtM2(b.totArea) : '', fmtDate(b.useApr)])) : '')
         + (own.length ? T(['이 지번 건물 (지도) · 도로명주소', '위치', '층', '면적㎡'], own.map(x => [road(x) || (x.bp ? '' : '주소 없음'), pos(x), String(x.pr.gro_flo_co || ''), fmtM2(x.area)])) : '')
         + (oth.length ? T(['걸친 다른 지번 건물 · 소속', '도로명주소', '걸친 면적㎡', '층'], oth.map(x => [pnuJibun(x.bp), road(x), fmtM2(x.rel.ov), String(x.pr.gro_flo_co || '')])) : '') + '</details>';
@@ -6432,7 +6512,7 @@ function showDetail(r){
   d.querySelector('.dclose').onclick = closeDetail;
   d.querySelector('.dpop').onclick = () => { if(d.classList.contains('float')){ setDetailFloat(false); showDetail(r); return; } if(LS.get('winMode', 'new') !== 'new'){ setDetailFloat(true); showDetail(r); return; } LS.set('detailWin2', '1'); winUndock('detail'); if(!detailWin(d, true)){ setDetailFloat(true); } showDetail(r); };
   if(tab === 'memo') bindMemoPane(d, r);
-  if(tab === 'bld' && cfg.bldKey && !kgBlds(r)){ const need = [].concat((r.bld || []).length ? [r.pnu] : [], (r.bldAtch || []).map(x => x.main)).filter(p => !flrCache.has(p)); if(need.length) Promise.all(need.map(fetchFlr)).then(() => { if(selected === r.pnu || singlePnu === r.pnu) showDetail(r); }); }
+  if(tab === 'bld' && cfg.bldKey){ const need = [].concat((r.bld || []).length || (kgBlds(r) || []).length ? [r.pnu] : [], (r.bldAtch || []).map(x => x.main)).filter(p => !flrCache.has(p)); if(need.length) Promise.all(need.map(fetchFlr)).then(() => { if(selected === r.pnu || singlePnu === r.pnu) showDetail(r); }); }
   bindVdBox(d, r); bindKgOne(d, r);
   { const c = d.querySelector('[data-d=front]'); if(c) c.onchange = () => LS.set('detailFront', c.checked ? '1' : '0'); }
   d.querySelectorAll('.dtabs [data-t]').forEach(b => b.onclick = () => { LS.set('dtab', b.dataset.t); showDetail(r); });
@@ -9331,7 +9411,7 @@ $('#dlgHelp').addEventListener('close', () => { LS.set('helpSeen', '1'); if(!cfg
 document.addEventListener('keydown', e => { if(e.key === 'F1'){ e.preventDefault(); openHelp(); } });
 if(LS.get('helpSeen', '') !== '1') setTimeout(openHelp, 300);
 else if(!cfg.key) setTimeout(openSettings, 300);
-window.__app = { bldUse, nearRouteQuery, get dqList(){ return dqList; }, get brs(){ return brs; }, startBranchDraw, rvPipeLines, rvPipeDots, roleLook, get lineStyles(){ return lineStyles; }, kgScript, get kgWaitClip(){ return kgWaitClip; }, bldNorm, kgRelayScript, get kgLink(){ return kgLink; }, get kgQ(){ return kgQ; }, kgEnqueue, get offOk(){ return offOk; }, offSummary, atchCache, get routeKinds(){ return routeKinds; }, sideStripsAll, get actOverlaps(){ return actOverlaps; }, drawGhosts, vdAll, shiftRisk, kgApply, KG, crossIv, kgScript, vdOvSet, shiftOkSet, get routes(){ return routes; }, renderRoutes, get stations(){ return stations; }, get manual(){ return manualEdits; }, setTileCors(v){ tileCors = v; }, cfg, get results(){ return results; }, map, runQuery, resetAll, get allResults(){ return allResults; }, winFit, get issues(){ return issues; }, get segPipe(){ return segPipe; }, get undoN(){ return undoStack.length; }, get freeMemos(){ return freeMemos; }, WINS, get pts(){ return pts.map(p => [p.lat, p.lng]); }, get state(){ return { drawing, drawMode, shapeKind, pts: pts.length, hasShape: !!shapeGeom }; } };
+window.__app = { bldUse, kgFlrFill, flrCache, nearRouteQuery, get dqList(){ return dqList; }, get brs(){ return brs; }, startBranchDraw, rvPipeLines, rvPipeDots, roleLook, get lineStyles(){ return lineStyles; }, kgScript, get kgWaitClip(){ return kgWaitClip; }, bldNorm, kgRelayScript, get kgLink(){ return kgLink; }, get kgQ(){ return kgQ; }, kgEnqueue, get offOk(){ return offOk; }, offSummary, atchCache, get routeKinds(){ return routeKinds; }, sideStripsAll, get actOverlaps(){ return actOverlaps; }, drawGhosts, vdAll, shiftRisk, kgApply, KG, crossIv, kgScript, vdOvSet, shiftOkSet, get routes(){ return routes; }, renderRoutes, get stations(){ return stations; }, get manual(){ return manualEdits; }, setTileCors(v){ tileCors = v; }, cfg, get results(){ return results; }, map, runQuery, resetAll, get allResults(){ return allResults; }, winFit, get issues(){ return issues; }, get segPipe(){ return segPipe; }, get undoN(){ return undoStack.length; }, get freeMemos(){ return freeMemos; }, WINS, get pts(){ return pts.map(p => [p.lat, p.lng]); }, get state(){ return { drawing, drawMode, shapeKind, pts: pts.length, hasShape: !!shapeGeom }; } };
 })();
 </script>
 </body>
