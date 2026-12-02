@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>노선 필지 조회기 v49</title>
+<title>노선 필지 조회기 v50</title>
 <meta http-equiv="Cache-Control" content="no-cache">
 <style>/* required styles */
 
@@ -1352,7 +1352,7 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
 <div id="app">
 <header>
   <div class="hrow">
-    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v49</small></h1>
+    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v50</small></h1>
     <div class="grp">
       <span class="srch-wrap"><input id="search" type="text" placeholder="지번·주소·장소 검색 (예: 하계리 17-29, 17-29)" autocomplete="off"><div id="sugg"></div></span>
       <button id="btnSearch">검색</button><button id="btnJbList" title="지번 여러 개를 붙여 넣어 한꺼번에 조회 (엑셀에서 복사해 붙여넣기 가능)">📋 여러 지번</button>
@@ -4276,6 +4276,8 @@ function renderDq(msg){
   const el = byId('dqPanel'); if(!el || el.style.display === 'none') return; const fb = el.querySelector('.fb');
   if(msg){ fb.innerHTML = `<div class="small" style="padding:10px">${esc(msg)}</div>`; return; }
   { const ae = fb.ownerDocument.activeElement; if(ae && ae.classList && ae.classList.contains('ge-in') && fb.contains(ae)){ clearTimeout(renderDq._t); renderDq._t = setTimeout(() => renderDq(), 1500); return; } }
+  { const sc = [fb, fb.parentElement, fb.closest('.fpanel'), fb.ownerDocument.getElementById('winHost')].filter(Boolean).map(x => [x, x.scrollTop]).filter(x => x[1] > 0);
+    if(sc.length){ const bk = () => sc.forEach(([x, t]) => { x.scrollTop = t; }); setTimeout(bk, 0); requestAnimationFrame(bk); setTimeout(bk, 200); } }
   const L0 = dqList, rows = dqRows(), cnt = k => L0.filter(r => r.ownerClass === k).length, jm = new Map(); L0.forEach(r => { const k = jimokName(r); jm.set(k, (jm.get(k) || 0) + 1); });
   const sumA = L0.reduce((a, r) => a + (Number(r.area) || r.parcelArea || 0), 0);
   const us = dqOpt.bld ? L0.map(bldUse) : [], nc = k => L0.filter((r, i) => DQ_CAT[k](us[i], r)).length;
@@ -9235,13 +9237,16 @@ function winFit(key, force){
     const sc = w.screen || {}, top = sc.availTop || 0, ah = sc.availHeight || 900, left0 = sc.availLeft || 0, aw = sc.availWidth || 1600;
     const [mn, mx0] = WIN_W[key] || [360, Math.max(480, Math.round((W.opt.w || 560) * 1.3))], mx = Math.min(mx0, aw - 40);
     const ps = [el.style.flex, el.style.height, el.style.width];
+    /* v50: 높이 재는 동안 스크롤 칸이 잠깐 펴지며 스크롤 위치가 0으로 돌아가던 문제 — 재기 전 위치를 적어 두고 되돌림 */
+    const keep = [el, host].concat([...el.querySelectorAll('*')]).filter(x => x && x.scrollTop > 0).map(x => [x, x.scrollTop, x.scrollLeft]);
+    const back = () => keep.forEach(([x, t, l]) => { if(x.scrollTop !== t) x.scrollTop = t; if(x.scrollLeft !== l) x.scrollLeft = l; });
     el.style.flex = 'none'; el.style.height = 'auto';
     let tw = w.innerWidth;
     const over = host && host.scrollWidth > host.clientWidth + 2;
     if(force || !W.wFitted || over){ el.style.width = 'max-content'; const nat = Math.ceil(el.getBoundingClientRect().width) + 4; tw = Math.max(mn, Math.min(mx, nat)); if(!force && W.wFitted) tw = Math.max(tw, w.innerWidth); W.wFitted = true; }
     el.style.width = tw + 'px';
     const need = Math.ceil(el.getBoundingClientRect().height + (bar ? bar.offsetHeight : 0) + 6);
-    el.style.flex = ps[0]; el.style.height = ps[1]; el.style.width = ps[2];
+    el.style.flex = ps[0]; el.style.height = ps[1]; el.style.width = ps[2]; back(); requestAnimationFrame(back); setTimeout(back, 120);
     const chH = Math.max(0, w.outerHeight - w.innerHeight), chW = Math.max(0, w.outerWidth - w.innerWidth);
     const th = Math.max(200, Math.min(ah - 20 - chH, need));
     if(Math.abs(th - w.innerHeight) < 10 && Math.abs(tw - w.innerWidth) < 10) return;
