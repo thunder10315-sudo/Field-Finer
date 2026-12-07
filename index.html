@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>노선 필지 조회기 v74</title>
+<title>노선 필지 조회기 v75</title>
 <meta http-equiv="Cache-Control" content="no-cache">
 <style>/* required styles */
 
@@ -668,26 +668,15 @@ svg.leaflet-image-layer.leaflet-interactive path {
 		print-color-adjust: exact;
 		}
 	}
-/* v74 새 화면 v2 (?ui=v2) */
-body.ui2 #app{grid-template-columns:minmax(0,1fr) var(--side2,460px)}
-body.ui2 aside > *:not(#splitter):not(#v2):not(.progress):not(#statusBar):not(#detail):not(#detailSplit):not(#pano):not(#log){display:none!important}
-body.ui2 #statusBar{font-size:11.5px;padding:3px 10px;color:#868e96}
-body.ui2 #legend,body.ui2 .v2hide{display:none!important}
-#v2{display:flex;flex-direction:column;min-height:0;flex:1;overflow:hidden}
-#v2head{border-bottom:1px solid var(--line)} #v2 #routeHead{display:block!important}
-body.ui2 #routeHead .rh-acts [data-rh=near],body.ui2 #routeHead .rh-acts [data-rh=rep]{display:none}
-#v2tabs{display:flex;border-bottom:1px solid var(--line);background:#fafbfc} #v2tabs button{flex:1;border:none;border-bottom:3px solid transparent;background:none;padding:8px 4px;font-size:13px;font-weight:600;color:#495057;border-radius:0} #v2tabs button.on{border-bottom-color:#1F5FBF;color:#1F5FBF;background:#fff}
-#v2body{flex:1;min-height:0;overflow:auto} .v2p{display:none;padding:8px 10px} .v2p.on{display:block} #v2 #routePane{display:flex!important;flex-direction:column}
-#v2flt{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px} #v2flt button{font-size:12px;padding:2px 10px;border-radius:12px;border:1px solid #CBD2DA;background:#fff;color:#3A444E} #v2flt button.on{background:#1F5FBF;border-color:#1F5FBF;color:#fff}
-.v2r{display:flex;align-items:center;gap:8px;padding:7px 8px;border-bottom:1px solid #f1f3f5;cursor:pointer;border-radius:6px} .v2r:hover{background:#f8f9fa} .v2r.sel{background:#F4F8FE;box-shadow:inset 3px 0 0 #1F5FBF}
-.v2no{width:22px;text-align:right;color:#868e96;font-size:12px;flex:none} .v2m{flex:1;min-width:0} .v2jb{font-size:14.5px} .v2b{color:#495057;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .v2b .fl-c{font-size:11px}
-.v2v{text-align:right;flex:none} .v2vd{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:10px} .v2vd.ok{background:#E3F4E6;color:#1E7A34} .v2vd.permit{background:#E6EFFC;color:#174A94} .v2vd.no{background:#FDE8E8;color:#B42318} .v2vd.hold{background:#FDF3D8;color:#8A5A00}
-.v2empty{color:#868e96;font-size:13px;padding:24px 8px;text-align:center;line-height:1.7} .v2act{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:4px 0 8px} .v2q .qt-dot{flex:none}
-#v2route{max-width:240px;font-weight:600} .v2back{margin-left:4px;color:#868e96}
-#v2map{position:absolute;right:12px;top:12px;z-index:1000;background:rgba(255,255,255,.96);border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.18);padding:8px 10px;font-size:12.5px;display:flex;flex-direction:column;gap:3px;min-width:130px} #v2map label{cursor:pointer;display:flex;gap:5px;align-items:center}
-.v2lg{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:4px;padding-top:5px;border-top:1px solid #eee} .v2lg span{display:flex;align-items:center;gap:3px;font-size:11.5px} .v2lg i{width:11px;height:11px;border-radius:3px;display:inline-block}
-body.ui2 #routeHead{padding:8px 10px} body.ui2 #routeHead .rh-vd{font-size:12.5px;padding:5px 9px;margin-top:4px} body.ui2 #routeHead .rh-iss{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px} body.ui2 #routeHead .rh-is{white-space:nowrap} body.ui2 #routeHead .rh-len{font-size:12px}
-body.ui2 #detail:not(.inwin){max-height:45vh}
+#popBlocked{display:none;position:fixed;top:56px;left:50%;transform:translateX(-50%);z-index:5000;background:#fff4e6;border:2px solid #f76707;border-radius:10px;padding:8px 12px;gap:8px;align-items:center;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.2);max-width:92vw;flex-wrap:wrap}
+/* v75 ③ 수요 · ④ 투자 기초자료 */
+.xpane{flex:1;min-height:0;overflow:auto;padding:10px 12px} .xp-h{margin-bottom:8px} .xp-h b{font-size:15px} .xp-empty{color:#868e96;padding:24px 6px;text-align:center;line-height:1.7}
+.xp-act{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:6px 0 10px} .xp-sub{font-weight:700;margin:12px 0 4px;font-size:13px} .xp-next{margin-top:14px;text-align:right}
+.xp-t{width:100%;border-collapse:collapse;font-size:12.5px;margin:4px 0} .xp-t th,.xp-t td{border-bottom:1px solid #f1f3f5;padding:4px 6px;text-align:left;vertical-align:top} .xp-t th{background:#f8f9fa;font-weight:600} .xp-t .n{text-align:right;white-space:nowrap} .xp-t tr.tot td{border-top:2px solid #dee2e6}
+.xp-rows tr.off td{color:#adb5bd} .xp-rows tr[data-pnu]{cursor:default} .xp-t button.xs{font-size:11px;padding:1px 6px} .xp-inv th{width:42%;background:#fbfcfe}
+.rh-flow{display:flex;gap:6px;margin-top:6px} .rh-flow button{flex:1;font-size:12px;text-align:left;background:#f8fbff;border:1px solid #d0ebff} .rh-flow b{color:#1864ab}
+#demAsk{position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:6000;display:flex;align-items:center;justify-content:center} #demAsk .da-box{background:#fff;border-radius:12px;padding:16px 18px;width:min(460px,92vw);box-shadow:0 12px 40px rgba(0,0,0,.3)} #demAsk .da-b{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+.rc-dem{display:inline-block;margin:3px 0 0 4px;padding:1px 7px;border-radius:8px;font-size:11.5px;background:#e7f5ff;color:#1864ab;font-weight:600}
 </style>
 <style>
 :root{
@@ -847,6 +836,8 @@ aside{display:flex;flex-direction:column;background:var(--panel);border-left:1px
 #asideTabs button span{font-weight:400;font-size:12px}
 aside.tab-route #routeHead, aside.tab-route #compare, aside.tab-route #vdCard, aside.tab-route #summary, aside.tab-route #filterBar, aside.tab-route #tableWrap, aside.tab-route #detailSplit, aside.tab-route #detail{display:none!important}
 aside:not(.tab-route) #routePane{display:none}
+aside.tab-demand #routeHead, aside.tab-demand #compare, aside.tab-demand #vdCard, aside.tab-demand #summary, aside.tab-demand #filterBar, aside.tab-demand #tableWrap, aside.tab-demand #detailSplit, aside.tab-demand #detail, aside.tab-inv #routeHead, aside.tab-inv #compare, aside.tab-inv #vdCard, aside.tab-inv #summary, aside.tab-inv #filterBar, aside.tab-inv #tableWrap, aside.tab-inv #detailSplit, aside.tab-inv #detail{display:none!important}
+aside:not(.tab-demand) #demandPane, aside:not(.tab-inv) #invPane{display:none!important}
 body.popped aside #routePane{display:block!important}
 #routePane{flex:1;overflow:auto;padding:10px 12px;min-height:0}
 .rp-head{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
@@ -1448,7 +1439,7 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
 <div id="app">
 <header>
   <div class="hrow">
-    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v74</small></h1>
+    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v75</small></h1>
     <div class="grp">
       <span class="srch-wrap"><input id="search" type="text" placeholder="지번·주소·장소 검색 (예: 하계리 17-29, 17-29)" autocomplete="off"><div id="sugg"></div></span>
       <button id="btnSearch">검색</button><button id="btnJbList" title="지번 여러 개를 붙여 넣어 한꺼번에 조회 (엑셀에서 복사해 붙여넣기 가능)">📋 여러 지번</button>
@@ -1580,13 +1571,15 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
   <div id="splitter" title="끌어서 지도·목록 크기 조절 · 더블클릭: 목록 접기/펴기"></div>
   <div class="progress" id="prog"></div>
   <div id="statusBar"><span id="status">선을 그린 뒤 [필지 조회]를 누르세요.</span></div>
-  <div id="asideTabs"><button data-tab="route" title="노선 목록 · 폴더 · 노선 상세">🧭 노선 목록 <span id="tabRouteN"></span></button><button data-tab="parcel" class="on" title="열린 노선 + 그 노선의 필지">📋 이 노선 · 필지 <span id="tabParcelN"></span></button></div>
+  <div id="asideTabs"><button data-tab="route" title="노선 목록 · 폴더 · 노선 상세">① 노선 <span id="tabRouteN"></span></button><button data-tab="parcel" class="on" title="열린 노선이 지나는 필지 · 사유지 판정">② 필지·판정 <span id="tabParcelN"></span></button><button data-tab="demand" title="주변 건물 세대 입력 → 인입 필지 수 · 세대수(판매량 기초)">③ 수요 <span id="tabDemN"></span></button><button data-tab="inv" title="투자 검토 기초자료 — 공급관·인입·세대·사유지·부대공사 요소 · 내보내기">④ 투자 기초자료</button></div>
   <div id="routePane">
     <div class="rp-head"><input id="rpName" type="text" placeholder="새 노선 이름 (미리 정하기, 선택)" title="이름을 적고 새 노선을 그리면 그 이름으로 저장됩니다"><button id="rpNew" class="primary">✏ 새 노선 그리기</button><button id="rpImport" title="GeoJSON·KML·DXF·CSV/엑셀 좌표">📂 불러오기</button><button id="rpCmp" title="노선 여러 개를 나란히 비교 (연장·사유지·허가 검토 대상)" style="display:none">⚖ 비교</button></div>
     <div class="rp-tools"><input id="rpSearch" type="search" placeholder="🔍 노선 찾기 (이름·지번)" autocomplete="off"><button id="rpNewFolder" title="노선을 묶을 폴더 만들기">📁 새 폴더</button><span class="fdrop"><button id="rpBackupBtn" title="노선 백업·복원">💾 백업 ▾</button><div id="rpBackupMenu" class="mini-menu"><button data-bk="all">💾 전체 백업 파일로 저장</button><button data-bk="restore">📥 백업 파일 불러오기</button></div></span><input id="rpRestoreFile" type="file" accept=".json,application/json" style="display:none"></div>
     <div id="routeList"></div>
     <div id="rpStore" class="small"></div>
   </div>
+  <div id="demandPane" class="xpane"></div>
+  <div id="invPane" class="xpane"></div>
   <div id="routeHead"></div>
   <div id="compare"></div>
   <div id="vdCard"></div>
@@ -3442,7 +3435,7 @@ async function nearRouteQuery(m){
   m = Math.max(1, Math.min(150, Math.round(Number(m) || nearRangeM()))); LS.set('nearRouteM', String(m));
   let poly = null; try{ poly = unionAll(allLines().map(o => turf.buffer(o.line, m, { units: 'meters', steps: 6 }))); }catch(e){}
   if(!poly){ toast('범위를 만들지 못했습니다.', 5000); return; }
-  dragQuery(poly, { bld: true, title: `🏘 노선 주변 ${m}m 필지·건물`, near: m });
+  dragQuery(poly, { bld: true, title: `🏘 노선 주변 ${m}m 필지·건물`, near: m, rid: activeId });
 }
 /* 토지 탭: 쓰는 값만 한 줄씩 (출처 표시), 자료 비교는 접어 둠 */
 function landCompact(r, roadHtml){
@@ -7344,7 +7337,6 @@ function setDetailFloat(on, temp){
 }
 function detailWin(d, focus){
   if(winIn('detail')) return true;
-  if(popWin && !popWin.closed) return false;
   if(d.classList.contains('float')) setDetailFloat(false, true);
   return winOpen('detail', d, '필지 상세', { w: 560, h: 640, focus, show: el => { el.style.display = 'flex'; el.style.height = ''; el.style.maxHeight = 'none'; const sp = byId('detailSplit'); if(sp) sp.style.display = 'none'; },
     onClose: () => closedWin(), onDock: () => { try{ sessionStorage.setItem('kgeop.detailDock', '1'); }catch(e){} backHome(); } });
@@ -7364,7 +7356,7 @@ function showDetail(r){
   { const d0 = byId('detail'); if(d0 && sessionStorage.getItem('kgeop.detailDock') !== '1' && LS.get('winMode2', 'new') === 'new') detailWin(d0, false); }
   /* v33-1: 새 창 상세가 뒤에 숨어 있어도 다른 필지를 누르면 앞으로 (같은 필지를 다시 그릴 때는 그대로) */
   { const fresh = r.pnu !== detailShownPnu; detailShownPnu = r.pnu; if(fresh && winIn('detail') && LS.get('detailFront', '1') === '1') winPeek('detail'); if(fresh && kgLink && !kgOf(r) && !r.dq) kgEnqueue([r.pnu], true); }
-  if(LS.get('detailFloat', '0') === '1' && !winIn('detail') && !(popWin && !popWin.closed)) setDetailFloat(true, true);
+  if(LS.get('detailFloat', '0') === '1' && LS.get('winMode2', 'new') !== 'new' && !winIn('detail') && !(popWin && !popWin.closed)) setDetailFloat(true, true);
   if(curTab !== 'parcel' && !document.body.classList.contains('popped') && !$('#detail').classList.contains('float') && !winIn('detail')) setTab('parcel');
   const d = $('#detail');
   const T = (head, rows, cls = '') => rows.length ? `<table class="dt ${cls}"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr${row._cls ? ` class="${row._cls}"` : ''}>${row.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : '<div class="dempty">자료 없음</div>';
@@ -8830,6 +8822,8 @@ function openKindPanel(){
 function setTab(t){
   curTab = t; const a = qs('aside'); if(!a) return; try{ if(t === 'parcel') renderRouteHead(); }catch(e){}
   a.classList.toggle('tab-route', t === 'route');
+  a.classList.toggle('tab-demand', t === 'demand'); a.classList.toggle('tab-inv', t === 'inv');
+  if(t === 'demand' && typeof renderDemand === 'function') renderDemand(); if(t === 'inv' && typeof renderInv === 'function') renderInv();
   qsa('#asideTabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
   if(t === 'route') renderRoutes();
 }
@@ -8861,7 +8855,7 @@ function renderRoutes(){
     const sm = it.sum || {};
     const size = sm.len != null ? fmtLen(sm.len) : sm.area != null ? fmtM2(sm.area) + '㎡' : '';
     return `<div class="rcard${it.parentId && routeById(it.parentId) ? ' rc-child' : ''}" data-id="${it.id}" title="눌러서 열기·수정"><div class="rc-top">${it.parentId && routeById(it.parentId) ? '<span class="rc-badge br">지선</span>' : ''}${kindOf(it) ? `<span class="rk-dot" style="background:${kindOf(it).color}" title="용도: ${esc(kindOf(it).name)}"></span>` : ''}<span class="rc-name">${esc(it.name)}</span>${it.done ? '<span class="rc-badge done" title="검토 완료">✅ 완료</span>' : ''}${rmemoHas(it) ? `<span class="rc-rmi" title="노선 메모 — ${esc((rmSummary(it.rmemo.text) || '사진').slice(0, 90))}">📝</span>` : ''}<button class="rc-eye${rcHidden(it) ? ' off' : ''}" data-eye="${it.id}" title="${rcHidden(it) ? '숨김 — 눌러서 다시 보이기' : '지도에서 이 노선만 잠시 숨기기 (캡처용 · 지도에서 선 우클릭해도 됨)'}">${rcHidden(it) ? '🙈' : '👁'}</button><button class="rc-mv" data-mv="${it.id}" title="다른 폴더로 옮기기 (카드를 폴더로 끌어 놓아도 됨)">📁</button><button class="rc-del" data-del="${it.id}" title="이 노선 삭제 (두 번 눌러 확인)">🗑</button><span class="small" style="color:var(--muted)">${kindName(sm.kind)} ${size}</span><span style="margin-left:auto" class="small">${sm.n != null ? `필지 ${sm.n} · 사유지 ${sm.priv}` : '조회 전'}</span></div>
-      ${sm.start || sm.end ? `<div class="rc-sub">${esc(sm.start || '-')} → ${esc(sm.end || '-')}</div>` : ''}${sm.rv ? `<div class="rc-vd ${sm.rv.k}" title="마지막 조회 때의 투자 판단">${esc(sm.rv.short)}${it.stale ? ' <span style="font-weight:400">(수정됨)</span>' : ''}</div>` : ''}</div>`;
+      ${sm.start || sm.end ? `<div class="rc-sub">${esc(sm.start || '-')} → ${esc(sm.end || '-')}</div>` : ''}${sm.rv ? `<div class="rc-vd ${sm.rv.k}" title="마지막 조회 때의 투자 판단">${esc(sm.rv.short)}${it.stale ? ' <span style="font-weight:400">(수정됨)</span>' : ''}</div>` : ''}${it.dem && it.dem.sum && it.dem.sum.n ? `<span class="rc-dem" title="③ 수요 — 인입 필지·세대 합">인입 ${it.dem.sum.n} · ${it.dem.sum.hh}세대</span>` : ''}</div>`;
   })();
   box.innerHTML = folderListHtml(cardOf); bindFolderList(box); storeInfo();
   box.querySelectorAll('[data-eye]').forEach(b => b.onclick = e => { e.stopPropagation(); const id = b.dataset.eye; if(id === activeId){ setRouteShow(LS.get('routeShow', '1') !== '1'); renderRoutes(); return; } tmpHideSet(id, !tmpHide.has(id)); });
@@ -9848,6 +9842,14 @@ const WIN_CSS = `body.winbody{margin:0;display:flex;flex-direction:column;height
 .winbar #winX{font-size:13px;padding:1px 9px;border:none;background:transparent;color:#495057} .winbar #winX:hover{background:#ffe3e3;color:#c92a2a}
 #detail.inwin{padding:8px 12px}`;
 let winBlockedToast = false;
+/* v75: 팝업이 막히면 화면 위에 안내 막대 (조용히 화면 안으로 넣지 않음) — [다시 새 창으로]는 누른 순간이라 막히지 않음 */
+const WIN_NAME = { detail: '필지 상세', dqPanel: '주변 건물 입력', qtyPanel: '부대공사 요소' };
+function popBlockedShow(key, retry){
+  let b = byId('popBlocked'); if(!b){ b = document.createElement('div'); b.id = 'popBlocked'; document.body.appendChild(b); }
+  b.innerHTML = `<b>⛔ 브라우저가 새 창(팝업)을 막았습니다</b> — ${esc(WIN_NAME[key] || '창')}을(를) 잠시 화면 안에 보여 줍니다. 주소창 오른쪽 <b>팝업 차단 아이콘</b> → <b>이 사이트 팝업 항상 허용</b>을 고른 뒤 <button data-pb="go" class="primary">↗ 다시 새 창으로</button><button data-pb="x" title="닫기">✕</button>`;
+  b.style.display = 'flex'; b.querySelector('[data-pb=go]').onclick = () => { b.style.display = 'none'; try{ sessionStorage.removeItem('kgeop.detailDock'); }catch(e){} retry(); };
+  b.querySelector('[data-pb=x]').onclick = () => { b.style.display = 'none'; };
+}
 function winWanted(key){ return LS.get('winMode2', 'new') === 'new' && sessionStorage.getItem('kgeop.win.in.' + key) !== '1'; }
 function winIn(key){ const W = WINS[key]; return !!(W && W.w && !W.w.closed); }
 function winOpen(key, el, title, opt = {}){
@@ -9858,7 +9860,7 @@ function winOpen(key, el, title, opt = {}){
   const geo = Array.isArray(g) && g.length === 4 ? g : [Math.max(0, (window.screenX || 0) + (window.outerWidth || 1400) - ww - 30), (window.screenY || 0) + 80, ww, hh];
   const wname = opt.name || 'kgeop_' + key;
   let w = opt.pre || null; if(!w) try{ w = window.open('', wname, `width=${Math.max(320, geo[2])},height=${Math.max(240, geo[3])},left=${geo[0]},top=${geo[1]}`); }catch(e){}
-  if(!w){ if(!winBlockedToast){ winBlockedToast = true; toast('팝업이 막혀 화면 안에 띄웁니다. 주소창 오른쪽에서 이 사이트의 팝업을 허용하면 새 창으로 열립니다.', 9000); } return false; }
+  if(!w){ popBlockedShow(key, () => winOpen(key, el, title, Object.assign({}, opt, { focus: true }))); if(!winBlockedToast){ winBlockedToast = true; toast('팝업이 막혀 화면 안에 띄웁니다. 주소창 오른쪽에서 이 사이트의 팝업을 허용하면 새 창으로 열립니다.', 9000); } return false; }
   const css = [...document.querySelectorAll('style')].map(x => x.textContent).join('\n');
   w.document.open();
   w.document.write(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>${esc(title)} — 노선 필지 조회기</title><style>${css}\n${WIN_CSS}</style></head><body class="winbody"><div class="winbar"><b>${esc(title)}</b><span class="sp"></span><button id="winDock" title="이 창을 닫고 원래 화면 안에서 보기 (모니터가 하나일 때)">↙ 화면 안으로</button><button id="winX" title="닫기 (Esc)">✕</button></div><div id="winHost"></div></body></html>`);
@@ -10271,7 +10273,7 @@ document.documentElement.style.setProperty('--side', cfg.side + 'px'); map.inval
 const POP_IDS = ['compare', 'summary', 'filterBar', 'tableWrap', 'detailSplit', 'detail'];
 function popOut(){
   if(popWin && !popWin.closed){ popWin.focus(); return; }
-  setDetailFloat(false, true); winClose('detail');
+  setDetailFloat(false, true); const keepDet = LS.get('winMode2', 'new') === 'new'; if(!keepDet) winClose('detail');
   const w = window.open('', 'kgeopList', 'width=1100,height=820');
   if(!w){ toast('팝업이 차단되었습니다. 주소창 오른쪽의 팝업 차단 아이콘에서 허용해 주세요.'); return; }
   const css = [...document.querySelectorAll('style')].map(x => x.textContent).join('\n');
@@ -10280,12 +10282,14 @@ function popOut(){
   w.document.close();
   popWin = w; try{ w.document.addEventListener("keydown", e => navKey(e)); }catch(e){}
   w.document.body.insertAdjacentHTML('afterbegin', '<div style="display:flex;align-items:center;gap:8px;padding:6px 12px;background:#f3f8ff;border-bottom:1px solid #d0e1fb"><b>필지 목록</b><span id="popStatus" style="color:#6b7280;font-size:12px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">지도는 원래 창에 있습니다</span><button id="popDock" style="margin-left:auto">↙ 화면 안으로 넣기</button></div>');
-  POP_IDS.forEach(id => { const el = byId(id); if(el) w.document.body.appendChild(w.document.adoptNode(el)); });
+  /* v75: 새 창 방식이면 상세는 목록 창에 넣지 않음 — 상세는 자기 새 창(2번 모니터) */
+  const ids = POP_IDS.filter(id => !(keepDet && (id === 'detail' || id === 'detailSplit')));
+  ids.forEach(id => { const el = byId(id); if(el) w.document.body.appendChild(w.document.adoptNode(el)); });
   w.document.getElementById('popDock').onclick = () => w.close();
   document.body.classList.add('popped'); setTimeout(() => map.invalidateSize(), 50);
   const back = () => {
     const aside = qs('aside'), before = byId('pano');
-    POP_IDS.forEach(id => { const el = w.document.getElementById(id); if(el) aside.insertBefore(document.adoptNode(el), before); });
+    ids.forEach(id => { const el = w.document.getElementById(id); if(el) aside.insertBefore(document.adoptNode(el), before); });
     popWin = null; document.body.classList.remove('popped'); setTimeout(() => map.invalidateSize(), 50);
   };
   w.addEventListener('pagehide', back);
@@ -10412,7 +10416,7 @@ function uiSimple(on){
     let mm = byId('moreMenu');
     if(!mm){
       mm = document.createElement('div'); mm.id = 'moreMenu';
-      mm.innerHTML = `<div class="mm-top"><b>⋯ 더보기</b><span class="small" style="color:#868e96">자주 안 쓰는 기능 모음 — 전과 똑같이 동작합니다</span><span style="flex:1"></span><a href="?ui=v2" target="_blank" style="font-size:12px;margin-right:6px" title="새 화면(시안) — 같은 자료로 새 탭에서">🧪 새 화면 v2</a><button id="mmOld" title="예전처럼 모든 버튼을 위에 펼쳐 놓기">↺ 예전 화면</button><button id="mmX">✕</button></div>`;
+      mm.innerHTML = `<div class="mm-top"><b>⋯ 더보기</b><span class="small" style="color:#868e96">자주 안 쓰는 기능 모음 — 전과 똑같이 동작합니다</span><span style="flex:1"></span><button id="mmOld" title="예전처럼 모든 버튼을 위에 펼쳐 놓기">↺ 예전 화면</button><button id="mmX">✕</button></div>`;
       hd.appendChild(mm);
       byId('mmX').onclick = () => mm.classList.remove('on');
       byId('mmOld').onclick = () => { LS.set('uiSimple', '0'); mm.classList.remove('on'); uiSimple(false); toast('예전 화면으로 돌렸습니다 — 위쪽 [✨ 간단 화면]으로 다시 바꿀 수 있습니다.', 5000); };
@@ -10475,7 +10479,7 @@ function repSvg(V, nums){
   return s;
 }
 function repQtyHtml(it){ if(!qtyHas(it)) return ''; const xs = qtyOf(it).items.filter(x => qtyN(x));
-  return `<h2>부대시설</h2><table><thead><tr><th>항목</th><th>개수</th><th>면적·길이</th></tr></thead><tbody>${xs.map(x => `<tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${x.color};margin-right:4px"></span>${esc(x.name)}</td><td class="n">${qtyN(x)}</td><td class="n">${x.kind === 'cnt' ? '-' : x.kind === 'len' ? fmtLen(qtyMeas(x)) : fmtM2(qtyMeas(x)) + '㎡'}</td></tr>`).join('')}</tbody></table>`; }
+  return `<h2>부대공사 요소</h2><table><thead><tr><th>항목</th><th>개수</th><th>면적·길이</th></tr></thead><tbody>${xs.map(x => `<tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${x.color};margin-right:4px"></span>${esc(x.name)}</td><td class="n">${qtyN(x)}</td><td class="n">${x.kind === 'cnt' ? '-' : x.kind === 'len' ? fmtLen(qtyMeas(x)) : fmtM2(qtyMeas(x)) + '㎡'}</td></tr>`).join('')}</tbody></table>`; }
 function openReport(){
   if(!isLine() || pts.length < 2 || !results.length){ toast('노선을 그리고 필지 조회까지 마친 뒤 검토서를 만들 수 있습니다.', 5000); return; }
   const it = activeRoute(), name = (it && it.name) || suggestName(), rv = routeVerdict(), V = vdAll(), Ls = lenSplit(), t = V.tot;
@@ -10510,7 +10514,7 @@ function openReport(){
   <div>${svg}<div class="note">색: 초록 가능 · 주황 시 허가 · 빨강 불가(판단) · 보라 보류 / 굵은 선 공급관 · 파란 점선 인입관 / 번호 = 아래 확인 필지</div></div></div>
   <h2>확인·조치가 필요한 필지 ${probs.length ? probs.length + '곳' : '— 없음'}</h2>
   ${probs.length ? `<table><thead><tr><th>#</th><th>판정</th><th>지번</th><th>지목</th><th>소유</th><th>통과</th><th>사유</th><th>조치</th></tr></thead><tbody>${rowsH}</tbody></table>` : '<div>공급관이 국·공유지·도로만 지납니다.</div>'}
-  ${repQtyHtml(it)}
+  ${typeof repDemHtml === 'function' ? repDemHtml(it) : ''}${repQtyHtml(it)}
   <div class="note">※ 판정 기준: 국·공유지 = 가능(점용·횡단 허가) / 도시계획도로 안 사유지 = 시 허가 / 도시계획도로 밖 사유지 = 불가(노선 조정·사용 승낙 판단) / 소유 미확인·지적 밀림 위험 = 보류. 지적도와 실제 경계는 다를 수 있으므로 현장 확인 후 확정.</div>
   </body></html>`;
   const w = window.open('', '_blank'); if(!w){ toast('팝업이 막혀 검토서를 못 열었습니다 — 주소창 오른쪽에서 팝업을 허용해 주세요.', 7000); return; }
@@ -10719,8 +10723,8 @@ function qtyDrawStart(x){
 }
 function qtyDrawEnd(cancel){
   if(!qtyDraw) return; const d = qtyDraw; qtyDraw = null; qtyTmp.clearLayers(); map.doubleClickZoom.enable(); document.body.classList.remove('qtydraw');
-  if(!cancel) qtyCommit(d);
-  renderQty(); qtyBarRender(); renderRouteHead();
+  if(!cancel) qtyCommit(d); else status('부대공사 요소 그리기를 마쳤습니다.');
+  renderQty(); qtyBarRender(); renderRouteHead(); if(curTab === 'inv' && typeof renderInv === 'function') renderInv();
 }
 /* 선·둘레 하나를 끝내면 저장하고 같은 항목을 계속 그림 (Enter·✔ = 그리기 끝) */
 function qtyCommit(d){
@@ -10807,110 +10811,134 @@ setInterval(() => { try{ if(rvExtWin && !rvExtWin.closed){ const g = [rvExtWin.s
 setTimeout(() => { const sig = byId('sbSig'); if(sig && !byId('btn2Scr')){ const b = document.createElement('button'); b.id = 'btn2Scr'; b.textContent = '🖥 2화면'; b.title = '두 번째 모니터에 필지 상세·로드뷰 창 자리 잡기'; b.onclick = () => twoScreenLayout(); sig.parentNode.insertBefore(b, sig); } }, 0);
 Object.assign(window.__app, { twoScreenLayout, rvExtOpen });
 
-/* ===================== v74: 새 화면 v2 (?ui=v2) — 시안 캔버스 기준 =====================
-   지도 가운데 · 오른쪽 탭 4개(필지 · 건물·세대 · 부대시설 · 노선) · 상세·로드뷰는 2번 모니터(새 창).
-   기존 기능·자료를 그대로 쓰고 화면만 새로 — 노선 머리(#routeHead)·노선 목록(#routePane)은 옮겨 담아 재사용.
-   저장: 화면 설정 v2.* 키만 씀(노선·메모·입력 자료는 기존 함수 그대로) */
-const UI2 = /[?&]ui=v2\b/.test(location.search);
-let v2Tab = 'parcel', v2Flt = 'all';
-const V2_FLT = [['all', '전체', () => true], ['priv', '사유지', r => isPrivate(r)], ['no', '불가', r => (vdOf(r) || {}).k === 'no'], ['hold', '보류', r => (vdOf(r) || {}).k === 'hold'], ['permit', '시 허가', r => (vdOf(r) || {}).k === 'permit'], ['bld', '건물 있음', r => !!((r.bld && r.bld.length) || (kgBlds(r) || []).length)]];
-function v2Rows(){ return results.filter(passFilter).slice().sort((a, b) => a.no - b.no); }
-function v2Init(){
-  if(!UI2 || byId('v2')) return;
-  document.body.classList.add('ui2');
-  const aside = document.querySelector('aside'); if(!aside) return;
-  const box = document.createElement('div'); box.id = 'v2';
-  box.innerHTML = `<div id="v2head"></div><div id="v2tabs"></div><div id="v2body"><div class="v2p" data-p="parcel"><div id="v2flt"></div><div id="v2list"></div></div><div class="v2p" data-p="gas"></div><div class="v2p" data-p="qty"></div><div class="v2p" data-p="route"></div></div><div id="v2foot"></div>`;
-  const ref = byId('asideTabs'); aside.insertBefore(box, ref);
-  byId('v2head').appendChild(byId('routeHead'));
-  box.querySelector('[data-p=route]').appendChild(byId('routePane'));
-  /* 위 한 줄: 노선 고르기 + 꼭 쓰는 것만 */
-  if(!UI66.on) uiSimple(true);
-  setTimeout(v2Bar, 0);
-  v2MapPanel();
-  v2Render();
+/* ===================== v75: ③ 수요 · ④ 투자 기초자료 (업무 흐름: ① 노선 → ② 필지·판정 → ③ 수요 → ④ 투자 기초자료) =====================
+   ③ 수요 = 주변 건물 세대 입력에서 '인입배관 수(수요 필지)'와 '세대수(판매량 기초)'를 만듦. 세대 입력값(gasEnt)은 그대로 쓰고,
+   노선마다 조사한 필지 목록(it.dem.pnus·info)과 '수요 아님' 표시(it.dem.x)만 노선에 덧붙여 저장.
+   ④ 투자 기초자료 = 공급관·인입·세대·사유지 판정·부대공사 요소를 한 장으로 (단가·금액은 넣지 않음) */
+function demOf(it){ it = it || activeRoute(); if(!it) return null; if(!it.dem) it.dem = { pnus: [], info: {}, x: {} }; it.dem.pnus = it.dem.pnus || []; it.dem.info = it.dem.info || {}; it.dem.x = it.dem.x || {}; return it.dem; }
+function demEntIndex(){ const ix = new Map(); Object.entries(gasEnt).forEach(([k, e]) => { const p = k.split('|')[0]; if(!ix.has(p)) ix.set(p, []); ix.get(p).push(e); }); return ix; }
+function demOfPnu(es){ let hh = 0, allX = es.length > 0; const by = {}; es.forEach(e => { if(e.lv !== 'x') allX = false; if(e.lv === 'x') return; gasLines(e).filter(gasLineFilled).forEach(L1 => { const n = Number(L1.hh) || 0; hh += n; const k = [L1.sup || '용도 미입력', L1.gr].filter(Boolean).join(' · '); by[k] = (by[k] || 0) + n; }); }); return { hh, by, allX }; }
+function demCalc(it){
+  it = it || activeRoute(); const d = it ? demOf(it) : null; if(!d) return null;
+  const ix = demEntIndex(), cand = new Set(d.pnus); results.forEach(r => { if(ix.has(r.pnu)) cand.add(r.pnu); });
+  const rows = [], by = {}; let hh = 0;
+  cand.forEach(pnu => { const es = ix.get(pnu) || [], v = demOfPnu(es), inf = d.info[pnu] || (() => { const r = results.find(x => x.pnu === pnu) || dqList.find(x => x.pnu === pnu); return r ? { jb: jibunNo(r.jibun), addr: areaLabel(r.addr), jm: jimokName(r) } : { jb: pnuJibun ? pnuJibun(pnu) : pnu }; })();
+    const isDem = v.hh > 0 && !d.x[pnu];
+    rows.push({ bld: inf.b !== false, pnu, jb: inf.jb, addr: inf.addr || '', jm: inf.jm || '', hh: v.hh, by: v.by, entered: es.length > 0, allX: v.allX, dem: isDem, off: !!d.x[pnu], svc: brs.some(b => brKind(b) === 'svc' && b.toPnu === pnu && b.ll.length >= 2) });
+    if(isDem){ hh += v.hh; Object.entries(v.by).forEach(([k, n]) => { by[k] = (by[k] || 0) + n; }); } });
+  rows.sort((a, b) => (b.dem - a.dem) || (b.hh - a.hh) || String(a.jb).localeCompare(String(b.jb), 'ko', { numeric: true }));
+  const dem = rows.filter(r => r.dem), svcDrawn = dem.filter(r => r.svc).length, svcLen = brOk().filter(b => brKind(b) === 'svc' && dem.some(r => r.pnu === b.toPnu)).reduce((a, b) => a + brLen(b), 0);
+  const sum = { n: dem.length, hh }; if(it && (it.dem.sum ? (it.dem.sum.n !== sum.n || it.dem.sum.hh !== sum.hh) : sum.n > 0)){ it.dem.sum = sum; try{ saveRoutes(); }catch(e){} }
+  return { rows, dem, hh, by, surveyed: d.pnus.length, svcDrawn, svcLen, near: d.near || null };
 }
-function v2Bar(){
-  const bar = byId('sbar'); if(!bar || byId('v2route')) return;
-  const sel = document.createElement('select'); sel.id = 'v2route'; sel.title = '노선 고르기';
-  const h1 = byId('sbH1'); h1.after(sel); sel.onchange = () => { if(sel.value === '__new') startDraw('line'); else if(sel.value) activateRoute(sel.value); };
-  ['sbRec', 'sbArea'].forEach(id => { const e = byId(id); if(e) e.classList.add('v2hide'); });
-  const ex = byId('sbExcel'); if(ex){ const b = document.createElement('span'); b.className = 'fdrop'; b.innerHTML = '<button id="v2exp" title="엑셀 보고서 · 표 복사 · 캡처">내보내기 ▾</button>'; ex.after(b); ex.classList.add('v2hide'); b.querySelector('button').onclick = e => v2ExportMenu(e.currentTarget); }
-  const back = document.createElement('a'); back.href = location.pathname; back.textContent = '예전 화면'; back.className = 'v2back small'; back.title = '지금까지 쓰던 화면으로 (같은 자료)'; bar.appendChild(back);
-  v2RouteSel();
+/* 주변 건물 조회가 끝나 표가 그려질 때 — 이 노선에 조사 필지 목록을 기억 (같으면 저장 안 함) */
+function demCapture(){
+  const it = activeRoute(); if(!it || !dqOpt || !dqOpt.near || !dqList.length || !isLine() || (dqOpt.rid && dqOpt.rid !== it.id)) return;
+  const d = demOf(it), ps = dqList.map(r => r.pnu), sig = ps.join(',');
+  if(d.sig === sig) return; d.sig = sig; d.near = dqOpt.near; d.at = Date.now();
+  ps.forEach(p => { if(!d.pnus.includes(p)) d.pnus.push(p); });
+  dqList.forEach(r => { let c = null; try{ c = r.feature ? labelPoint(r.feature) : r.center; }catch(e){} let b = true; try{ b = gasJudge(r).fr.length > 0; }catch(e){} d.info[r.pnu] = { jb: jibunNo(r.jibun), addr: areaLabel(r.addr), jm: jimokName(r), c, b }; });
+  saveRoutes(); if(curTab === 'demand') renderDemand();
 }
-function v2RouteSel(){ const sel = byId('v2route'); if(!sel) return; const it = activeRoute();
-  sel.innerHTML = `<option value="">${it ? '' : '— 노선 고르기 —'}</option>` + routes.slice().sort((a, b) => (b.updated || 0) - (a.updated || 0)).map(x => `<option value="${x.id}"${it && it.id === x.id ? ' selected' : ''}>${esc(x.name)}${x.sum && x.sum.rv ? ' · ' + esc(x.sum.rv.short) : ''}</option>`).join('') + '<option value="__new">＋ 새 노선 그리기</option>';
-  if(it) sel.value = it.id; }
-function v2ExportMenu(btn){ let m = byId('v2expMenu'); if(m){ m.remove(); return; } m = document.createElement('div'); m.id = 'v2expMenu'; m.className = 'rh-menu';
-  m.innerHTML = `<button data-x="xl"${results.length ? '' : ' disabled'}>📊 엑셀 보고서</button><button data-x="rep"${results.length ? '' : ' disabled'}>📄 투자검토서</button><button data-x="copy"${results.length ? '' : ' disabled'}>📋 표 복사</button><button data-x="shot">📷 지도 캡처</button>`;
-  btn.after(m); m.querySelectorAll('[data-x]').forEach(b => b.onclick = async () => { const a = b.dataset.x; m.remove();
-    if(a === 'xl') exportExcel(); else if(a === 'rep') openReport(); else if(a === 'shot'){ const s = byId('btnShot'); if(s) s.click(); }
-    else if(a === 'copy'){ const rows = v2Rows(); const t = [['순번', '지번', '지목', '소유', '판정', '통과(m)']].concat(rows.map(r => { const v = vdOf(r); return [r.no, jibunNo(r.jibun), r.jimok || '', ownerText(r) || '', v ? VD_SHORT[v.k] : '', v && v.len ? Math.round((v.len.ok + v.len.permit + v.len.no + v.len.hold) * 10) / 10 : '']; })).map(a2 => a2.map(tsvCell).join('\t')).join('\n'); toast(await copyText(t) ? `${rows.length}필지를 복사했습니다 — 엑셀에 붙여넣기` : '복사하지 못했습니다.', 3500); } });
-  setTimeout(() => document.addEventListener('mousedown', function f(e){ if(!m.contains(e.target)){ m.remove(); document.removeEventListener('mousedown', f); } }), 0); }
-/* 지도 위: 지도 표시 켜고 끄기 + 판정 범례 */
-function v2MapPanel(){
-  const mw = byId('mapWrap'); if(!mw || byId('v2map')) return; const d = document.createElement('div'); d.id = 'v2map'; mw.appendChild(d); L.DomEvent.disableClickPropagation(d);
-  const draw = () => { const bs = byId('baseSel'), cm = byId('cadMode'), rd = byId('chkRoad'), lb = byId('chkLabel');
-    d.innerHTML = `<b>지도 표시</b><label><input type="checkbox" data-m="sat"${bs && bs.value !== 'Base' ? ' checked' : ''}> 위성사진</label><label><input type="checkbox" data-m="cad"${cm && cm.value !== 'off' ? ' checked' : ''}> 지적선·지번</label><label><input type="checkbox" data-m="road"${rd && rd.checked ? ' checked' : ''}> 도시계획도로</label><label><input type="checkbox" data-m="fill"${byId('chkFill') && byId('chkFill').checked ? ' checked' : ''}> 필지 색</label>
-      <div class="v2lg">${['ok', 'permit', 'no', 'hold'].map(k => `<span><i style="background:${VD[k].c}"></i>${VD_SHORT[k]}</span>`).join('')}</div>`;
-    const fire = (el, v) => { if(!el) return; if(el.type === 'checkbox') el.checked = v; else el.value = v; el.dispatchEvent(new Event('change', { bubbles: true })); };
-    d.querySelectorAll('[data-m]').forEach(c => c.onchange = () => { const k = c.dataset.m;
-      if(k === 'sat') fire(bs, c.checked ? 'Hybrid' : 'Base'); else if(k === 'cad'){ fire(cm, c.checked ? 'vector' : 'off'); fire(lb, c.checked); } else if(k === 'road') fire(rd, c.checked); else if(k === 'fill') fire(byId('chkFill'), c.checked); }); };
-  draw();
+renderDq = (o => function(){ const out = o.apply(this, arguments); try{ demCapture(); }catch(e){} return out; })(renderDq);
+const nextBtn = (t, lbl) => `<div class="xp-next"><button data-next="${t}" class="primary">${lbl} ▶</button></div>`;
+function xpBind(el){ el.querySelectorAll('[data-next]').forEach(b => b.onclick = () => setTab(b.dataset.next)); }
+function renderDemand(){
+  const el = byId('demandPane'); if(!el) return; const it = activeRoute();
+  if(!it || !isLine()){ el.innerHTML = '<div class="xp-empty">① 노선에서 노선을 고르거나 새로 그리면, 그 노선의 수요(인입 필지·세대수)를 여기서 모읍니다.</div>'; return; }
+  const c = demCalc(it), tn = byId('tabDemN'); if(tn) tn.textContent = c.dem.length ? `(${c.dem.length})` : '';
+  const byRows = Object.entries(c.by).sort((a, b) => b[1] - a[1]);
+  el.innerHTML = `<div class="xp-h"><b>③ 수요</b> <span class="small">주변 건물 세대 입력 → 인입배관 수 · 세대수(판매량 기초)</span></div>
+    <div class="ge-kpi"><div><b>${c.surveyed}</b><span>조사한 필지${c.near ? ` (양옆 ${c.near}m)` : ''}</span></div><div class="hi"><b>${c.dem.length}</b><span>수요 필지 = 인입관 수</span></div><div class="hi"><b>${c.hh}</b><span>세대 합</span></div><div><b>${c.svcDrawn}/${c.dem.length}</b><span>인입관 그림${c.svcLen ? ' · ' + fmtLen(c.svcLen) : ''}</span></div></div>
+    <div class="xp-act"><button data-a="near" class="primary" title="노선 양옆 건물을 불러와 층마다 세대 입력 (2번 모니터 창)">🏘 주변 건물 조회·세대 입력</button>${dqList.length && dqOpt.bld ? '<button data-a="open">✏ 입력 창 열기</button>' : ''}${c.dem.length - c.svcDrawn > 0 ? `<button data-a="svc" title="공급관에서 수요 필지까지 인입관을 그립니다 (먼저 물어봄)">↘ 인입관 그리기 (${c.dem.length - c.svcDrawn}곳)</button>` : ''}</div>
+    ${byRows.length ? `<table class="xp-t"><thead><tr><th>용도 · 등급</th><th class="n">세대</th></tr></thead><tbody>${byRows.map(([k, n]) => `<tr><td>${esc(k)}</td><td class="n"><b>${n}</b></td></tr>`).join('')}<tr class="tot"><td>합계</td><td class="n"><b>${c.hh}</b></td></tr></tbody></table>` : ''}
+    <div class="xp-sub">필지별 <span class="small">세대를 입력한 필지 = 수요 필지 (인입관 1개). 빼려면 [수요 아님]</span></div>
+    ${c.rows.length ? `<table class="xp-t xp-rows"><thead><tr><th>지번</th><th class="n">세대</th><th>용도 · 등급</th><th>인입관</th><th></th></tr></thead><tbody>${c.rows.filter(r => r.dem || r.entered || r.bld).map(r => `<tr class="${r.dem ? '' : 'off'}" data-pnu="${r.pnu}"><td><b>${esc(r.jb || '')}</b> <span class="small">${esc(r.jm || '')}</span></td><td class="n">${r.hh || (r.entered ? (r.allX ? '제외' : '0') : '<span class="small" style="color:#e8590c">입력 전</span>')}</td><td class="small">${esc(Object.entries(r.by).map(([k, n]) => `${k} ${n}`).join(' / '))}</td><td>${r.dem ? (r.svc ? '✅' : '<span class="small" style="color:#868e96">안 그림</span>') : ''}</td><td>${r.hh > 0 ? `<button data-off="${r.pnu}" class="xs">${r.off ? '↺ 수요로' : '수요 아님'}</button>` : ''}</td></tr>`).join('')}</tbody></table>${c.rows.filter(r => !(r.dem || r.entered || r.bld)).length ? `<div class="small" style="color:#868e96">건물 없는 필지 ${c.rows.filter(r => !(r.dem || r.entered || r.bld)).length}곳은 숨김</div>` : ''}` : '<div class="xp-empty">아직 조사한 필지가 없습니다. [🏘 주변 건물 조회·세대 입력]으로 시작하세요.</div>'}
+    ${nextBtn('inv', '④ 투자 기초자료')}`;
+  el.querySelector('[data-a=near]').onclick = e => nearRangeMenu(e.currentTarget);
+  { const o = el.querySelector('[data-a=open]'); if(o) o.onclick = () => { openDq(); renderDq(); }; }
+  { const s = el.querySelector('[data-a=svc]'); if(s) s.onclick = () => demSvcAsk(c); }
+  el.querySelectorAll('[data-off]').forEach(b => b.onclick = () => { const d = demOf(it), p = b.dataset.off; if(d.x[p]) delete d.x[p]; else d.x[p] = 1; saveRoutes(); renderDemand(); renderRouteHead(); });
+  el.querySelectorAll('tr[data-pnu]').forEach(tr => tr.ondblclick = () => { const r = results.find(x => x.pnu === tr.dataset.pnu) || dqList.find(x => x.pnu === tr.dataset.pnu); if(r){ if(results.includes(r)) select(r, true); else dqPick(r); } });
+  xpBind(el);
 }
-/* 오른쪽 패널 그리기 */
-function v2Render(){
-  if(!UI2 || !byId('v2')) return;
-  const rows = v2Rows(), it = activeRoute();
-  const cnt = { gas: results.filter(r => { try{ return gasJudge(r).fr.length; }catch(e){ return 0; } }).length, qty: it && it.qty ? (it.qty.items || []).reduce((a, x) => a + (x.geo || []).length, 0) : 0 };
-  byId('v2tabs').innerHTML = [['parcel', `필지 ${rows.length || ''}`], ['gas', `건물·세대${cnt.gas ? ' ' + cnt.gas : ''}`], ['qty', `부대시설${cnt.qty ? ' ' + cnt.qty : ''}`], ['route', `노선 ${routes.length}`]].map(([k, t]) => `<button data-t="${k}" class="${v2Tab === k ? 'on' : ''}">${t}</button>`).join('');
-  byId('v2tabs').querySelectorAll('[data-t]').forEach(b => b.onclick = () => { v2Tab = b.dataset.t; setTab(v2Tab === 'route' ? 'route' : 'parcel'); v2Render(); });
-  byId('v2body').querySelectorAll('.v2p').forEach(p => p.classList.toggle('on', p.dataset.p === v2Tab));
-  if(v2Tab === 'parcel') v2Parcels(rows); else if(v2Tab === 'gas') v2Gas(rows); else if(v2Tab === 'qty') v2Qty();
-  v2RouteSel();
+/* 인입관 자동 그리기 — 반드시 먼저 묻고 [예]일 때만 */
+function demSvcAsk(c){
+  const todo = c.dem.filter(r => !r.svc); if(!todo.length) return;
+  let m = byId('demAsk'); if(m) m.remove(); m = document.createElement('div'); m.id = 'demAsk';
+  m.innerHTML = `<div class="da-box"><b>인입관을 그릴까요?</b><div class="small" style="margin:6px 0">공급관(본선·분기)에서 가장 가까운 곳 → 수요 필지 경계까지 곧은 선으로 <b>${todo.length}곳</b>을 그립니다. 그린 뒤 ✏ 편집에서 고칠 수 있고, 되돌리기(Ctrl+Z)도 됩니다.</div><div class="small" style="color:#495057;max-height:120px;overflow:auto">${todo.map(r => esc(r.jb)).join(', ')}</div><div class="da-b"><button data-y class="primary">예, 그립니다</button><button data-n>아니요</button></div></div>`;
+  document.body.appendChild(m);
+  m.querySelector('[data-n]').onclick = () => m.remove();
+  m.querySelector('[data-y]').onclick = () => { m.remove(); demSvcDraw(todo); };
 }
-function v2Parcels(rows){
-  const f = byId('v2flt'), L = byId('v2list'); if(!f || !L) return;
-  if(!results.length){ f.innerHTML = ''; L.innerHTML = `<div class="v2empty">${isLine() && pts.length >= 2 ? '🔍 [다시 조회]로 필지를 불러오세요.' : '위쪽 <b>✏ 노선 그리기</b>로 노선을 그리면 필지 조회·투자 판단까지 자동으로 합니다.<br>지도에서 필지를 누르면 그 필지 정보가 2번 모니터 창에 뜹니다.'}</div>`; return; }
-  const fl = V2_FLT.find(x => x[0] === v2Flt) || V2_FLT[0];
-  f.innerHTML = V2_FLT.map(([k, t, fn]) => { const n = rows.filter(fn).length; return k !== 'all' && !n ? '' : `<button data-f="${k}" class="${v2Flt === k ? 'on' : ''}">${t}${k === 'all' ? '' : ' ' + n}</button>`; }).join('');
-  f.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { v2Flt = b.dataset.f; v2Render(); });
-  const vis = rows.filter(fl[2]);
-  L.innerHTML = vis.map(r => { const v = vdOf(r), k = v ? v.k : null, len = v && v.len ? v.len.ok + v.len.permit + v.len.no + v.len.hold : null;
-    let bld = ''; try{ bld = flrBriefHtml(r, 2) || ''; }catch(e){}
-    const es = (() => { try{ return gasEntSum(r); }catch(e){ return null; } })();
-    return `<div class="v2r${selected === r.pnu ? ' sel' : ''}" data-pnu="${r.pnu}"><span class="v2no">${r.no}</span><div class="v2m"><div><b class="v2jb">${esc(jibunNo(r.jibun))}</b> <span class="small">${esc(r.jimok || '')}</span> · <span class="own ${r.ownerClass}">${esc(ownerText(r) || '…')}</span>${memoHas(r.pnu) ? ' 📝' : ''}</div><div class="v2b small">${bld || '<span style="color:#adb5bd">건물 없음</span>'}${es && es.hh ? ` · <b style="color:#1864ab">입력 ${es.hh}세대</b>` : ''}</div></div>
-      <div class="v2v">${k ? `<span class="v2vd ${k}">${VD_SHORT[k]}</span>` : ''}${len != null && len > 0.05 ? `<div class="small">${fmtLen(len)}</div>` : ''}</div></div>`; }).join('') || '<div class="v2empty">조건에 맞는 필지가 없습니다.</div>';
-  L.querySelectorAll('.v2r').forEach(d => d.onclick = () => { const r = results.find(x => x.pnu === d.dataset.pnu); if(r){ select(r, true); L.querySelectorAll('.v2r.sel').forEach(x => x.classList.remove('sel')); d.classList.add('sel'); } });
+function demSvcDraw(todo){
+  const sup = allLines().filter(o => !(o.k > 0 && brs[o.k - 1] && brKind(brs[o.k - 1]) === 'svc')); if(!sup.length){ toast('공급관이 없습니다.'); return; }
+  let n = 0;
+  todo.forEach(r => {
+    const rr = results.find(x => x.pnu === r.pnu) || dqList.find(x => x.pnu === r.pnu), inf = (demOf() || {}).info ? demOf().info[r.pnu] : null;
+    let tgt = null; try{ tgt = rr && rr.feature ? labelPoint(rr.feature) : inf && inf.c; }catch(e){} if(!tgt) return;
+    let best = null; sup.forEach(o => { try{ const np = turf.nearestPointOnLine(o.line, turf.point(tgt), { units: 'meters' }); if(!best || np.properties.dist < best.properties.dist) best = np; }catch(e){} }); if(!best) return;
+    const s0 = best.geometry.coordinates; let end = tgt;
+    if(rr && rr.feature){ try{ const ln = turf.polygonToLine(rr.feature), lines = ln.type === 'FeatureCollection' ? ln.features : [ln]; let bb = null; lines.forEach(l => { const np = turf.nearestPointOnLine(l, turf.point(s0), { units: 'meters' }); if(!bb || np.properties.dist < bb.properties.dist) bb = np; }); if(bb && bb.properties.dist > 0.3) end = bb.geometry.coordinates; }catch(e){} }
+    if(turf.distance(turf.point(s0), turf.point(end), { units: 'meters' }) < 0.5) return;
+    brs.push({ kind: 'svc', ll: [L.latLng(s0[1], s0[0]), L.latLng(end[1], end[0])], pipe: Object.assign({ pres: '' }, SVC_PIPE), w: 1, to: r.jb || '', toPnu: r.pnu, auto: 1 }); n++;
+  });
+  if(n){ onBranchEdited(); toast(`인입관 ${n}곳을 그렸습니다 — ✏ 편집에서 고칠 수 있습니다.`, 5000); } else toast('그릴 수 있는 곳이 없었습니다 (필지 위치를 몰라서) — 주변 건물을 다시 조회해 주세요.', 6000);
+  renderDemand(); renderRouteHead();
 }
-function v2Gas(rows){
-  const p = byId('v2body').querySelector('[data-p=gas]'); const bs = rows.filter(r => { try{ return gasJudge(r).fr.length; }catch(e){ return false; } });
-  let hh = 0, reg = 0; bs.forEach(r => { const es = gasEntSum(r); if(es) hh += es.hh; const j = gasJudge(r); reg += j.units || 0; });
-  p.innerHTML = `<div class="ge-kpi"><div><b>${bs.length}</b><span>건물 있는 필지</span></div><div><b>${reg}</b><span>대장 세대·가구</span></div><div class="hi"><b>${hh}</b><span>입력 세대</span></div></div>
-    <div class="v2act"><button data-g="near" class="primary" title="노선 양옆 건물까지 넓혀 층별 입력 (2번 모니터 창)">🏘 주변 건물까지 입력</button><span class="small">필지를 누르면 상세 창 '건물' 탭에서 바로 입력</span></div>
-    ${bs.map(r => { const es = gasEntSum(r), j = gasJudge(r); return `<div class="v2r" data-pnu="${r.pnu}"><span class="v2no">${r.no}</span><div class="v2m"><div><b class="v2jb">${esc(jibunNo(r.jibun))}</b> <span class="small">${esc(j.sup || '')}</span></div><div class="small">대장 ${j.units || 0} · ${es && es.hh ? `<b style="color:#1864ab">입력 ${es.hh}세대</b>` : '<span style="color:#e8590c">입력 전</span>'}</div></div><div class="v2v">${gasLvTag(es ? (es.lv === 'x' ? 'no' : es.lv) : j.lv)}</div></div>`; }).join('') || '<div class="v2empty">이 노선이 지나는 필지에 건물이 없습니다. [주변 건물까지 입력]으로 양옆을 보세요.</div>'}`;
-  p.querySelector('[data-g=near]').onclick = e => nearRangeMenu(e.currentTarget);
-  p.querySelectorAll('.v2r').forEach(d => d.onclick = () => { const r = results.find(x => x.pnu === d.dataset.pnu); if(r){ LS.set('dtab', 'bld'); select(r, true); } });
+/* ④ 투자 기초자료 */
+function invData(){
+  const it = activeRoute(); if(!it || !isLine()) return null;
+  const Ls = lenSplit(), rv = results.length ? routeVerdict() : null, V = results.length ? vdAll() : null, c = demCalc(it), q = it.qty ? qtyOf(it) : { items: [] };
+  return { it, Ls, rv, V, c, q };
 }
-function v2Qty(){
-  const p = byId('v2body').querySelector('[data-p=qty]'), it = activeRoute();
-  if(!it || !isLine()){ p.innerHTML = '<div class="v2empty">노선을 열면 부대시설을 그릴 수 있습니다.</div>'; return; }
-  const q = qtyOf(it);
-  p.innerHTML = `<div class="v2act">${qtyQuickHtml()}<button data-g="more" title="목록·폭·지우기">⋯ 목록</button></div>
-    ${q.items.filter(x => qtyN(x)).map(x => `<div class="v2r v2q" data-id="${x.id}"><span class="qt-dot" style="background:${x.color}"></span><div class="v2m"><b>${esc(x.name)}</b><div class="small">${esc(qtyTxt(x))}</div></div><div class="v2v"><button data-z="${x.id}" title="지도에서 보기">🔍</button></div></div>`).join('') || '<div class="v2empty">위 버튼을 누르고 지도에 그리면 됩니다 (선 긋고 더블클릭 = 1개).</div>'}`;
-  p.querySelectorAll('[data-qq]').forEach(b => b.onclick = () => qtyQuick(Number(b.dataset.qq)));
-  p.querySelector('[data-g=more]').onclick = () => openQty();
-  p.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { const x = q.items.find(y => y.id === b.dataset.z); try{ map.fitBounds(L.latLngBounds(x.geo.flatMap(g => g.c.map(c2 => [c2[1], c2[0]]))).pad(.4), { maxZoom: 20 }); }catch(e){} });
+function invRows(D){
+  const R = [['투자 판단', D.rv ? D.rv.t : '필지 조회 전', ''],
+    ['공급관 연장', fmtLen(D.Ls.supply), D.Ls.nBr ? `본선 ${fmtLen(D.Ls.main)} + 분기 ${D.Ls.nBr}개 ${fmtLen(D.Ls.br)}` : ''],
+    ['사유지 통과 (계획도로 밖) · 공급관', D.rv ? fmtLen(D.rv.no || 0) : '-', '노선 조정·사용 승낙 대상'], ['시 허가 (계획도로 안 사유지) · 공급관', D.rv ? fmtLen(D.rv.permit || 0) : '-', ''], ['판정 보류 · 공급관', D.rv ? fmtLen(D.rv.hold || 0) : '-', D.rv && D.rv.extra ? D.rv.extra : ''],
+    ['인입 필지 = 인입관 수', D.c.dem.length + '개', D.c.svcDrawn ? `그린 인입관 ${D.c.svcDrawn}개 · ${fmtLen(D.c.svcLen)}` : '인입관 미작도'],
+    ['세대 합 (판매량 기초)', D.c.hh + '세대', Object.entries(D.c.by).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join(' / ')]];
+  D.q.items.filter(x => qtyN(x)).forEach(x => R.push(['부대공사 · ' + x.name, qtyTxt(x), '']));
+  return R;
 }
-if(UI2){
-  renderTable = (o => function(){ const r = o.apply(this, arguments); try{ v2Render(); }catch(e){} return r; })(renderTable);
-  renderRoutes = (o => function(){ const r = o.apply(this, arguments); try{ v2RouteSel(); }catch(e){} return r; })(renderRoutes);
-  renderRouteHead = (o => function(){ const r = o.apply(this, arguments); try{ if(v2Tab === 'qty') v2Qty(); }catch(e){} return r; })(renderRouteHead);
-  const _sel = select; select = function(r, fly){ const out = _sel.apply(this, arguments); try{ document.querySelectorAll('#v2list .v2r').forEach(d => d.classList.toggle('sel', d.dataset.pnu === (r && r.pnu))); const d = document.querySelector(`#v2list .v2r[data-pnu="${r && r.pnu}"]`); if(d) d.scrollIntoView({ block: 'nearest' }); }catch(e){} return out; };
-  setTimeout(v2Init, 0);
+function renderInv(){
+  const el = byId('invPane'); if(!el) return; const D = invData();
+  if(!D){ el.innerHTML = '<div class="xp-empty">노선을 열면 투자 기초자료를 모읍니다.</div>'; return; }
+  const R = invRows(D);
+  el.innerHTML = `<div class="xp-h"><b>④ 투자 기초자료</b> <span class="small">${esc(D.it.name)} — 투자비 산정에 넣을 기초 수량 (단가·금액은 넣지 않음)</span></div>
+    <table class="xp-t xp-inv"><tbody>${R.map(([k, v, s]) => `<tr><th>${esc(k)}</th><td><b>${esc(v)}</b>${s ? `<div class="small">${esc(s)}</div>` : ''}</td></tr>`).join('')}</tbody></table>
+    <div class="xp-sub">부대공사 요소 <span class="small">지도에 그려 개수·면적 기록 (선 긋고 더블클릭 = 1개)</span></div>
+    <div class="xp-act">${qtyQuickHtml()}<button data-a="qty" title="목록 · 폭 · 지우기 · 항목 추가">⋯ 목록</button></div>
+    <div class="xp-sub">내보내기</div>
+    <div class="xp-act"><button data-a="xl" class="primary">📊 기초자료 엑셀</button><button data-a="copy">📋 표 복사</button><button data-a="rep"${results.length ? '' : ' disabled'}>📄 검토서</button></div>`;
+  el.querySelectorAll('[data-qq]').forEach(b => b.onclick = () => qtyQuick(Number(b.dataset.qq)));
+  el.querySelector('[data-a=qty]').onclick = () => openQty();
+  el.querySelector('[data-a=copy]').onclick = async () => { const t = [['항목', '값', '비고']].concat(invRows(invData())).map(a => a.map(tsvCell).join('\t')).join('\n'); toast(await copyText(t) ? '투자 기초자료를 복사했습니다 — 엑셀에 붙여넣기' : '복사하지 못했습니다.', 3500); };
+  el.querySelector('[data-a=rep]').onclick = () => openReport();
+  el.querySelector('[data-a=xl]').onclick = () => invExcel().catch(e => toast('엑셀 만들기 실패: ' + e.message));
 }
-Object.assign(window.__app, { v2Render, get v2Tab(){ return v2Tab; }, UI2 });
+async function invExcel(){
+  const D = invData(); if(!D) return; const wb = new ExcelJS.Workbook(); wb.creator = '노선 필지 조회기';
+  const head = ws => { ws.getRow(1).font = { bold: true }; ws.getRow(1).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE7F5FF' } }; ws.views = [{ state: 'frozen', ySplit: 1 }]; };
+  const s1 = wb.addWorksheet('투자 기초자료'); s1.columns = [{ header: '항목', width: 28 }, { header: '값', width: 34 }, { header: '비고', width: 60 }]; invRows(D).forEach(r => s1.addRow(r)); head(s1);
+  s1.addRow([]); s1.addRow(['노선', D.it.name]); s1.addRow(['만든 날', new Date().toLocaleString('ko-KR')]);
+  const s2 = wb.addWorksheet('수요 필지'); s2.columns = [{ header: '지번', width: 14 }, { header: '소재지', width: 16 }, { header: '지목', width: 8 }, { header: '수요', width: 8 }, { header: '세대', width: 8 }, { header: '용도 · 등급별 세대', width: 50 }, { header: '인입관', width: 10 }, { header: 'PNU', width: 22 }];
+  D.c.rows.forEach(r => s2.addRow([r.jb, r.addr, r.jm, r.dem ? '수요' : (r.off ? '수요 아님' : '-'), r.hh, Object.entries(r.by).map(([k, n]) => `${k} ${n}`).join(' / '), r.dem ? (r.svc ? '그림' : '안 그림') : '', r.pnu])); head(s2); s2.getColumn(1).numFmt = '@'; s2.getColumn(8).numFmt = '@';
+  const s3 = wb.addWorksheet('세대 (용도·등급)'); s3.columns = [{ header: '용도 · 등급', width: 36 }, { header: '세대', width: 10 }]; Object.entries(D.c.by).sort((a, b) => b[1] - a[1]).forEach(([k, n]) => s3.addRow([k, n])); s3.addRow(['합계', D.c.hh]); head(s3);
+  const s4 = wb.addWorksheet('부대공사 요소'); s4.columns = [{ header: '항목', width: 18 }, { header: '번호', width: 6 }, { header: '방식', width: 10 }, { header: '길이(m)', width: 10 }, { header: '폭(m)', width: 8 }, { header: '면적(㎡)', width: 10 }];
+  D.q.items.forEach(x => (x.geo || []).forEach((g, i) => s4.addRow([x.name, i + 1, QTY_KIND[x.kind] ? QTY_KIND[x.kind][0] : x.kind, g.t === 'lw' ? Math.round((g.l || 0) * 10) / 10 : g.t === 'ln' ? Math.round(g.v * 10) / 10 : '', g.t === 'lw' ? g.w : '', g.t === 'lw' || g.t === 'pg' ? Math.round(g.v * 10) / 10 : '']))); head(s4);
+  const buf = await wb.xlsx.writeBuffer();
+  await offerSave(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), '투자 기초자료 엑셀', safeName(D.it.name) + '_투자기초자료', '.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+}
+/* 노선 머리: 부대시설 줄 대신 흐름 줄 (② → ③ → ④) */
+qtyHeadHtml = function(it){ if(!it || !isLine()) return ''; const s = (it.dem && it.dem.sum) || null, qn = it.qty ? (it.qty.items || []).reduce((a, x) => a + qtyN(x), 0) : 0;
+  return `<div class="rh-flow"><button data-flow="demand">③ 수요 ${s && s.n ? `<b>인입 ${s.n}</b> · <b>${s.hh}세대</b>` : '<span class="small">조사 전</span>'} ▶</button><button data-flow="inv">④ 투자 기초자료${qn ? ` · 부대공사 ${qn}` : ''} ▶</button></div>`; };
+renderRouteHead = (o => function(){ const out = o.apply(this, arguments); try{ const el = byId('routeHead'); el.querySelectorAll('[data-flow]').forEach(b => b.onclick = () => setTab(b.dataset.flow)); if(curTab === 'inv') renderInv(); }catch(e){} return out; })(renderRouteHead);
+Object.assign(window.__app, { demCalc, renderDemand, renderInv, demSvcDraw, invRows, invData });
+
+function repDemHtml(it){ const c = it && it.id === activeId ? demCalc(it) : null; if(!c || (!c.surveyed && !c.dem.length)) return '';
+  const by = Object.entries(c.by).sort((a, b) => b[1] - a[1]);
+  return `<h2>수요 (인입 필지 · 세대)</h2><table><tbody><tr><th>인입 필지 = 인입관 수</th><td class="n">${c.dem.length}개${c.svcDrawn ? ` (그린 인입관 ${c.svcDrawn}개 · ${fmtLen(c.svcLen)})` : ''}</td><th>세대 합</th><td class="n">${c.hh}세대</td></tr>${by.map(([k, n]) => `<tr><td colspan="3">${esc(k)}</td><td class="n">${n}</td></tr>`).join('')}</tbody></table>`; }
 })();
 </script>
 </body>
