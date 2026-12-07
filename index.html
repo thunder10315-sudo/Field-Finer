@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>노선 필지 조회기 v64</title>
+<title>노선 필지 조회기 v66</title>
 <meta http-equiv="Cache-Control" content="no-cache">
 <style>/* required styles */
 
@@ -721,6 +721,18 @@ header{position:relative;z-index:1005;grid-column:1/3;display:flex;flex-directio
 .hrow.toolbar{padding-top:6px;border-top:1px dashed var(--line)}
 .lbl{color:#495057;white-space:nowrap}
 header h1{font-size:15px;margin:0 8px 0 0;white-space:nowrap}
+/* v66 간단 화면 */
+#sbar{gap:6px;flex-wrap:nowrap} #sbar h1{margin-right:4px} #sbar .srch-wrap input{width:240px} #sbar .sep{width:1px;height:20px;background:var(--line)}
+body.ui66 header{padding:6px 10px}
+#moreMenu{display:none;position:absolute;top:100%;right:8px;width:min(1180px,96vw);max-height:70vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:10px 12px;z-index:3000}
+#moreMenu.on{display:block} #moreMenu .hrow{margin-top:8px;padding-top:8px;border-top:1px dashed #e9ecef} #moreMenu .mm-top{display:flex;gap:8px;align-items:center}
+#sbSig{display:inline-flex;gap:3px;align-items:center;cursor:pointer;padding:3px 6px;border:1px solid var(--line);border-radius:12px} #sbSig .small{margin-left:3px;color:#868e96}
+#sbSig .sg{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ced4da} #sbSig .sg.g{background:#2f9e44} #sbSig .sg.r{background:#e03131}
+#recPanel{display:none;position:absolute;left:56px;top:12px;z-index:1200;background:#fff;border-radius:10px;box-shadow:0 6px 22px rgba(0,0,0,.2);padding:10px 12px;width:380px;font-size:13px}
+#recPanel.on{display:block} #recPanel .rc-h{display:flex;align-items:center;gap:6px;margin-bottom:6px} #recPanel .rc-msg{margin:6px 0} #recPanel .rc-acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+#recPanel .rc-t{border-collapse:collapse;width:100%;font-size:12.5px} #recPanel .rc-t th,#recPanel .rc-t td{border-bottom:1px solid #f1f3f5;padding:3px 4px;text-align:right} #recPanel .rc-t th:first-child{text-align:left} #recPanel .bad{color:#c92a2a;font-weight:700}
+body.recpick #map{cursor:crosshair}
+
 .grp{display:flex;gap:4px;align-items:center}
 .sep{width:1px;height:22px;background:var(--line);margin:0 4px}
 button,select,input{font:inherit}
@@ -1361,7 +1373,7 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
 <div id="app">
 <header>
   <div class="hrow">
-    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v64</small></h1>
+    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v66</small></h1>
     <div class="grp">
       <span class="srch-wrap"><input id="search" type="text" placeholder="지번·주소·장소 검색 (예: 하계리 17-29, 17-29)" autocomplete="off"><div id="sugg"></div></span>
       <button id="btnSearch">검색</button><button id="btnJbList" title="지번 여러 개를 붙여 넣어 한꺼번에 조회 (엑셀에서 복사해 붙여넣기 가능)">📋 여러 지번</button>
@@ -1456,6 +1468,7 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
   <div id="fmPanel"></div>
   <div id="routeEd"></div>
   <div id="rvF"></div>
+  <div id="recPanel"></div>
   <datalist id="dlMat"><option value="PE"><option value="PLP"></datalist>
   <datalist id="dlPres"><option value="저압"><option value="중압"></datalist>
   <div id="review">
@@ -2770,6 +2783,7 @@ function kgSync(list){
     const oc = k.ownType ? ownerClass(k.ownType) : 'unknown';
     const set = oc !== 'unknown' ? { ownerClass: oc, owner: k.ownType } : { ownerClass: r._vw.ownerClass, owner: r._vw.owner };
     set.jimok = k.jimok || r._vw.jimok; set.area = k.area > 0 ? k.area : r._vw.area;
+    r.areaCalc = false; if(!(Number(set.area) > 0)){ const ga = (kgGeoOf(k) || {}).area || r.parcelArea || 0; if(ga > 0){ set.area = Math.round(ga * 10) / 10; r.areaCalc = true; } }
     KG_F.forEach(f => { r[f] = set[f]; }); r._kgSet = set;
   });
 }
@@ -3274,7 +3288,7 @@ function landCompact(r, roadHtml){
   const mv = k ? [k.lastMove, String(k.lastMoveDe || '').slice(0, 10)].filter(Boolean).join(' ') : (r.movesV || []).length ? [r.movesV[0].why, String(r.movesV[0].de || '').slice(0, 10)].filter(Boolean).join(' ') : '';
   return `<table class="dkv lc"><tbody>`
     + kv('지목', esc(r.jimok || '-'), use, kgDiffTag(r, '지목'))
-    + kv('면적', r.area ? fmtM2(r.area) + '㎡' : '-', use, kgDiffTag(r, '면적'))
+    + kv('면적', r.area ? fmtM2(r.area) + '㎡' + (r.areaCalc ? ' <span class="small" style="color:var(--muted)" title="KGEOP·브이월드에서 대장 면적을 못 받아 필지 도면으로 계산한 참고값">(도면 계산)</span>' : '') : '-', use, kgDiffTag(r, '면적'))
     + kv('소유구분', esc(ownerText(r) || '-') + (r.share > 1 ? ` <span class="small">공유 ${esc(r.share)}명</span>` : ''), use, kgDiffTag(r, '소유'))
     + kv('소유권 변동', esc([fmtDate(r.ownChangeDate), r.ownChange].filter(Boolean).join(' ')), O)
     + kv('공시지가', k && k.jiga ? Number(k.jiga).toLocaleString() + '원/㎡' : r.jiga ? Number(r.jiga).toLocaleString() + '원/㎡' : '', k && k.jiga ? K : O)
@@ -3441,7 +3455,7 @@ function bindKgOne(d, r){
 /* KGEOP 건물: 상세(면적 등)를 못 받은 건물도 '있음'으로 셈. 응답에 건물 목록 자체가 없으면(bk false) 건물은 판단하지 않음(null) */
 function kgBlds(r){ const k = kgOf(r); if(!k) return null; if(!(k.blds || []).length && k.bk === false) return null; return k.blds || []; }
 function kgClean(x, at){
-  const S = v => v == null ? '' : String(v).slice(0, 200), N = v => v == null || v === '' || isNaN(+v) ? null : +v;
+  const S = v => v == null ? '' : String(v).slice(0, 200), N = v => { if(v == null || v === '') return null; const t = String(v).replace(/[,\s]|㎡/g, ''); return t === '' || isNaN(+t) ? null : +t; };
   return { pnu: String(x.pnu), at: S(x.at || at), addr: S(x.addr), roadAddr: S(x.roadAddr), jimok: S(x.jimok), area: N(x.area), scale: S(x.scale), ownType: S(x.ownType), shareCnt: N(x.shareCnt),
     ownChg: S(x.ownChg), ownChgDe: S(x.ownChgDe), lastMove: S(x.lastMove), lastMoveDe: S(x.lastMoveDe), jiga: S(x.jiga), jigaDe: S(x.jigaDe), x: N(x.x), y: N(x.y),
     geom: typeof x.geom === 'string' && x.geom.length < 300000 ? x.geom : '',
@@ -3456,7 +3470,7 @@ function kgDiagClean(d){
   if(!d || typeof d !== 'object') return undefined;
   const sh = o => { const r = {}; if(o && typeof o === 'object') Object.entries(o).slice(0, 60).forEach(([k, v]) => { r[String(k).slice(0, 60)] = typeof v === 'number' ? v : String(v).slice(0, 10); }); return r; };
   const st = {}; Object.entries(d.st || {}).forEach(([k, v]) => { st[k] = String(v).slice(0, 80); });
-  return { st, parcel: sh(d.parcel), summary: sh(d.summary), ledger: String(d.ledger || '').slice(0, 20), bldKeys: (d.bldKeys || []).slice(0, 10).map(x => String(x).slice(0, 80)), bldSeen: (d.bldSeen || []).slice(0, 20).map(x => String(x).slice(0, 60)) };
+  return { st, parcel: sh(d.parcel), summary: sh(d.summary), ledger: String(d.ledger || '').slice(0, 20), bldKeys: (d.bldKeys || []).slice(0, 10).map(x => String(x).slice(0, 80)), bldSeen: (d.bldSeen || []).slice(0, 20).map(x => String(x).slice(0, 60)), landKeys: (d.landKeys || []).slice(0, 60).map(x => String(x).slice(0, 40)) };
 }
 function wktToGeo(w){
   const s = String(w || '').trim(), m = /^(MULTIPOLYGON|POLYGON)\s*(\(.*\))\s*$/is.exec(s); if(!m) return null;
@@ -3680,14 +3694,14 @@ function renderRouteHead(){
       ${line ? `<div class="rh-len">${lenSplitHtml()}${results.length ? ` · 필지 ${results.length}` : ''}</div>` : ''}
       ${rv ? `<div class="rh-vd ${rv.k}">${esc(rv.t)}${rv.extra ? ` <span class="small">· ${esc(rv.extra)}</span>` : ''}</div>` : ''}
       ${results.length && line ? `<div class="rh-mc small">지도 필지 색 <button data-mc="vd" class="${LS.get('mapColor', 'vd') === 'vd' ? 'on' : ''}">판정</button><button data-mc="own" class="${LS.get('mapColor', 'vd') !== 'vd' ? 'on' : ''}">소유</button></div>` : ''}
-      <div class="rh-acts"><button data-rh="query" class="primary">🔍 ${lastQueryMeta ? '다시 조회' : '필지 조회'}</button>${line ? '<button data-rh="edit">✏ 편집</button><button data-rh="br" title="공급관이 갈라지는 분기 (공급관에 포함)">＋ 분기</button><button data-rh="svc" title="공급관에서 수요가 필지로 들어가는 인입관 (PE 63A)">＋ 인입관</button><button data-rh="near">🏘 주변 건물</button><button data-rh="rv">🎥 로드뷰</button>' : ''}${results.length ? '<button data-rh="excel">📊 엑셀</button>' : ''}</div>`;
+      <div class="rh-acts"><button data-rh="query" class="primary">🔍 ${lastQueryMeta ? '다시 조회' : '필지 조회'}</button>${line ? '<button data-rh="edit">✏ 편집</button><button data-rh="br" title="공급관이 갈라지는 분기 (공급관에 포함)">＋ 분기</button><button data-rh="svc" title="공급관에서 수요가 필지로 들어가는 인입관 (PE 63A)">＋ 인입관</button><button data-rh="near">🏘 주변 건물</button><button data-rh="rv">🎥 로드뷰</button>' : ''}${results.length ? '<button data-rh="rep" title="결재용 1장 투자검토서 (인쇄·PDF)">📄 검토서</button><button data-rh="excel">📊 엑셀</button>' : ''}${line ? '<button data-rh="rec" title="이 노선 시점→종점을 사유지를 가장 적게 지나는 길로 다시 찾아 비교">🧭 추천안</button>' : ''}</div>`;
   }
   el.querySelectorAll('[data-mc]').forEach(b => b.onclick = () => { LS.set('mapColor', b.dataset.mc); drawParcels(); renderRouteHead(); });
   el.querySelectorAll('[data-rh]').forEach(b => b.onclick = () => { const a = b.dataset.rh;
     if(a === 'list') setTab('route'); else if(a === 'new'){ setTab('route'); const n = byId('rpNew'); if(n) n.click(); }
     else if(a === 'query') runQuery(); else if(a === 'edit') openEditor(edOpen ? edSel : -1, null, true);
     else if(a === 'br') startBranchDraw('br'); else if(a === 'svc') startBranchDraw('svc'); else if(a === 'near') nearRangeMenu(b);
-    else if(a === 'rv') startRvFollow(0); else if(a === 'excel') exportExcel(); });
+    else if(a === 'rv') startRvFollow(0); else if(a === 'excel') exportExcel(); else if(a === 'rep') openReport(); else if(a === 'rec') recStart(); });
 }
 function vdHeadline(V){
   const t = V.tot; if(!t) return { k: 'hold', i: '…', t: '조회 전', sub: '' };
@@ -3791,7 +3805,7 @@ async function kgCollect(PRE, RELAY, OPT){
     }
     throw last;
   };
-  const first = a => Array.isArray(a) && a.length ? a[0] : (a && typeof a === 'object' && !Array.isArray(a) ? a : {}), num = v => v == null || v === '' || isNaN(+v) ? null : +v;
+  const first = a => Array.isArray(a) && a.length ? a[0] : (a && typeof a === 'object' && !Array.isArray(a) ? a : {}), num = v => { if(v == null || v === '') return null; const t = String(v).replace(/[,\s]|㎡|m²|m2$/g, ''); return t === '' || isNaN(+t) ? null : +t; };
   const BAD = /own|ownr|adres|addr|tel|phone|mail|rrn|jumin|birth|psn|nmpr/i;
   const prim = o => { const r = {}; if(o && typeof o === 'object' && !Array.isArray(o)) Object.entries(o).forEach(([k, v]) => { if(Object.keys(r).length >= 90 || BAD.test(k) || v == null || typeof v === 'object') return; r[String(k).slice(0, 40)] = typeof v === 'number' ? v : String(v).slice(0, 80); }); return r; };
   const findKey = (o, k, d = 0) => { if(!o || typeof o !== 'object' || d > 6) return undefined; if(!Array.isArray(o) && o[k] != null && o[k] !== '') return o[k]; for(const v of Array.isArray(o) ? o : Object.values(o)){ const x = findKey(v, k, d + 1); if(x !== undefined) return x; } return undefined; };
@@ -3833,8 +3847,11 @@ async function kgCollect(PRE, RELAY, OPT){
       d = d || {};
       const L0 = first(d.landLedgRst), J = first(d.jigaRst), A = first((((d.addrResultFromPnuMap || {}).jusoResult) || {}).jusoList);
       const pick = k => (L0 && L0[k] != null && L0[k] !== '') ? L0[k] : findKey(sm, k) !== undefined ? findKey(sm, k) : findKey(d, k);
+      const arPick = () => { for(const k of ['lndpclAr', 'lndpclArea', 'lndAr', 'landAr', 'landArea', 'pclAr', 'parcelAr', 'lndpclAr1']){ const v = num(pick(k)); if(v > 0) return v; }
+        for(const [k, v] of Object.entries(L0 || {})){ if(/(ar|area)$/i.test(k) && !/bld|buld|bul|flr|barea|garea|tot|plat|arch|vl|bc/i.test(k)){ const n = num(v); if(n > 0) return n; } } return null; };
+      diag.landKeys = Object.keys(L0 || {}).slice(0, 60);
       const it = { q, pnu: c.pnu, addr: c.addr || A.jibunAddr || '', roadAddr: A.roadAddr || '', geom: c.geom || A.geom || findKey(d, 'geom') || '', x: c.x || num(A.parcelX), y: c.y || num(A.parcelY),
-        jimok: pick('lndcgrNm') || pick('lndcgrCodeNm') || '', area: num(pick('lndpclAr')), scale: pick('scNm') || '', ownType: pick('posesnTyNm') || pick('posesnSeCodeNm') || '', shareCnt: num(pick('pblonsipNmprCo')),
+        jimok: pick('lndcgrNm') || pick('lndcgrCodeNm') || '', area: arPick(), scale: pick('scNm') || '', ownType: pick('posesnTyNm') || pick('posesnSeCodeNm') || '', shareCnt: num(pick('pblonsipNmprCo')),
         ownChg: pick('ownshipChgcsNm') || '', ownChgDe: pick('ownshipChangeDe') || '', lastMove: pick('ladMvmnResnNm') || '', lastMoveDe: pick('ladMvmnDe') || '',
         jiga: J.indvdlzPblntfPclnd || findKey(sm, 'indvdlzPblntfPclnd') || '', jigaDe: J.stdrDe || '',
         moves: (d.moveHistList || []).map(m => ({ de: m.ladMvmnDe, why: m.ladMvmnResnNm, jimok: m.lndcgrNm, area: num(m.lndpclAr) })), blds: [] };
@@ -4118,7 +4135,7 @@ function endDraw(cancel){
   buildEditHandles();
   if(hasTarget()) status(`${targetLabel()} — [필지 조회]를 누르세요.` + (shapeKind === 'circle' ? '' : ' (점을 끌어 수정할 수 있어요)'));
   if(FULL && shapeKind === 'line') applyStored(true, true).then(async ok => { if(!ok){ if(!bndLines) await autoWidths(true); await ensureDraftBlds(); buildDraft(); const todo = reviewTodo().length; status(`도로 면 초안 — 확인이 필요한 곳 ${todo}곳. 도로경계 자료를 보관해 두면 초안이 정확해집니다.`); } syncActive(false); });
-  if(!cancel && hasTarget()){ newRouteFromCurrent(); setTab(LS.get('openToParcel', '1') === '1' ? 'parcel' : 'route'); }
+  if(!cancel && hasTarget()){ newRouteFromCurrent(); setTab(LS.get('openToParcel', '1') === '1' ? 'parcel' : 'route'); if(mode === 'line') autoQuerySoon(); }
   endBranch();
 }
 function rectGeom(a, b){
@@ -7029,7 +7046,7 @@ async function showSingleParcel(ll){
 let edgeHintT = 0;
 map.on('click', e => {
   if(edgeEdit && !drawing && !measuring && Date.now() - edgeHintT > 4000){ edgeHintT = Date.now(); toast('✋ 가장자리 편집 중이라 필지가 눌리지 않습니다.', 6000, { label: '가장자리 편집 끄기', fn: () => { toggleEdgeEdit(false); if(edOpen) renderEditor(); } }); }
-  if(drawing || brDraw || measuring || fm || edgeEdit || Date.now() - measureClickT < 600 || Date.now() - dqLastT < 500) return;
+  if(recPick || drawing || brDraw || measuring || fm || edgeEdit || Date.now() - measureClickT < 600 || Date.now() - dqLastT < 500) return;
   if(e.originalEvent && e.originalEvent.target && e.originalEvent.target.closest && e.originalEvent.target.closest('.leaflet-marker-icon, .leaflet-popup, #review, #stepPanel, #ctxMenu')) return;
   showSingleParcel(e.latlng);
 });
@@ -10106,7 +10123,263 @@ $('#dlgHelp').addEventListener('close', () => { LS.set('helpSeen', '1'); if(!cfg
 document.addEventListener('keydown', e => { if(e.key === 'F1'){ e.preventDefault(); openHelp(); } });
 if(LS.get('helpSeen', '') !== '1') setTimeout(openHelp, 300);
 else if(!cfg.key) setTimeout(openSettings, 300);
-window.__app = { routeBearingNear, routeVerdict, lenSplit, tsvToHtml, copyText, openKgPanel, bldUse, gasCopyTsv, grNorm, gasJudge, gasTsv, gasExcel, kgFlrFill, flrCache, nearRouteQuery, get dqList(){ return dqList; }, get brs(){ return brs; }, startBranchDraw, rvPipeLines, rvPipeDots, roleLook, get lineStyles(){ return lineStyles; }, kgScript, get kgWaitClip(){ return kgWaitClip; }, bldNorm, kgRelayScript, get kgLink(){ return kgLink; }, get kgQ(){ return kgQ; }, kgEnqueue, get offOk(){ return offOk; }, offSummary, atchCache, get routeKinds(){ return routeKinds; }, sideStripsAll, get actOverlaps(){ return actOverlaps; }, drawGhosts, vdAll, shiftRisk, kgApply, KG, crossIv, kgScript, vdOvSet, shiftOkSet, get routes(){ return routes; }, renderRoutes, get stations(){ return stations; }, get manual(){ return manualEdits; }, setTileCors(v){ tileCors = v; }, cfg, get results(){ return results; }, map, runQuery, resetAll, get allResults(){ return allResults; }, winFit, get issues(){ return issues; }, get segPipe(){ return segPipe; }, get undoN(){ return undoStack.length; }, get freeMemos(){ return freeMemos; }, WINS, get pts(){ return pts.map(p => [p.lat, p.lng]); }, get state(){ return { drawing, drawMode, shapeKind, pts: pts.length, hasShape: !!shapeGeom }; } };
+/* ===================== v66: 간단 화면 · 한 번 그리면 끝 · 투자검토서 · 추천 노선 ===================== */
+/* ---- 1) 간단 화면: 자주 쓰는 것만 한 줄, 나머지는 ⋯ 더보기 (기존 버튼을 그대로 옮겨 담아 기능은 같음) ---- */
+const UI66 = { on: false, marks: [] };
+function uiMove(el, to){ if(!el || !to || !el.parentNode) return; const m = document.createComment('ui66'); el.parentNode.insertBefore(m, el); UI66.marks.push([m, el]); to.appendChild(el); }
+function uiSimple(on){
+  const hd = document.querySelector('header'); if(!hd || on === UI66.on) return;
+  if(on){
+    let bar = byId('sbar');
+    if(!bar){
+      bar = document.createElement('div'); bar.id = 'sbar'; bar.className = 'hrow sbar';
+      bar.innerHTML = `<span id="sbH1"></span><span id="sbSearch" class="grp"></span>
+        <button id="sbNew" class="primary" title="노선 그리기 — 클릭으로 점, 더블클릭으로 끝. 끝나면 필지 조회·투자 판단까지 자동으로 합니다">✏ 노선 그리기</button>
+        <button id="sbRec" title="시작점·끝점만 찍으면 도로·국공유지를 따라 사유지를 가장 적게 지나는 노선을 찾아 줍니다">🧭 추천 노선</button>
+        <span id="sbArea"></span><span class="sep"></span>
+        <button id="sbRep" title="결재용 1장짜리 투자검토서 (인쇄 → PDF 저장)">📄 검토서</button><span id="sbExcel"></span>
+        <span style="flex:1"></span><span id="sbSig" title="데이터 연결 상태 — 누르면 🩺 점검"></span><span id="sbBase"></span>
+        <button id="sbMore" title="그 밖의 기능 — 지적선·도시계획도로·선 모양, 사각형·원·다각형, 재기·계산기, 캡처, 불러오기·저장, 설정, 사용법, 로그">⋯ 더보기</button>`;
+      hd.insertBefore(bar, hd.firstChild);
+      byId('sbNew').onclick = () => startDraw('line');
+      byId('sbRec').onclick = () => recStart();
+      byId('sbRep').onclick = () => openReport();
+      byId('sbSig').onclick = () => { const b = byId('btnDiag'); if(b) b.click(); };
+      byId('sbMore').onclick = e => { e.stopPropagation(); byId('moreMenu').classList.toggle('on'); };
+    }
+    let mm = byId('moreMenu');
+    if(!mm){
+      mm = document.createElement('div'); mm.id = 'moreMenu';
+      mm.innerHTML = `<div class="mm-top"><b>⋯ 더보기</b><span class="small" style="color:#868e96">자주 안 쓰는 기능 모음 — 전과 똑같이 동작합니다</span><span style="flex:1"></span><button id="mmOld" title="예전처럼 모든 버튼을 위에 펼쳐 놓기">↺ 예전 화면</button><button id="mmX">✕</button></div>`;
+      hd.appendChild(mm);
+      byId('mmX').onclick = () => mm.classList.remove('on');
+      byId('mmOld').onclick = () => { LS.set('uiSimple', '0'); mm.classList.remove('on'); uiSimple(false); toast('예전 화면으로 돌렸습니다 — 위쪽 [✨ 간단 화면]으로 다시 바꿀 수 있습니다.', 5000); };
+      document.addEventListener('mousedown', e => { if(mm.classList.contains('on') && !mm.contains(e.target) && !(e.target.closest && e.target.closest('#sbMore'))) mm.classList.remove('on'); });
+      mm.addEventListener('click', e => { const b = e.target.closest && e.target.closest('button.tool, #btnFm, #btnCalc, #btnMemoAll, #btnJbList, #btnHelp, #btnSettings, #btnLog, #btnLoadRoute, #btnSaveRoute, #btnReview'); if(b) setTimeout(() => mm.classList.remove('on'), 0); });
+    }
+    uiMove(hd.querySelector('h1'), byId('sbH1'));
+    uiMove(hd.querySelector('.srch-wrap'), byId('sbSearch')); uiMove(byId('btnSearch'), byId('sbSearch'));
+    uiMove(byId('btnDragQ'), byId('sbArea')); uiMove(byId('btnExcel'), byId('sbExcel')); uiMove(byId('baseSel'), byId('sbBase'));
+    [...hd.querySelectorAll(':scope > .hrow')].filter(r => r.id !== 'sbar').forEach(r => uiMove(r, mm));
+    bar.style.display = ''; if(byId('btnSimple')) byId('btnSimple').style.display = 'none';
+  } else {
+    UI66.marks.slice().reverse().forEach(([m, el]) => { if(m.parentNode){ m.parentNode.insertBefore(el, m); m.remove(); } }); UI66.marks = [];
+    const bar = byId('sbar'); if(bar) bar.style.display = 'none';
+    let b = byId('btnSimple');
+    if(!b){ b = document.createElement('button'); b.id = 'btnSimple'; b.textContent = '✨ 간단 화면'; b.title = '자주 쓰는 버튼만 한 줄로 (나머지는 ⋯ 더보기)'; b.onclick = () => { LS.set('uiSimple', '1'); uiSimple(true); }; const g = byId('btnHelp'); if(g) g.parentNode.insertBefore(b, g); }
+    b.style.display = '';
+  }
+  UI66.on = on; document.body.classList.toggle('ui66', on); sigUpd();
+  setTimeout(() => { try{ map.invalidateSize(); }catch(e){} }, 60);
+}
+function sigUpd(){
+  const el = byId('sbSig'); if(!el) return;
+  const d = (ok, t) => `<i class="sg ${ok === true ? 'g' : ok === false ? 'r' : 'n'}" title="${esc(t)}"></i>`;
+  const vw = vwDown ? false : vwProbeAt ? true : null, kg = kgExt || kgLink ? true : null, bd = cfg.bldKey ? true : null, kk = kakaoUsable() ? true : null;
+  el.innerHTML = d(vw, '브이월드 필지: ' + (vw === false ? '응답 없음(장애)' : vw ? '정상' : '아직 확인 전')) + d(bd, '건축물대장: ' + (bd ? '키 있음' : '키 없음')) + d(kg, 'KGEOP: ' + (kg ? '연결됨' : '연결 안 됨')) + d(kk, '카카오(로드뷰·대체 조회): ' + (kk ? '사용 가능' : '키 없음')) + '<span class="small">연결</span>';
+}
+setInterval(sigUpd, 3000);
+
+/* ---- 2) 한 번 그리면 끝: 노선을 다 그리면 바로 필지 조회 → (KGEOP 연결 시) KGEOP 확인 → 투자 판단 ---- */
+function autoQuerySoon(){
+  if(LS.get('autoQuery', '1') !== '1' || !cfg.key) return;
+  setTimeout(() => { if(!drawing && !brDraw && isLine() && hasTarget() && !lastQueryMeta) runQuery(); }, 300);
+}
+
+/* ---- 3) 투자검토서 (1장, 인쇄 → PDF) ---- */
+function repProj(bb, W, H, pad){
+  const [x0, y0, x1, y1] = bb, kx = Math.cos((y0 + y1) / 2 * Math.PI / 180) * 111320, ky = 110540;
+  const mw = (x1 - x0) * kx || 1, mh = (y1 - y0) * ky || 1, sc = Math.min((W - pad * 2) / mw, (H - pad * 2) / mh);
+  const ox = (W - mw * sc) / 2, oy = (H - mh * sc) / 2;
+  return { sc, f: c => [ox + (c[0] - x0) * kx * sc, oy + (y1 - c[1]) * ky * sc] };
+}
+function repSvg(V, nums){
+  const W = 760, H = 430, LN = allLines(); if(!LN.length) return '';
+  let bb = turf.bbox(turf.featureCollection(LN.map(o => o.line)));
+  const dx = Math.max((bb[2] - bb[0]) * .08, .0004), dy = Math.max((bb[3] - bb[1]) * .08, .0003); bb = [bb[0] - dx, bb[1] - dy, bb[2] + dx, bb[3] + dy];
+  const P = repProj(bb, W, H, 14), pth = rings => rings.map(rg => 'M' + rg.map(c => P.f(c).map(v => v.toFixed(1)).join(',')).join('L') + 'Z').join('');
+  const polys = g => !g ? [] : g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : [];
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" style="background:#f8f9fa;border:1px solid #dee2e6;border-radius:6px">`;
+  results.forEach(r => { if(!r.feature) return; const v = V.by.get(r.pnu), k = v ? v.k : null; const fill = k ? VD[k].c : '#ced4da', op = k ? (k === 'ok' ? .22 : .5) : .15;
+    polys(r.feature.geometry).forEach(pg => { s += `<path d="${pth(pg)}" fill="${fill}" fill-opacity="${op}" stroke="#868e96" stroke-width=".6"/>`; }); });
+  LN.forEach(o => { const svc = o.k > 0 && brs[o.k - 1] && brKind(brs[o.k - 1]) === 'svc'; const d = 'M' + o.line.geometry.coordinates.map(c => P.f(c).map(v => v.toFixed(1)).join(',')).join('L');
+    s += `<path d="${d}" fill="none" stroke="#fff" stroke-width="${svc ? 4 : 6}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${svc ? '#1971c2' : '#212529'}" stroke-width="${svc ? 2 : 3}" ${svc ? 'stroke-dasharray="5,3"' : ''} stroke-linecap="round" stroke-linejoin="round"/>`; });
+  const c0 = LN[0].line.geometry.coordinates, A = P.f(c0[0]), Z = P.f(c0[c0.length - 1]);
+  s += `<circle cx="${A[0]}" cy="${A[1]}" r="6" fill="#2f9e44" stroke="#fff" stroke-width="2"/><text x="${A[0] + 9}" y="${A[1] - 7}" font-size="12" font-weight="700" fill="#2b8a3e">시점</text>`;
+  s += `<circle cx="${Z[0]}" cy="${Z[1]}" r="6" fill="#e03131" stroke="#fff" stroke-width="2"/><text x="${Z[0] + 9}" y="${Z[1] - 7}" font-size="12" font-weight="700" fill="#c92a2a">종점</text>`;
+  nums.forEach((r, i) => { try{ const c = P.f(turf.pointOnFeature(r.feature).geometry.coordinates); s += `<circle cx="${c[0]}" cy="${c[1]}" r="8" fill="#fff" stroke="${VD[(V.by.get(r.pnu) || {}).k || 'hold'].c}" stroke-width="2"/><text x="${c[0]}" y="${c[1] + 4}" font-size="10" font-weight="700" text-anchor="middle">${i + 1}</text>`; }catch(e){} });
+  const m = [10, 20, 50, 100, 200, 500, 1000, 2000].find(v => v * P.sc > 70) || 2000, bw = m * P.sc;
+  s += `<g transform="translate(14,${H - 16})"><rect width="${bw}" height="5" fill="#212529"/><text y="-4" font-size="11">${m >= 1000 ? m / 1000 + 'km' : m + 'm'}</text></g><g transform="translate(${W - 26},26)"><path d="M0,-14L6,6L0,2L-6,6Z" fill="#212529"/><text y="20" font-size="11" text-anchor="middle">N</text></g></svg>`;
+  return s;
+}
+function openReport(){
+  if(!isLine() || pts.length < 2 || !results.length){ toast('노선을 그리고 필지 조회까지 마친 뒤 검토서를 만들 수 있습니다.', 5000); return; }
+  const it = activeRoute(), name = (it && it.name) || suggestName(), rv = routeVerdict(), V = vdAll(), Ls = lenSplit(), t = V.tot;
+  const ACT = { no: '노선 조정 또는 토지 사용 승낙', permit: '시 도로 점용 허가', hold: '현장·대장 확인 후 판정', ok: '' };
+  const probs = results.map(r => ({ r, v: V.by.get(r.pnu) })).filter(x => x.v && x.v.k !== 'ok')
+    .sort((a, b) => VD_RANK[b.v.k] - VD_RANK[a.v.k] || ((b.v.len ? b.v.len[b.v.k] : 0) - (a.v.len ? a.v.len[a.v.k] : 0))).slice(0, 40);
+  const svg = repSvg(V, probs.map(x => x.r));
+  const jb = r => { try{ return riJibun(r.addr, r.jibun) || r.jibun || r.pnu; }catch(e){ return r.jibun || r.pnu; } };
+  const kgN = results.filter(r => kgOf(r)).length, gaps = V.segs.filter(s2 => !s2.r).length;
+  const rowsH = probs.map((x, i) => `<tr><td class="c">${i + 1}</td><td><span class="vd ${x.v.k}">${VD[x.v.k].i} ${VD_SHORT[x.v.k]}</span></td><td>${esc(jb(x.r))}</td><td class="c">${esc(x.r.jimok || '')}</td><td>${esc(ownerText(x.r) || ((kgOf(x.r) || {}).ownType) || '')}</td><td class="n">${x.v.len ? fmtLen(x.v.len.no + x.v.len.hold + x.v.len.permit) : ''}</td><td>${esc((x.v.why || []).join(' · '))}</td><td>${ACT[x.v.k]}</td></tr>`).join('');
+  const today = new Date(), ds = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+  const kv = (k, v) => `<tr><th>${k}</th><td>${v}</td></tr>`;
+  const html = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>투자검토서 — ${esc(name)}</title><style>
+  @page{size:A4;margin:12mm} body{font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;color:#212529;margin:0;padding:18px;font-size:12px} h1{font-size:20px;margin:0}
+  .top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #212529;padding-bottom:6px;margin-bottom:10px} .meta{font-size:11px;color:#495057;text-align:right}
+  .vd-big{padding:10px 14px;border-radius:8px;font-size:16px;font-weight:700;margin:8px 0} .vd-big.ok{background:#ebfbee;color:#2b8a3e} .vd-big.permit{background:#fff4e6;color:#d9480f} .vd-big.no{background:#fff0f0;color:#c92a2a} .vd-big.hold{background:#f3f0ff;color:#6741d9}
+  .grid{display:grid;grid-template-columns:260px 1fr;gap:12px;align-items:start} table{border-collapse:collapse;width:100%} th,td{border:1px solid #dee2e6;padding:4px 6px;vertical-align:top} th{background:#f1f3f5;text-align:left;font-weight:600;white-space:nowrap}
+  td.n{text-align:right;white-space:nowrap} td.c{text-align:center} .vd{white-space:nowrap;font-weight:600} .vd.no{color:#c92a2a} .vd.permit{color:#d9480f} .vd.hold{color:#6741d9}
+  h2{font-size:13px;margin:14px 0 6px;border-left:4px solid #212529;padding-left:6px} .note{font-size:10.5px;color:#868e96;margin-top:8px} .sign{display:flex;gap:0;margin-left:auto} .sign div{border:1px solid #adb5bd;width:64px;height:52px;font-size:10px;text-align:center;padding-top:2px}
+  .bar{display:flex;height:10px;border-radius:4px;overflow:hidden;margin-top:4px} .bar i{display:block;height:100%} .tools{position:fixed;bottom:12px;right:12px} .tools button{font-size:13px;padding:6px 12px} @media print{.tools{display:none} body{padding:0}}
+  </style></head><body><div class="tools"><button onclick="print()">🖨 인쇄 / PDF 저장</button></div>
+  <div class="top"><div><div class="small" style="font-size:11px;color:#868e96">도시가스 공급관 노선 투자검토서</div><h1>${esc(name)}</h1></div><div class="sign"><div>담당</div><div>검토</div><div>승인</div></div></div>
+  <div class="meta">작성일 ${ds} · 노선 필지 조회기 v${esc(APPV66)} · 자료: 브이월드 연속지적·도시계획도로${kgN ? ` · KGEOP ${kgN}/${results.length}필지` : ''}</div>
+  <div class="vd-big ${rv ? rv.k : 'hold'}">${rv ? esc(rv.t) : '판정 없음'}${rv && rv.extra ? `<div style="font-size:12px;font-weight:600;margin-top:3px">· ${esc(rv.extra)}</div>` : ''}</div>
+  <div class="grid"><div><table>
+    ${kv('공급관 연장', `<b>${fmtLen(Ls.supply)}</b>${Ls.nBr ? `<br><span style="color:#868e96">본선 ${fmtLen(Ls.main)} + 분기 ${Ls.nBr}개 ${fmtLen(Ls.br)}</span>` : ''}`)}
+    ${Ls.nSvc ? kv('인입관 연장', `<b>${fmtLen(Ls.svc)}</b> (${Ls.nSvc}곳)`) : ''}
+    ${kv('지나는 필지', results.filter(r => !r.tier || r.tier === 'pass').length + '필지')}
+    ${['ok', 'permit', 'hold', 'no'].map(k => kv(`${VD[k].i} ${VD[k].t}`, `${fmtLen(t.len[k])} · ${t.n[k]}필지`)).join('')}
+    ${gaps ? kv('필지 없는 구간', gaps + '곳 (지적도 빈 곳)') : ''}
+  </table>${t.all > 0 ? `<div class="bar">${['ok', 'permit', 'hold', 'no'].map(k => t.len[k] > .05 ? `<i style="width:${(t.len[k] / t.all * 100).toFixed(2)}%;background:${VD[k].c}"></i>` : '').join('')}</div>` : ''}</div>
+  <div>${svg}<div class="note">색: 초록 가능 · 주황 시 허가 · 빨강 불가(판단) · 보라 보류 / 굵은 선 공급관 · 파란 점선 인입관 / 번호 = 아래 확인 필지</div></div></div>
+  <h2>확인·조치가 필요한 필지 ${probs.length ? probs.length + '곳' : '— 없음'}</h2>
+  ${probs.length ? `<table><thead><tr><th>#</th><th>판정</th><th>지번</th><th>지목</th><th>소유</th><th>통과</th><th>사유</th><th>조치</th></tr></thead><tbody>${rowsH}</tbody></table>` : '<div>공급관이 국·공유지·도로만 지납니다.</div>'}
+  <div class="note">※ 판정 기준: 국·공유지 = 가능(점용·횡단 허가) / 도시계획도로 안 사유지 = 시 허가 / 도시계획도로 밖 사유지 = 불가(노선 조정·사용 승낙 판단) / 소유 미확인·지적 밀림 위험 = 보류. 지적도와 실제 경계는 다를 수 있으므로 현장 확인 후 확정.</div>
+  </body></html>`;
+  const w = window.open('', '_blank'); if(!w){ toast('팝업이 막혀 검토서를 못 열었습니다 — 주소창 오른쪽에서 팝업을 허용해 주세요.', 7000); return; }
+  w.document.open(); w.document.write(html); w.document.close();
+}
+
+/* ---- 4) 추천 노선: 지목·도시계획도로 비용 격자에서 최소 비용 길 찾기(A*) ---- */
+let recPick = null, recLayer = null, recRes = null;
+const REC_CLS_COST = [10, 1, 8, 30];   // 0 필지 없음 · 1 도로·구거·하천 등(공공 가능성 높음) · 2 공원·학교·잡종지 등(확인) · 3 사유지 가능성 높음
+function recJimokCls(j){ j = String(j || ''); if(/^(도|구|천|제|수|유|철)/.test(j)) return 1; if(/^(공|체|학|종|사|묘|잡|원|차)/.test(j)) return 2; return 3; }
+function recStart(){
+  if(!cfg.key){ openSettings(); return; }
+  if(drawing) endDraw(true);
+  recClear();
+  const p = byId('recPanel');
+  if(isLine() && pts.length >= 2){
+    p.innerHTML = `<div class="rc-h"><b>🧭 추천 노선</b><span style="flex:1"></span><button data-rc="x">✕</button></div><div class="small">어디서 어디까지 찾을까요?</div><div class="rc-acts"><button data-rc="ends" class="primary">지금 노선 시점 → 종점</button><button data-rc="pick">지도에서 두 점 찍기</button></div>`;
+    p.classList.add('on'); recBind();
+  } else recPickMode();
+}
+function recBind(){ const p = byId('recPanel'); p.querySelectorAll('[data-rc]').forEach(b => b.onclick = () => { const a = b.dataset.rc;
+  if(a === 'x'){ recClear(); p.classList.remove('on'); } else if(a === 'ends') recRun(pts[0], pts[pts.length - 1], true); else if(a === 'pick') recPickMode();
+  else if(a === 'use') recUse(); else if(a === 'again') recPickMode(); }); }
+function recPickMode(){
+  recClear(); recPick = { a: null };
+  const p = byId('recPanel'); p.innerHTML = `<div class="rc-h"><b>🧭 추천 노선</b><span style="flex:1"></span><button data-rc="x">✕</button></div><div class="rc-msg">지도에서 <b>시작점</b>을 누르세요 (지도는 끌어서 옮길 수 있어요)</div>`; p.classList.add('on'); recBind();
+  document.body.classList.add('recpick');
+}
+map.on('click', e => {
+  if(!recPick) return;
+  if(!recPick.a){ recPick.a = e.latlng; if(!recLayer) recLayer = L.layerGroup().addTo(map); L.circleMarker(e.latlng, { radius: 7, color: '#fff', weight: 2, fillColor: '#2f9e44', fillOpacity: 1 }).addTo(recLayer); const m = byId('recPanel').querySelector('.rc-msg'); if(m) m.innerHTML = '이제 <b>끝점</b>을 누르세요'; return; }
+  const a = recPick.a; recPick = null; document.body.classList.remove('recpick'); recRun(a, e.latlng, isLine() && pts.length >= 2 && map.distance(a, pts[0]) < 30 && map.distance(e.latlng, pts[pts.length - 1]) < 30);
+});
+function recClear(){ recPick = null; document.body.classList.remove('recpick'); if(recLayer){ recLayer.clearLayers(); } recRes = null; }
+function recFill(poly, G, cb){ /* poly: [[x,y]...] 고리들(격자 좌표). 짝홀 규칙으로 칸 중심이 안에 드는 칸마다 cb(i) */
+  let y0 = Infinity, y1 = -Infinity; poly.forEach(rg => rg.forEach(c => { if(c[1] < y0) y0 = c[1]; if(c[1] > y1) y1 = c[1]; }));
+  const r0 = Math.max(0, Math.floor(y0)), r1 = Math.min(G.h - 1, Math.ceil(y1));
+  for(let iy = r0; iy <= r1; iy++){
+    const yc = iy + .5, xs = [];
+    poly.forEach(rg => { for(let k = 0, n = rg.length; k < n; k++){ const p = rg[k], q = rg[(k + 1) % n]; if((p[1] <= yc) !== (q[1] <= yc)) xs.push(p[0] + (yc - p[1]) * (q[0] - p[0]) / (q[1] - p[1])); } });
+    xs.sort((u, v) => u - v);
+    for(let k = 0; k + 1 < xs.length; k += 2){ const a = Math.max(0, Math.ceil(xs[k] - .5)), b = Math.min(G.w - 1, Math.floor(xs[k + 1] - .5)); for(let ix = a; ix <= b; ix++) cb(iy * G.w + ix); }
+  }
+}
+function recGeoPolys(g){ return !g ? [] : g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : []; }
+async function recRun(a, z, cmpCur){
+  const p = byId('recPanel'); p.classList.add('on');
+  const say = h => { p.innerHTML = `<div class="rc-h"><b>🧭 추천 노선</b><span style="flex:1"></span><button data-rc="x">✕</button></div><div class="rc-msg">${h}</div>`; recBind(); };
+  const dist = map.distance(a, z);
+  if(dist < 20){ say('두 점이 너무 가깝습니다.'); return; }
+  if(dist > 3000){ say('두 점 사이가 3km를 넘습니다 — 구간을 나눠서 찾아 주세요.'); return; }
+  if(!recLayer) recLayer = L.layerGroup().addTo(map); recLayer.clearLayers();
+  [[a, '#2f9e44'], [z, '#e03131']].forEach(([ll, c]) => L.circleMarker(ll, { radius: 7, color: '#fff', weight: 2, fillColor: c, fillOpacity: 1 }).addTo(recLayer));
+  const buf = Math.min(400, Math.max(70, dist * .35));
+  let corr = turf.buffer(turf.lineString([[a.lng, a.lat], [z.lng, z.lat]]), buf, { units: 'meters', steps: 8 });
+  if(cmpCur){ try{ const u = turf.union(turf.featureCollection([corr, turf.buffer(toLine(), 40, { units: 'meters', steps: 6 })])); if(u) corr = u; }catch(e){} }
+  L.geoJSON(corr, { interactive: false, style: { color: '#1971c2', weight: 1, dashArray: '4,4', fill: false } }).addTo(recLayer);
+  const boxes = gridBoxes(corr);
+  say(`주변 필지·도시계획도로 불러오는 중… (0/${boxes.length})`);
+  const byP = new Map(), roads = [];
+  try{
+    let done = 0;
+    await pool(boxes, 2, async b => { const fs = await getFeatures('LP_PA_CBND_BUBUN', b); fs.forEach(f => { const k = f.properties && f.properties.pnu; if(k && !byP.has(k)) byP.set(k, f); });
+      try{ roads.push(...await getFeatures('LT_C_UPISUQ151', b, 5)); }catch(e){}
+      done++; const m = p.querySelector('.rc-msg'); if(m) m.textContent = `주변 필지·도시계획도로 불러오는 중… (${done}/${boxes.length})`; return true; });
+  }catch(e){ say('필지를 불러오지 못했습니다: ' + esc(e.message || e)); return; }
+  if(!byP.size){ say('주변 필지를 받지 못했습니다 (브이월드 응답 없음?) — 🩺 점검을 눌러 보세요.'); return; }
+  say('가장 좋은 길 계산 중…'); await sleep(30);
+  // 격자
+  const bb = turf.bbox(corr), lat0 = (bb[1] + bb[3]) / 2, kx = Math.cos(lat0 * Math.PI / 180) * 111320, ky = 110540;
+  const Wm = (bb[2] - bb[0]) * kx, Hm = (bb[3] - bb[1]) * ky, s = Math.max(1.5, Math.sqrt(Wm * Hm / 260000));
+  const G = { w: Math.ceil(Wm / s) + 1, h: Math.ceil(Hm / s) + 1, s }, N = G.w * G.h;
+  const toG = c => [(c[0] - bb[0]) * kx / s, (bb[3] - c[1]) * ky / s], toLL = (ix, iy) => L.latLng(bb[3] - (iy + .5) * s / ky, bb[0] + (ix + .5) * s / kx);
+  const inC = new Uint8Array(N), cls = new Uint8Array(N), pr = new Uint8Array(N);
+  recGeoPolys(corr.geometry).forEach(pg => recFill(pg.map(rg => rg.map(toG)), G, i => { inC[i] = 1; }));
+  const known = pnu => { const r = results.find(x => x.pnu === pnu); const oc = r ? ownCls(r) : (() => { const k = KG.get(pnu); return k && k.ownType ? ownerClass(k.ownType) : 'unknown'; })(); return oc; };
+  byP.forEach((f, pnu) => { let c = recJimokCls(parseJimok(f.properties.jibun)); const oc = known(pnu); if(oc === 'public') c = 1; else if(oc && oc !== 'unknown') c = 3;
+    recGeoPolys(f.geometry).forEach(pg => recFill(pg.map(rg => rg.map(toG)), G, i => { cls[i] = c; })); });
+  roads.forEach(f => recGeoPolys(f.geometry).forEach(pg => recFill(pg.map(rg => rg.map(toG)), G, i => { pr[i] = 1; })));
+  const cost = new Float32Array(N);
+  for(let i = 0; i < N; i++) cost[i] = !inC[i] ? Infinity : pr[i] ? (cls[i] === 3 ? 4 : 1) : REC_CLS_COST[cls[i]];
+  const cell = ll => { const g = toG([ll.lng, ll.lat]); return Math.min(G.h - 1, Math.max(0, Math.floor(g[1]))) * G.w + Math.min(G.w - 1, Math.max(0, Math.floor(g[0]))); };
+  const S = cell(a), Z = cell(z); cost[S] = Math.min(cost[S], 30); cost[Z] = Math.min(cost[Z], 30);
+  // A*
+  const gS = new Float32Array(N).fill(Infinity), from = new Int32Array(N).fill(-1), closed = new Uint8Array(N);
+  const zx = Z % G.w, zy = (Z / G.w) | 0, hf = i => Math.hypot(i % G.w - zx, ((i / G.w) | 0) - zy);
+  const hv = [], hi = []; const push = (f, i) => { hv.push(f); hi.push(i); let k = hv.length - 1; while(k > 0){ const q = (k - 1) >> 1; if(hv[q] <= hv[k]) break; [hv[q], hv[k]] = [hv[k], hv[q]]; [hi[q], hi[k]] = [hi[k], hi[q]]; k = q; } };
+  const pop = () => { const i = hi[0], lv = hv.pop(), li = hi.pop(); if(hv.length){ hv[0] = lv; hi[0] = li; let k = 0; for(;;){ const l = 2 * k + 1, r2 = l + 1; let m = k; if(l < hv.length && hv[l] < hv[m]) m = l; if(r2 < hv.length && hv[r2] < hv[m]) m = r2; if(m === k) break; [hv[m], hv[k]] = [hv[k], hv[m]]; [hi[m], hi[k]] = [hi[k], hi[m]]; k = m; } } return i; };
+  gS[S] = 0; push(hf(S), S); const D = [[1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1], [1, 1, Math.SQRT2], [1, -1, Math.SQRT2], [-1, 1, Math.SQRT2], [-1, -1, Math.SQRT2]];
+  let it = 0; const t0 = Date.now();
+  while(hv.length){
+    const i = pop(); if(closed[i]) continue; closed[i] = 1; if(i === Z) break;
+    if((++it & 16383) === 0 && Date.now() - t0 > 12000) break;
+    const x = i % G.w, y = (i / G.w) | 0;
+    for(const [ddx, ddy, dl] of D){ const nx = x + ddx, ny = y + ddy; if(nx < 0 || ny < 0 || nx >= G.w || ny >= G.h) continue; const j = ny * G.w + nx; if(closed[j] || cost[j] === Infinity) continue;
+      const ng = gS[i] + (cost[i] + cost[j]) / 2 * dl; if(ng < gS[j]){ gS[j] = ng; from[j] = i; push(ng + hf(j), j); } }
+  }
+  if(from[Z] < 0 && Z !== S){ say('길을 찾지 못했습니다 — 두 점을 도로 가까이 다시 찍어 보세요.'); return; }
+  const path = []; for(let i = Z; i >= 0; i = from[i]){ path.push(i); if(i === S) break; } path.reverse();
+  // 줄 당기기: 지나는 칸 비용이 원래 길보다 나빠지지 않는 범위에서 곧게
+  const cx = i => i % G.w + .5, cy = i => ((i / G.w) | 0) + .5;
+  /* 곧은 선의 비용이 원래 길(같은 두 점 사이) 비용보다 크지 않을 때만 곧게 — 돌아가는 길을 지름길로 뭉개지 않음 */
+  const los = (i, j) => { const x0 = cx(i), y0 = cy(i), x1 = cx(j), y1 = cy(j), L2 = Math.hypot(x1 - x0, y1 - y0), n = Math.max(1, Math.ceil(L2 * 2)); let sum = 0, mx = 0;
+    for(let k = 0; k < n; k++){ const xx = x0 + (x1 - x0) * (k + .5) / n, yy = y0 + (y1 - y0) * (k + .5) / n; const c = cost[Math.floor(yy) * G.w + Math.floor(xx)]; if(!(c < Infinity)) return false; sum += c * L2 / n; }
+    return sum <= (gS[j] - gS[i]) * 1.02 + 1; };
+  const keep = [0];
+  for(let i = 0; i < path.length - 1;){ let best = i + 1; for(let j = i + 2; j < path.length; j++){ if(los(path[i], path[j])) best = j; else if(j - best > 40) break; } keep.push(best); i = best; }
+  const ll = keep.map(k => toLL(path[k] % G.w, (path[k] / G.w) | 0)); ll[0] = L.latLng(a.lat, a.lng); ll[ll.length - 1] = L.latLng(z.lat, z.lng);
+  // 추정 (1m 간격으로 칸 종류 세기)
+  const est = arr => { const o = { len: 0, ok: 0, permit: 0, priv: 0, mid: 0, gap: 0 }; for(let k = 0; k + 1 < arr.length; k++){ const A2 = arr[k], B2 = arr[k + 1], d = map.distance(A2, B2), n = Math.max(1, Math.round(d)); for(let q = 0; q < n; q++){ const t2 = (q + .5) / n, i = cell(L.latLng(A2.lat + (B2.lat - A2.lat) * t2, A2.lng + (B2.lng - A2.lng) * t2)); const c = cls[i], pp = pr[i]; const kk = pp ? (c === 3 ? 'permit' : 'ok') : c === 1 ? 'ok' : c === 3 ? 'priv' : c === 2 ? 'mid' : 'gap'; o[kk] += d / n; } o.len += d; } return o; };
+  const R = est(ll), C = cmpCur ? est(pts) : null;
+  recRes = { ll, R, C };
+  L.polyline(ll, { color: '#fff', weight: 9, opacity: .9, interactive: false }).addTo(recLayer);
+  L.polyline(ll, { color: '#2f9e44', weight: 5, dashArray: '10,6', interactive: false }).addTo(recLayer);
+  try{ map.fitBounds(L.latLngBounds(ll).pad(.15)); }catch(e){}
+  const row = (t, o) => `<tr><th>${t}</th><td>${fmtLen(o.len)}</td><td class="${o.priv > .5 ? 'bad' : ''}">${fmtLen(o.priv)}</td><td>${fmtLen(o.permit)}</td><td>${fmtLen(o.mid + o.gap)}</td></tr>`;
+  p.innerHTML = `<div class="rc-h"><b>🧭 추천 노선</b><span style="flex:1"></span><button data-rc="x">✕</button></div>
+    <table class="rc-t"><tr><th></th><th>길이</th><th title="도시계획도로 밖 사유지 가능성(지목 기준)">사유지 예상</th><th title="도시계획도로 안 사유지 — 시 허가">계획도로 안 사유지</th><th title="공원·학교·잡종지·지적도 빈 곳 등">확인</th></tr>${row('추천안', R)}${C ? row('지금 노선', C) : ''}</table>
+    ${C ? `<div class="rc-msg">${C.priv - R.priv > 1 ? `사유지 예상이 <b>${fmtLen(C.priv - R.priv)}</b> 줄어듭니다.` : C.priv - R.priv < -1 ? '지금 노선이 사유지가 더 적습니다.' : '사유지 예상은 비슷합니다.'} 길이 ${R.len >= C.len ? '+' : '−'}${fmtLen(Math.abs(R.len - C.len))}</div>` : ''}
+    <div class="small" style="color:#868e96">지목·도시계획도로로 추정한 값입니다 (KGEOP·조회한 소유 정보가 있으면 반영). 확정은 노선을 만든 뒤 필지 조회 결과로.</div>
+    <div class="rc-acts"><button data-rc="use" class="primary">✅ 추천안으로 새 노선 만들기</button><button data-rc="again">↻ 다시 찍기</button></div>`;
+  recBind();
+}
+function recUse(){
+  if(!recRes) return; const ll = recRes.ll.slice(), nm = byId('rpName');
+  const base = activeRoute(); if(nm) nm.value = (base && recRes.C ? base.name + ' (추천안)' : '추천 노선');
+  recClear(); byId('recPanel').classList.remove('on');
+  startDraw('line'); pts = ll.map(q => L.latLng(q.lat, q.lng)); endDraw(false);
+  toast('추천안으로 새 노선을 만들었습니다 — 필지 조회·판정을 바로 시작합니다. 원래 노선은 🧭 노선 목록에 그대로 있습니다.', 6000);
+}
+const APPV66 = (document.title.match(/v([\w-]+)/) || [])[1] || '';
+setTimeout(() => { if(LS.get('uiSimple', '1') === '1') uiSimple(true); else { UI66.on = true; uiSimple(false); } }, 0);
+
+window.__app = { uiSimple, recRun, recUse, recStart, openReport, repSvg, recFill, autoQuerySoon, get recRes(){ return recRes; }, routeBearingNear, routeVerdict, lenSplit, tsvToHtml, copyText, openKgPanel, bldUse, gasCopyTsv, grNorm, gasJudge, gasTsv, gasExcel, kgFlrFill, flrCache, nearRouteQuery, get dqList(){ return dqList; }, get brs(){ return brs; }, startBranchDraw, rvPipeLines, rvPipeDots, roleLook, get lineStyles(){ return lineStyles; }, kgScript, get kgWaitClip(){ return kgWaitClip; }, bldNorm, kgRelayScript, get kgLink(){ return kgLink; }, get kgQ(){ return kgQ; }, kgEnqueue, get offOk(){ return offOk; }, offSummary, atchCache, get routeKinds(){ return routeKinds; }, sideStripsAll, get actOverlaps(){ return actOverlaps; }, drawGhosts, vdAll, shiftRisk, kgApply, KG, crossIv, kgScript, vdOvSet, shiftOkSet, get routes(){ return routes; }, renderRoutes, get stations(){ return stations; }, get manual(){ return manualEdits; }, setTileCors(v){ tileCors = v; }, cfg, get results(){ return results; }, map, runQuery, resetAll, get allResults(){ return allResults; }, winFit, get issues(){ return issues; }, get segPipe(){ return segPipe; }, get undoN(){ return undoStack.length; }, get freeMemos(){ return freeMemos; }, WINS, get pts(){ return pts.map(p => [p.lat, p.lng]); }, get state(){ return { drawing, drawMode, shapeKind, pts: pts.length, hasShape: !!shapeGeom }; } };
 })();
 </script>
 </body>
