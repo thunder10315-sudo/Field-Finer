@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>노선 필지 조회기 v68</title>
+<title>노선 필지 조회기 v69</title>
 <meta http-equiv="Cache-Control" content="no-cache">
 <style>/* required styles */
 
@@ -1288,6 +1288,9 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
   document.title = '로드뷰 — 노선 필지 조회기';
   var key = ''; try{ key = localStorage.getItem('kgeopRoute.kakaoKey') || ''; }catch(e){}
   var bc = ('BroadcastChannel' in window) ? new BroadcastChannel('kgeopRv') : null;
+  var autoU = 0, base = null, off = 0, angN = function(a){ return ((a % 360) + 540) % 360 - 180; };
+  function offUpd(){ var e = $id('roOff'); if(!e) return; var big = Math.abs(off) >= 10; e.style.display = base == null ? 'none' : ''; e.innerHTML = big ? '선 방향에서 ' + (off > 0 ? '오른쪽 ' : '왼쪽 ') + Math.round(Math.abs(off)) + '° <button id="roReOff" title="선 방향으로 (0)">↺ 선 방향</button>' : '선 방향'; var b = $id('roReOff'); if(b) b.onclick = reOff; }
+  function reOff(){ off = 0; offUpd(); if(rv && base != null){ autoU = Date.now() + 1500; pan = base; try{ rv.setViewpoint({ pan: base, tilt: 0, zoom: 0 }); }catch(e){} } }
   var rv = null, cli = null, pend = null, pan = null, tgtNow = null, pipes = [], dotList = [], DOTS = { solid: [1], dash: [1, 1, 1, 0, 0], longdash: [1, 1, 1, 1, 1, 0, 0], dot: [1, 0, 0], dashdot: [1, 1, 1, 0, 1, 0] };
   var pRaf = 0;
   function drawPipes(){ cancelAnimationFrame(pRaf); pRaf = requestAnimationFrame(function(){ try{ if(rv && window.rvPipeCanvas) window.rvPipeCanvas(rv, $id('roView'), pipes); }catch(e){} }); }
@@ -1302,7 +1305,8 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
     if(p.step) $id('roStep').value = String(p.step); if(p.sec) $id('roSec').value = String(p.sec);
     $id('roProg').style.display = p.prog == null ? 'none' : ''; $id('roProg').firstChild.style.width = (p.prog || 0) + '%';
     if(!rv) return;
-    pan = p.pan; var pos = new kakao.maps.LatLng(p.lat, p.lng), tg = p.tlat != null ? { lat: p.tlat, lng: p.tlng } : null; tgtNow = tg;
+    var tg = p.tlat != null ? { lat: p.tlat, lng: p.tlng } : null; base = (p.nav && p.pan != null && !tg) ? p.pan : null; if(base == null) off = 0;
+    pan = base != null ? (base + off + 360) % 360 : p.pan; var pos = new kakao.maps.LatLng(p.lat, p.lng); tgtNow = tg; autoU = Date.now() + 2200; offUpd();
     var tpan = function(){ try{ var q = rv.getPosition(), r = Math.PI / 180, a1 = q.getLat(), o1 = q.getLng(); var y = Math.sin((tg.lng - o1) * r) * Math.cos(tg.lat * r), x = Math.cos(a1 * r) * Math.sin(tg.lat * r) - Math.sin(a1 * r) * Math.cos(tg.lat * r) * Math.cos((tg.lng - o1) * r); return (Math.atan2(y, x) / r + 360) % 360; }catch(e){ return null; } };
     var near = function(rad, cb){ cli.getNearestPanoId(pos, rad, function(id){ if(!id && tg && rad < 120) near(120, cb); else cb(id); }); };
     near(50, function(id){
@@ -1311,18 +1315,19 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
       var look = pos; if(pan != null){ var rb = pan * Math.PI / 180; look = new kakao.maps.LatLng(p.lat + Math.cos(rb) * 40 / 111320, p.lng + Math.sin(rb) * 40 / (111320 * Math.cos(p.lat * Math.PI / 180))); }
       if(tg) look = new kakao.maps.LatLng(tg.lat, tg.lng);
       rv.setPanoId(id, look);
-      [300, 800, 1600].forEach(function(ms){ setTimeout(function(){ if(tg){ if(tgtNow === tg){ var pn = tpan(); if(pn != null) try{ rv.setViewpoint({ pan: pn, tilt: 0, zoom: 0 }); }catch(e){} } } else if(pan != null) try{ rv.setViewpoint({ pan: pan, tilt: 0, zoom: 0 }); }catch(e){} }, ms); });
+      autoU = Date.now() + 2000;
+      [300, 800, 1600].forEach(function(ms){ setTimeout(function(){ if(Date.now() > autoU) return; if(tg){ if(tgtNow === tg){ var pn = tpan(); if(pn != null) try{ rv.setViewpoint({ pan: pn, tilt: 0, zoom: 0 }); }catch(e){} } } else if(pan != null) try{ rv.setViewpoint({ pan: pan, tilt: 0, zoom: 0 }); }catch(e){} }, ms); });
     });
   }
   function build(){
     var d = document.createElement('div'); d.id = 'rvOnly';
-    d.innerHTML = '<div class="ro-bar"><b id="roT">🎥 로드뷰</b><span id="roS"></span><span id="roNav"><button data-c="first" title="시점으로">⏮</button> <button data-c="prev">◀ 이전</button> <button data-c="play" id="roPlay">⏵ 자동</button> <button data-c="next" class="pri">다음 ▶</button> <button data-c="last" title="종점으로">⏭</button> <select id="roStep" title="지점 간격"><option value="10">10m</option><option value="20">20m</option><option value="30">30m</option><option value="50">50m</option></select> <select id="roSec" title="자동 넘김 간격"><option value="3">3초</option><option value="5">5초</option><option value="8">8초</option><option value="12">12초</option></select></span> <label id="roFollowL" title="로드뷰 위치를 따라 원래 창 지도가 움직임"><input type="checkbox" id="roFollow" checked> 지도 따라가기</label><button data-c="memo" id="roMemo" title="지금 보이는 로드뷰 장면을 이 위치 필지의 현장 메모에 사진으로 넣기">📷 메모에 담기</button> <button data-c="dock" title="이 창을 닫고 원래 창 안에서 보기">↙ 원래 창으로</button></div><div id="roProg"><i></i></div><div id="roView"></div><div id="roNone">이 지점 50m 안에는 카카오 로드뷰 사진이 없습니다</div><div id="roMsg"></div>';
+    d.innerHTML = '<div class="ro-bar"><b id="roT">🎥 로드뷰</b><span id="roS"></span><span id="roOff" style="display:none;margin-left:6px;color:#2b8a3e;font-size:12px"></span><span id="roNav"><button data-c="first" title="시점으로">⏮</button> <button data-c="prev">◀ 이전</button> <button data-c="play" id="roPlay">⏵ 자동</button> <button data-c="next" class="pri">다음 ▶</button> <button data-c="last" title="종점으로">⏭</button> <select id="roStep" title="지점 간격"><option value="10">10m</option><option value="20">20m</option><option value="30">30m</option><option value="50">50m</option></select> <select id="roSec" title="자동 넘김 간격"><option value="3">3초</option><option value="5">5초</option><option value="8">8초</option><option value="12">12초</option></select></span> <label id="roFollowL" title="로드뷰 위치를 따라 원래 창 지도가 움직임"><input type="checkbox" id="roFollow" checked> 지도 따라가기</label><button data-c="memo" id="roMemo" title="지금 보이는 로드뷰 장면을 이 위치 필지의 현장 메모에 사진으로 넣기">📷 메모에 담기</button> <button data-c="dock" title="이 창을 닫고 원래 창 안에서 보기">↙ 원래 창으로</button></div><div id="roProg"><i></i></div><div id="roView"></div><div id="roNone">이 지점 50m 안에는 카카오 로드뷰 사진이 없습니다</div><div id="roMsg"></div>';
     document.body.appendChild(d);
     d.querySelectorAll('[data-c]').forEach(function(b){ b.onclick = function(){ if(b.dataset.c === 'memo'){ grabShot(); return; } send({ type: 'cmd', cmd: b.dataset.c }); if(b.dataset.c === 'dock') setTimeout(function(){ window.close(); }, 50); }; });
     $id('roStep').onchange = function(){ send({ type: 'cmd', cmd: 'step', v: this.value }); };
     $id('roSec').onchange = function(){ send({ type: 'cmd', cmd: 'sec', v: this.value }); };
     $id('roFollow').onchange = function(){ send({ type: 'cmd', cmd: 'mapfollow', v: this.checked ? '1' : '0' }); };
-    addEventListener('keydown', function(e){ if(e.target && e.target.tagName === 'SELECT') return; if(e.key === 'ArrowRight') send({ type: 'cmd', cmd: 'next' }); else if(e.key === 'ArrowLeft') send({ type: 'cmd', cmd: 'prev' }); });
+    addEventListener('keydown', function(e){ if(e.target && e.target.tagName === 'SELECT') return; if(e.key === 'ArrowRight') send({ type: 'cmd', cmd: 'next' }); else if(e.key === 'ArrowLeft') send({ type: 'cmd', cmd: 'prev' }); else if(e.key === '0') reOff(); });
     addEventListener('resize', function(){ if(rv){ try{ rv.relayout(); }catch(e){} sendVp(); } });
     addEventListener('pagehide', function(){ send({ type: 'closed' }); });
     if(!bc){ msg('이 브라우저는 창끼리 연결(BroadcastChannel)을 지원하지 않습니다. 크롬·엣지 최신 버전을 써 주세요.'); return; }
@@ -1333,7 +1338,9 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
       if(!(window.kakao && kakao.maps && kakao.maps.load)){ msg('카카오 지도 API를 불러오지 못했습니다(키·도메인·카카오맵 사용 설정 확인)'); return; }
       kakao.maps.load(function(){
         rv = new kakao.maps.Roadview($id('roView')); cli = new kakao.maps.RoadviewClient();
-        var ap = function(){ if(pan != null) try{ rv.setViewpoint({ pan: pan, tilt: 0, zoom: 0 }); }catch(e){} };
+        var ap = function(){ if(Date.now() > autoU || pan == null) return; try{ rv.setViewpoint({ pan: pan, tilt: 0, zoom: 0 }); }catch(e){} };
+        ['pointerdown', 'wheel'].forEach(function(ev){ $id('roView').addEventListener(ev, function(){ autoU = 0; }, true); });
+        kakao.maps.event.addListener(rv, 'viewpoint_changed', function(){ if(Date.now() <= autoU || base == null) return; try{ var o = angN(rv.getViewpoint().pan - base); if(Math.abs(o - off) > 2){ off = o; offUpd(); } }catch(e){} });
         kakao.maps.event.addListener(rv, 'init', ap); kakao.maps.event.addListener(rv, 'panoid_changed', ap);
         ['init', 'viewpoint_changed', 'position_changed', 'panoid_changed'].forEach(function(ev){ kakao.maps.event.addListener(rv, ev, sendVp); });
         ['init', 'position_changed', 'viewpoint_changed', 'panoid_changed'].forEach(function(ev){ kakao.maps.event.addListener(rv, ev, drawPipes); });
@@ -1373,7 +1380,7 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
     var b = $id('roPlay'); if(b){ b.textContent = on ? '⏸ 멈춤' : '⏵ 자동'; b.className = on ? 'pri' : ''; }
     if(on) playT = setInterval(function(){ send({ type: 'cmd', cmd: 'next', auto: true }); }, Math.max(2, sec || 5) * 1000);
   }
-  if(bc) bc.onmessage = function(e){ var m = e.data || {}; if(m.type === 'pipes'){ pipes = m.lines || []; drawPipes(); return; } if(m.type === 'grab'){ grabShot(); return; } if(m.type === 'show'){ show(m); if(m.playing != null && !!m.playing !== !!playT) setPlay(m.playing, m.sec); } else if(m.type === 'play') setPlay(m.on, m.sec); else if(m.type === 'close') window.close(); };
+  if(bc) bc.onmessage = function(e){ var m = e.data || {}; if(m.type === 'pipes'){ pipes = m.lines || []; drawPipes(); return; } if(m.type === 'grab'){ grabShot(); return; } if(m.type === 'reoff'){ reOff(); return; } if(m.type === 'show'){ show(m); if(m.playing != null && !!m.playing !== !!playT) setPlay(m.playing, m.sec); } else if(m.type === 'play') setPlay(m.on, m.sec); else if(m.type === 'close') window.close(); };
   document.addEventListener('DOMContentLoaded', function(){ build(); send({ type: 'hello' }); });
 })();
 </script>
@@ -1382,7 +1389,7 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
 <div id="app">
 <header>
   <div class="hrow">
-    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v68</small></h1>
+    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v69</small></h1>
     <div class="grp">
       <span class="srch-wrap"><input id="search" type="text" placeholder="지번·주소·장소 검색 (예: 하계리 17-29, 17-29)" autocomplete="off"><div id="sugg"></div></span>
       <button id="btnSearch">검색</button><button id="btnJbList" title="지번 여러 개를 붙여 넣어 한꺼번에 조회 (엑셀에서 복사해 붙여넣기 가능)">📋 여러 지번</button>
@@ -5275,6 +5282,10 @@ function onRouteClick(e){
 }
 /* ---------- 카카오 지도 JavaScript API 로드뷰 (키 + 등록된 웹 주소에서만) ---------- */
 let kakaoReady = null, kRv = null, kRvClient = null, kPendingPan = null, kPendingTgt = null;
+/* v69 로드뷰 시선 규칙: ① ◀▶·자동으로 선을 따라갈 땐 선 방향 + 사용자가 돌려 둔 각도(kOff) 유지 ② 로드뷰 안에서 끌거나 걸어갈 땐 사용자 시선 그대로(되돌리지 않음) */
+let kAuto = 0, kBase = null, kOff = 0, kFollow = false;
+const angN = a => ((a % 360) + 540) % 360 - 180;
+function rvOffTxt(off){ return Math.abs(off) < 10 ? '선 방향을 봅니다 (끌어서 돌리면 그 각도를 다음 지점에도 유지)' : `선 방향에서 ${off > 0 ? '오른쪽' : '왼쪽'} ${Math.round(Math.abs(off))}°를 봅니다`; }
 function llBearing(a1, o1, a2, o2){ const r = Math.PI / 180, y = Math.sin((o2 - o1) * r) * Math.cos(a2 * r), x = Math.cos(a1 * r) * Math.sin(a2 * r) - Math.sin(a1 * r) * Math.cos(a2 * r) * Math.cos((o2 - o1) * r); return (Math.atan2(y, x) / r + 360) % 360; }
 function kTgtPan(rv, t){ try{ const q = rv.getPosition(); return q ? llBearing(q.getLat(), q.getLng(), t.lat, t.lng) : null; }catch(e){ return null; } }
 function kakaoUsable(){ return !!cfg.kakaoKey && /^https?:$/.test(location.protocol); }
@@ -5328,7 +5339,9 @@ function kRvEnsure(container){
   container.innerHTML = '';
   kRv = new kakao.maps.Roadview(container); kRv._c = container;
   kRvClient = kRvClient || new kakao.maps.RoadviewClient();
-  const applyPan = () => { const pn = kPendingTgt ? kTgtPan(kRv, kPendingTgt) : kPendingPan; if(pn != null){ try{ kRv.setViewpoint({ pan: pn, tilt: 0, zoom: 0 }); }catch(e){} } };
+  const applyPan = () => { if(Date.now() > kAuto) return; const pn = kPendingTgt ? kTgtPan(kRv, kPendingTgt) : kPendingPan; if(pn != null){ try{ kRv.setViewpoint({ pan: pn, tilt: 0, zoom: 0 }); }catch(e){} } };
+  ['pointerdown', 'wheel', 'keydown'].forEach(ev => container.addEventListener(ev, () => { kAuto = 0; }, true));
+  kakao.maps.event.addListener(kRv, 'viewpoint_changed', () => { if(Date.now() <= kAuto || !kFollow || kBase == null) return; try{ const o = angN(kRv.getViewpoint().pan - kBase); if(Math.abs(o - kOff) > 2){ kOff = o; rvOffUpd(); } }catch(e){} });
   kakao.maps.event.addListener(kRv, 'init', applyPan);
   kakao.maps.event.addListener(kRv, 'panoid_changed', applyPan);
   const vp = () => { clearTimeout(kRv._vpT); kRv._vpT = setTimeout(() => { try{ const v = kRv.getViewpoint(), q = kRv.getPosition(); if(v && q) drawRvFov({ lat: q.getLat(), lng: q.getLng(), pan: v.pan, zoom: v.zoom || 0, asp: container.clientWidth / Math.max(1, container.clientHeight) }); }catch(e){} }, 60); };
@@ -5337,8 +5350,10 @@ function kRvEnsure(container){
   try{ new ResizeObserver(kRvPipesSoon).observe(container); }catch(e){}
   return kRv;
 }
-function kShowAt(container, lat, lng, pan, onNone, tgt){
+function kShowAt(container, lat, lng, pan, onNone, tgt, follow){
   const rv = kRvEnsure(container), pos = new kakao.maps.LatLng(lat, lng);
+  kFollow = !!follow && pan != null && !tgt; kBase = kFollow ? pan : null; if(!kFollow) kOff = 0; else pan = (pan + kOff + 360) % 360;
+  kAuto = Date.now() + 2200;
   kPendingPan = pan; kPendingTgt = tgt || null; const tk = kPendingTgt;
   const near = (rad, cb) => kRvClient.getNearestPanoId(pos, rad, id => { if(!id && tgt && rad < 120) near(120, cb); else cb(id); });
   near(50, id => {
@@ -5348,7 +5363,8 @@ function kShowAt(container, lat, lng, pan, onNone, tgt){
     let look = pos; if(pan != null){ const rb = pan * Math.PI / 180; look = new kakao.maps.LatLng(lat + Math.cos(rb) * 40 / 111320, lng + Math.sin(rb) * 40 / (111320 * Math.cos(lat * Math.PI / 180))); }
     if(tgt) look = new kakao.maps.LatLng(tgt.lat, tgt.lng);
     rv.setPanoId(id, look);
-    [300, 800, 1600].forEach(ms => setTimeout(() => { if(tgt){ if(kPendingTgt === tk){ const pn = kTgtPan(rv, tgt); if(pn != null) try{ rv.setViewpoint({ pan: pn, tilt: 0, zoom: 0 }); }catch(e){} } } else if(pan != null && kPendingPan === pan) try{ rv.setViewpoint({ pan, tilt: 0, zoom: 0 }); }catch(e){} }, ms));
+    kAuto = Date.now() + 2000;
+    [300, 800, 1600].forEach(ms => setTimeout(() => { if(Date.now() > kAuto) return; if(tgt){ if(kPendingTgt === tk){ const pn = kTgtPan(rv, tgt); if(pn != null) try{ rv.setViewpoint({ pan: pn, tilt: 0, zoom: 0 }); }catch(e){} } } else if(pan != null && kPendingPan === pan) try{ rv.setViewpoint({ pan, tilt: 0, zoom: 0 }); }catch(e){} }, ms));
   });
 }
 $('#sKakaoTest').onclick = async () => {
@@ -5534,7 +5550,7 @@ function rvGo(i, gesture){
       sub: rvF.single ? '' : p.lk > 0 ? rvPosTxt(p) + ' · ← → 로 넘기기' : `시점에서 ${fmtLen(p.s)} · 구간 ${p.k + 1} (${vName(sg.a)}→${vName(sg.b)})${pipeText(segPipe[p.k]) ? ' · ' + pipeText(segPipe[p.k]) : ''} · ← → 로 넘기기` };
     rvBC.postMessage(rvLastShow);
   } else if(rvF.embed){
-    kShowAt(byId('rvView'), p.lat, p.lng, rvF.single ? (p.tgt ? null : routeBearingNear(p.lat, p.lng)) : (p.bear != null ? p.bear : routeBearingAt(p.s)), null, p.tgt);
+    kShowAt(byId('rvView'), p.lat, p.lng, rvF.single ? (p.tgt ? null : routeBearingNear(p.lat, p.lng)) : (p.bear != null ? p.bear : routeBearingAt(p.s)), null, p.tgt, !rvF.single);
   } else {
     const url = rvUrl(p, rvF.prov);
     let ok = false;
@@ -5592,7 +5608,7 @@ function renderRvF(){
     <div class="rvbtn"><button data-r="first" title="시점으로">⏮</button><button data-r="prev" title="이전 지점 (←)">◀ 이전</button><button data-r="play" class="${rvF.play ? '' : 'primary'}" title="자동으로 넘기기">${rvF.play ? '⏸ 멈춤' : '⏵ 자동'}</button><button data-r="next" class="primary" title="다음 지점 (→)">다음 ▶</button><button data-r="last" title="종점으로">⏭</button></div>
     <div class="row" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">간격 <select data-o="step">${[10, 20, 30, 50].map(v => `<option value="${v}"${v === rvF.step ? ' selected' : ''}>${v}m</option>`).join('')}</select>
       자동 <select data-o="sec">${[3, 5, 8, 12].map(v => `<option value="${v}"${v === rvF.sec ? ' selected' : ''}>${v}초</option>`).join('')}</select>
-      ${rvF.embed ? '<span class="small" style="color:#2b8a3e">노선 진행 방향을 바라봅니다</span>' : ''}</div>
+      ${rvF.embed ? `<span class="small" id="rvOffT" style="color:#2b8a3e">${rvOffTxt(kOff)}</span><button data-r="reoff" id="rvReOff" title="선 방향으로 되돌리기 (단축키 0)" style="${Math.abs(kOff) < 10 ? 'display:none' : ''}">↺ 선 방향</button>` : ''}</div>
     <div class="small" style="color:var(--muted);margin-top:5px;line-height:1.5">${rvF.embed ? '사진을 끌어 방향을 돌릴 수 있습니다. 키보드 ← → 로도 넘깁니다.' : '로드뷰는 따로 뜬 카카오맵 창에서 바뀝니다(지점마다 카카오맵이 새로 열려 잠깐 지도가 보입니다). ⚙ 설정에 카카오 키를 넣고 웹 주소로 열면 이 창 안에서 바로 넘어갑니다. 키보드 ← → 로도 넘깁니다.'}</div>`;
   }
   ctl.querySelectorAll('[data-r]').forEach(b => b.onclick = () => {
@@ -5601,6 +5617,7 @@ function renderRvF(){
     else if(a === 'last') rvGo(rvF.list.length - 1, true);
     else if(a === 'prev') rvGo(rvF.i - 1, true);
     else if(a === 'next') rvGo(rvF.i + 1, true);
+    else if(a === 'reoff') rvResetOff();
     else if(a === 'play'){ if(rvF.play) rvPause(); else { if(!rvF.embed && (!rvWin || rvWin.closed)) rvGo(rvF.i, true); rvPlay(); } }
   });
   ctl.querySelectorAll('[data-o]').forEach(sel => sel.onchange = () => {
@@ -7285,6 +7302,9 @@ function loadNaver(){
   });
   return naverLoaded;
 }
+document.addEventListener('keydown', e => { if(e.key !== '0' || !rvF || rvF.single || !rvF.embed) return; const t = e.target; if(t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return; rvResetOff(); });
+function rvOffUpd(){ const t = byId('rvOffT'), b = byId('rvReOff'); if(t) t.textContent = rvOffTxt(kOff); if(b) b.style.display = Math.abs(kOff) < 10 ? 'none' : ''; }
+function rvResetOff(){ kOff = 0; rvOffUpd(); if(rvBC && rvExtOn) rvBC.postMessage({ type: 'reoff' }); if(kRv && kBase != null){ kAuto = Date.now() + 1500; try{ kRv.setViewpoint({ pan: kBase, tilt: 0, zoom: 0 }); }catch(e){} } }
 /* v68: 필지 로드뷰 — 필지 안쪽 중앙(labelPoint)을 바라봄 */
 function rvTgtOf(r){ try{ const c = r.feature ? labelPoint(r.feature) : r.center; return c ? { lat: c[1], lng: c[0] } : null; }catch(e){ return null; } }
 async function openRoadview(lat, lng, kind, tgt){
