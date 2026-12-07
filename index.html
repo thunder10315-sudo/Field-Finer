@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>노선 필지 조회기 v67</title>
+<title>노선 필지 조회기 v68</title>
 <meta http-equiv="Cache-Control" content="no-cache">
 <style>/* required styles */
 
@@ -732,6 +732,9 @@ body.ui66 header{padding:6px 10px}
 #recPanel.on{display:block} #recPanel .rc-h{display:flex;align-items:center;gap:6px;margin-bottom:6px} #recPanel .rc-msg{margin:6px 0} #recPanel .rc-acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
 #recPanel .rc-t{border-collapse:collapse;width:100%;font-size:12.5px} #recPanel .rc-t th,#recPanel .rc-t td{border-bottom:1px solid #f1f3f5;padding:3px 4px;text-align:right} #recPanel .rc-t th:first-child{text-align:left} #recPanel .bad{color:#c92a2a;font-weight:700}
 body.recpick #map{cursor:crosshair}
+.rh-prog{margin-top:6px;display:flex;align-items:center;gap:8px} .rh-pb{flex:0 0 120px;height:6px;background:#e9ecef;border-radius:3px;overflow:hidden} .rh-pb i{display:block;height:100%;width:2%;background:#1c7ed6;transition:width .3s} #rhProgT{color:#1971c2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rh-iss{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px} .rh-is{font-size:11.5px;padding:2px 7px;border-radius:10px;border:1px solid} .rh-is.no{background:#fff5f5;border-color:#ffc9c9;color:#c92a2a} .rh-is.hold{background:#f8f0fc;border-color:#d0bfff;color:#6741d9}
+.vd-num{position:absolute;transform:translate(-50%,-50%);width:20px;height:20px;border-radius:50%;background:#fff;border:2.5px solid;font:700 11px/15px sans-serif;text-align:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.35)} .vd-num.no{border-color:#e03131;color:#c92a2a} .vd-num.hold{border-color:#7048e8;color:#6741d9}
 .rc-vd{display:inline-block;margin-top:3px;padding:1px 7px;border-radius:8px;font-size:11.5px;font-weight:700} .rc-vd.ok{background:#ebfbee;color:#2b8a3e} .rc-vd.permit{background:#fff4e6;color:#d9480f} .rc-vd.no{background:#fff0f0;color:#c92a2a} .rc-vd.hold{background:#f3f0ff;color:#6741d9}
 .rh-cmp{margin-top:4px;color:#495057} .rh-cmp .up{color:#2b8a3e;font-weight:700} .rh-cmp .dn{color:#c92a2a;font-weight:700} .rh-cmp button{font-size:11px;padding:1px 6px}
 .rh-menu{position:absolute;z-index:50;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.15);padding:6px;display:flex;flex-direction:column;gap:3px;min-width:200px} .rh-menu button{text-align:left}
@@ -1285,7 +1288,7 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
   document.title = '로드뷰 — 노선 필지 조회기';
   var key = ''; try{ key = localStorage.getItem('kgeopRoute.kakaoKey') || ''; }catch(e){}
   var bc = ('BroadcastChannel' in window) ? new BroadcastChannel('kgeopRv') : null;
-  var rv = null, cli = null, pend = null, pan = null, pipes = [], dotList = [], DOTS = { solid: [1], dash: [1, 1, 1, 0, 0], longdash: [1, 1, 1, 1, 1, 0, 0], dot: [1, 0, 0], dashdot: [1, 1, 1, 0, 1, 0] };
+  var rv = null, cli = null, pend = null, pan = null, tgtNow = null, pipes = [], dotList = [], DOTS = { solid: [1], dash: [1, 1, 1, 0, 0], longdash: [1, 1, 1, 1, 1, 0, 0], dot: [1, 0, 0], dashdot: [1, 1, 1, 0, 1, 0] };
   var pRaf = 0;
   function drawPipes(){ cancelAnimationFrame(pRaf); pRaf = requestAnimationFrame(function(){ try{ if(rv && window.rvPipeCanvas) window.rvPipeCanvas(rv, $id('roView'), pipes); }catch(e){} }); }
   function $id(i){ return document.getElementById(i); }
@@ -1299,13 +1302,16 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
     if(p.step) $id('roStep').value = String(p.step); if(p.sec) $id('roSec').value = String(p.sec);
     $id('roProg').style.display = p.prog == null ? 'none' : ''; $id('roProg').firstChild.style.width = (p.prog || 0) + '%';
     if(!rv) return;
-    pan = p.pan; var pos = new kakao.maps.LatLng(p.lat, p.lng);
-    cli.getNearestPanoId(pos, 50, function(id){
+    pan = p.pan; var pos = new kakao.maps.LatLng(p.lat, p.lng), tg = p.tlat != null ? { lat: p.tlat, lng: p.tlng } : null; tgtNow = tg;
+    var tpan = function(){ try{ var q = rv.getPosition(), r = Math.PI / 180, a1 = q.getLat(), o1 = q.getLng(); var y = Math.sin((tg.lng - o1) * r) * Math.cos(tg.lat * r), x = Math.cos(a1 * r) * Math.sin(tg.lat * r) - Math.sin(a1 * r) * Math.cos(tg.lat * r) * Math.cos((tg.lng - o1) * r); return (Math.atan2(y, x) / r + 360) % 360; }catch(e){ return null; } };
+    var near = function(rad, cb){ cli.getNearestPanoId(pos, rad, function(id){ if(!id && tg && rad < 120) near(120, cb); else cb(id); }); };
+    near(50, function(id){
       $id('roNone').style.display = id ? 'none' : 'flex';
       if(!id){ send({ type: 'vp', none: true }); return; }
       var look = pos; if(pan != null){ var rb = pan * Math.PI / 180; look = new kakao.maps.LatLng(p.lat + Math.cos(rb) * 40 / 111320, p.lng + Math.sin(rb) * 40 / (111320 * Math.cos(p.lat * Math.PI / 180))); }
+      if(tg) look = new kakao.maps.LatLng(tg.lat, tg.lng);
       rv.setPanoId(id, look);
-      [300, 800, 1600].forEach(function(ms){ setTimeout(function(){ if(pan != null) try{ rv.setViewpoint({ pan: pan, tilt: 0, zoom: 0 }); }catch(e){} }, ms); });
+      [300, 800, 1600].forEach(function(ms){ setTimeout(function(){ if(tg){ if(tgtNow === tg){ var pn = tpan(); if(pn != null) try{ rv.setViewpoint({ pan: pn, tilt: 0, zoom: 0 }); }catch(e){} } } else if(pan != null) try{ rv.setViewpoint({ pan: pan, tilt: 0, zoom: 0 }); }catch(e){} }, ms); });
     });
   }
   function build(){
@@ -1376,7 +1382,7 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
 <div id="app">
 <header>
   <div class="hrow">
-    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v67</small></h1>
+    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v68</small></h1>
     <div class="grp">
       <span class="srch-wrap"><input id="search" type="text" placeholder="지번·주소·장소 검색 (예: 하계리 17-29, 17-29)" autocomplete="off"><div id="sugg"></div></span>
       <button id="btnSearch">검색</button><button id="btnJbList" title="지번 여러 개를 붙여 넣어 한꺼번에 조회 (엑셀에서 복사해 붙여넣기 가능)">📋 여러 지번</button>
@@ -1899,8 +1905,8 @@ function toast(msg, ms = 7000, action){
 function beep(){ try{ const ac = new (window.AudioContext || window.webkitAudioContext)(); const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 880; g.gain.value = .08; o.connect(g); g.connect(ac.destination); o.start(); setTimeout(() => { o.frequency.value = 1320; }, 120); setTimeout(() => { o.stop(); ac.close(); }, 260); }catch(e){} }
 let titleTimer = null;
 function flashTitle(msg){ const orig = document.title.replace(/^\[.*?\] /, ''); document.title = `[${msg}] ${orig}`; clearTimeout(titleTimer); const back = () => { document.title = orig; window.removeEventListener('focus', back); }; window.addEventListener('focus', back); titleTimer = setTimeout(back, 15000); }
-function status(msg){ $('#status').textContent = msg; try{ if(popWin && !popWin.closed){ const ps = popWin.document.getElementById('popStatus'); if(ps) ps.textContent = msg; } }catch(e){} }
-function progress(p){ $('#prog').style.width = (p==null?0:Math.max(0,Math.min(100,p)))+'%'; }
+function status(msg){ $('#status').textContent = msg; { const q = document.getElementById('rhProgT'); if(q) q.textContent = msg; } try{ if(popWin && !popWin.closed){ const ps = popWin.document.getElementById('popStatus'); if(ps) ps.textContent = msg; } }catch(e){} }
+function progress(p){ $('#prog').style.width = (p==null?0:Math.max(0,Math.min(100,p)))+'%'; { const q = document.getElementById('rhProgB'); if(q) q.style.width = (p == null ? 0 : Math.max(2, Math.min(100, p))) + '%'; } }
 function maskKey(u){ return cfg.key ? u.split(cfg.key).join('***') : u; }
 
 /* JSONP 우선, 실패 시 fetch 재시도 */
@@ -3696,17 +3702,33 @@ function renderRouteHead(){
     const rv = results.length && line ? routeVerdict() : null;
     el.innerHTML = `<div class="rh-top"><button class="rh-name" data-rh="list" title="노선 목록·상세 보기">🧭 ${esc((it && it.name) || suggestName())} ▾</button>${it && it.done ? '<span class="small" style="color:#2b8a3e">✅ 완료</span>' : ''}${it && it.stale && lastQueryMeta ? '<span class="small" style="color:#e8590c">수정됨 — 다시 조회 필요</span>' : ''}</div>
       ${line ? `<div class="rh-len">${lenSplitHtml()}${results.length ? ` · 필지 ${results.length}` : ''}</div>` : ''}
-      ${rv ? `<div class="rh-vd ${rv.k}">${esc(rv.t)}${rv.extra ? ` <span class="small">· ${esc(rv.extra)}</span>` : ''}</div>` : ''}${rv ? rhCompare(it, rv) : ''}
+      ${qRun ? `<div class="rh-prog"><div class="rh-pb"><i id="rhProgB"></i></div><span id="rhProgT" class="small">${esc($('#status').textContent)}</span></div>` : ''}
+      ${rv ? `<div class="rh-vd ${rv.k}">${esc(rv.t)}${rv.extra ? ` <span class="small">· ${esc(rv.extra)}</span>` : ''}</div>` : ''}${rv ? rhCompare(it, rv) : ''}${rv && !qRun ? rhIssues() : ''}
       ${results.length && line ? `<div class="rh-mc small">지도 필지 색 <button data-mc="vd" class="${LS.get('mapColor', 'vd') === 'vd' ? 'on' : ''}">판정</button><button data-mc="own" class="${LS.get('mapColor', 'vd') !== 'vd' ? 'on' : ''}">소유</button></div>` : ''}
       <div class="rh-acts"><button data-rh="query" class="primary">🔍 ${lastQueryMeta ? '다시 조회' : '필지 조회'}</button>${line ? '<button data-rh="edit">✏ 편집</button><button data-rh="br" title="공급관이 갈라지는 분기 (공급관에 포함)">＋ 분기</button><button data-rh="svc" title="공급관에서 수요가 필지로 들어가는 인입관 (PE 63A)">＋ 인입관</button><button data-rh="near">🏘 주변 건물</button><button data-rh="rv">🎥 로드뷰</button>' : ''}${results.length ? '<button data-rh="rep" title="결재용 1장 투자검토서 (인쇄·PDF)">📄 검토서</button><button data-rh="excel">📊 엑셀</button>' : ''}${line ? '<button data-rh="rec" title="이 노선 시점→종점을 사유지를 가장 적게 지나는 길로 다시 찾아 비교">🧭 추천안</button>' : ''}</div>`;
   }
   el.querySelectorAll('[data-mc]').forEach(b => b.onclick = () => { LS.set('mapColor', b.dataset.mc); drawParcels(); renderRouteHead(); });
+  el.querySelectorAll('[data-is]').forEach(b => b.onclick = () => vdGoRun(Number(b.dataset.is)));
   el.querySelectorAll('[data-cmp]').forEach(b => b.onclick = () => { const o = routeById(b.dataset.cmp); if(o) activateRoute(o.id); });
   el.querySelectorAll('[data-rh]').forEach(b => b.onclick = () => { const a = b.dataset.rh;
     if(a === 'list') setTab('route'); else if(a === 'new'){ setTab('route'); const n = byId('rpNew'); if(n) n.click(); }
     else if(a === 'query') runQuery(); else if(a === 'edit') openEditor(edOpen ? edSel : -1, null, true);
     else if(a === 'br') startBranchDraw('br'); else if(a === 'svc') startBranchDraw('svc'); else if(a === 'near') nearRangeMenu(b);
     else if(a === 'rv') rvLineMenu(b); else if(a === 'excel') exportExcel(); else if(a === 'rep') openReport(); else if(a === 'rec') recStart(); });
+}
+/* v68: 투자 판단을 바꾸는 곳(불가·보류)을 칩으로 — 누르면 그 필지로 */
+function vdIssueRuns(){ const V = vdAll(); const out = []; ['no', 'hold'].forEach(k => V.runs[k].forEach(r0 => out.push(Object.assign({ k }, r0)))); out.sort((a, b) => VD_RANK[b.k] - VD_RANK[a.k] || a.lk - b.lk || a.a - b.a); return out; }
+function rhIssues(){
+  const R = vdIssueRuns(); if(!R.length) return '';
+  const jb = r => { try{ return riJibun(r.addr, r.jibun) || r.jibun; }catch(e){ return r.jibun || ''; } };
+  const chip = (x, i) => { const rs = [...new Set(x.segs.map(q => q.r).filter(Boolean))]; const t = rs.length ? jb(rs[0]) + (rs.length > 1 ? ` 외 ${rs.length - 1}` : '') : '필지 없는 곳';
+    return `<button class="rh-is ${x.k}" data-is="${i}" title="${esc(VD[x.k].t)} · ${esc(x.ln)} ${fmtLen(x.a)}~${fmtLen(x.b)} — 눌러서 그 곳으로">${VD[x.k].i}${i + 1} ${esc(t)} <b>${fmtLen(x.len)}</b></button>`; };
+  return `<div class="rh-iss">${R.slice(0, 10).map(chip).join('')}${R.length > 10 ? `<span class="small">외 ${R.length - 10}곳</span>` : ''}</div>`;
+}
+function vdGoRun(i){
+  const x = vdIssueRuns()[i]; if(!x) return; const ln = (allLines().find(o => o.k === x.lk) || {}).line; if(!ln) return;
+  try{ const c = ivCoords(ln, x.a, x.b); if(c.length >= 2) map.fitBounds(L.latLngBounds(c.map(q => [q[1], q[0]])).pad(.6), { maxZoom: 19 }); }catch(e){}
+  const r = (x.segs.find(q => q.r) || {}).r; if(r) select(r, false);
 }
 /* v67: 추천안 등 원래 노선과 비교 */
 function rhCompare(it, rv){
@@ -3748,6 +3770,8 @@ function vdDraw(force){
   if(!V.segs.length) return;
   const LNm = new Map(allLines().map(o => [o.k, o.line])), w = Number(cfg.routeWeight) + 6;
   V.segs.forEach(s => { const ln = LNm.get(s.lk); if(!ln) return; const c = ivCoords(ln, s.a, s.b); if(c.length < 2) return; L.polyline(c.map(q => [q[1], q[0]]), { pane: 'vdP', color: VD[s.k].c, weight: w, opacity: s.k === 'ok' ? .3 : .5, lineCap: 'butt', lineJoin: 'round', interactive: false }).addTo(vdLayer); });
+  if(LS.get('vdNum', '1') === '1') vdIssueRuns().slice(0, 30).forEach((x, i) => { const ln = LNm.get(x.lk); if(!ln) return; try{ const m = turf.along(ln, (x.a + x.b) / 2, { units: 'meters' }).geometry.coordinates;
+    L.marker([m[1], m[0]], { icon: L.divIcon({ className: '', html: `<div class="vd-num ${x.k}" title="${esc(VD[x.k].t)} ${fmtLen(x.len)}">${i + 1}</div>`, iconSize: [0, 0] }), keyboard: false, zIndexOffset: 900 }).on('click', e => { L.DomEvent.stop(e); vdGoRun(i); }).addTo(vdLayer); }catch(e){} });
 }
 function vdSoon(){ if(drawing){ vdLayer.clearLayers(); vdDrawKey = ''; return; } clearTimeout(vdSoonT); vdSoonT = setTimeout(() => vdDraw(), 450); }
 function drawKg(){
@@ -5250,7 +5274,9 @@ function onRouteClick(e){
   openEditor(segAt(e.latlng));
 }
 /* ---------- 카카오 지도 JavaScript API 로드뷰 (키 + 등록된 웹 주소에서만) ---------- */
-let kakaoReady = null, kRv = null, kRvClient = null, kPendingPan = null;
+let kakaoReady = null, kRv = null, kRvClient = null, kPendingPan = null, kPendingTgt = null;
+function llBearing(a1, o1, a2, o2){ const r = Math.PI / 180, y = Math.sin((o2 - o1) * r) * Math.cos(a2 * r), x = Math.cos(a1 * r) * Math.sin(a2 * r) - Math.sin(a1 * r) * Math.cos(a2 * r) * Math.cos((o2 - o1) * r); return (Math.atan2(y, x) / r + 360) % 360; }
+function kTgtPan(rv, t){ try{ const q = rv.getPosition(); return q ? llBearing(q.getLat(), q.getLng(), t.lat, t.lng) : null; }catch(e){ return null; } }
 function kakaoUsable(){ return !!cfg.kakaoKey && /^https?:$/.test(location.protocol); }
 function kakaoInfo(){
   const el = byId('sKakaoInfo'); if(!el) return;
@@ -5302,7 +5328,7 @@ function kRvEnsure(container){
   container.innerHTML = '';
   kRv = new kakao.maps.Roadview(container); kRv._c = container;
   kRvClient = kRvClient || new kakao.maps.RoadviewClient();
-  const applyPan = () => { if(kPendingPan != null){ try{ kRv.setViewpoint({ pan: kPendingPan, tilt: 0, zoom: 0 }); }catch(e){} } };
+  const applyPan = () => { const pn = kPendingTgt ? kTgtPan(kRv, kPendingTgt) : kPendingPan; if(pn != null){ try{ kRv.setViewpoint({ pan: pn, tilt: 0, zoom: 0 }); }catch(e){} } };
   kakao.maps.event.addListener(kRv, 'init', applyPan);
   kakao.maps.event.addListener(kRv, 'panoid_changed', applyPan);
   const vp = () => { clearTimeout(kRv._vpT); kRv._vpT = setTimeout(() => { try{ const v = kRv.getViewpoint(), q = kRv.getPosition(); if(v && q) drawRvFov({ lat: q.getLat(), lng: q.getLng(), pan: v.pan, zoom: v.zoom || 0, asp: container.clientWidth / Math.max(1, container.clientHeight) }); }catch(e){} }, 60); };
@@ -5311,16 +5337,18 @@ function kRvEnsure(container){
   try{ new ResizeObserver(kRvPipesSoon).observe(container); }catch(e){}
   return kRv;
 }
-function kShowAt(container, lat, lng, pan, onNone){
+function kShowAt(container, lat, lng, pan, onNone, tgt){
   const rv = kRvEnsure(container), pos = new kakao.maps.LatLng(lat, lng);
-  kPendingPan = pan;
-  kRvClient.getNearestPanoId(pos, 50, id => {
+  kPendingPan = pan; kPendingTgt = tgt || null; const tk = kPendingTgt;
+  const near = (rad, cb) => kRvClient.getNearestPanoId(pos, rad, id => { if(!id && tgt && rad < 120) near(120, cb); else cb(id); });
+  near(50, id => {
     const msg = container.parentElement.querySelector('.rv-none');
     if(!id){ if(msg) msg.style.display = 'flex'; drawRvFov({ none: true }); if(onNone) onNone(); return; }
     if(msg) msg.style.display = 'none';
     let look = pos; if(pan != null){ const rb = pan * Math.PI / 180; look = new kakao.maps.LatLng(lat + Math.cos(rb) * 40 / 111320, lng + Math.sin(rb) * 40 / (111320 * Math.cos(lat * Math.PI / 180))); }
+    if(tgt) look = new kakao.maps.LatLng(tgt.lat, tgt.lng);
     rv.setPanoId(id, look);
-    [300, 800, 1600].forEach(ms => setTimeout(() => { if(pan != null && kPendingPan === pan) try{ rv.setViewpoint({ pan, tilt: 0, zoom: 0 }); }catch(e){} }, ms));
+    [300, 800, 1600].forEach(ms => setTimeout(() => { if(tgt){ if(kPendingTgt === tk){ const pn = kTgtPan(rv, tgt); if(pn != null) try{ rv.setViewpoint({ pan: pn, tilt: 0, zoom: 0 }); }catch(e){} } } else if(pan != null && kPendingPan === pan) try{ rv.setViewpoint({ pan, tilt: 0, zoom: 0 }); }catch(e){} }, ms));
   });
 }
 $('#sKakaoTest').onclick = async () => {
@@ -5448,13 +5476,13 @@ function rvOpenBox(){
   if(first && box._restorePos) box._restorePos();
   setTimeout(() => { if(kRv && rvF && rvF.embed) try{ kRv.relayout(); }catch(e){} }, 50);
 }
-async function showRoadviewAt(lat, lng){
+async function showRoadviewAt(lat, lng, tgt){
   // 표·상세·우클릭의 카카오 로드뷰 버튼: 키가 있고 웹 주소면 화면 안에서, 아니면 새 창
   if(kakaoUsable()){
     try{
       await loadKakao();
       if(rvF && !rvF.single) stopRvFollow();
-      rvF = { single: true, embed: true, list: [{ lat, lng, s: 0, k: 0 }], i: 0, prov: 'kakao', step: 20, sec: 5 };
+      rvF = { single: true, embed: true, list: [{ lat, lng, s: 0, k: 0, tgt: tgt || null }], i: 0, prov: 'kakao', step: 20, sec: 5 };
       if(!rvExtOn) rvExtOpen();
       rvOpenBox(); rvGo(0, true); return true;
     }catch(e){ log('카카오 로드뷰: ' + e.message); }
@@ -5501,12 +5529,12 @@ function rvGo(i, gesture){
   if(rvMapFollow()) rvPanTo(p); else if(!map.getBounds().pad(-.15).contains([p.lat, p.lng])) map.panTo([p.lat, p.lng]);
   if(rvF.embed && rvExtOn){
     const sg = rvF.single ? null : segList()[p.k];
-    rvLastShow = { type: 'show', lat: p.lat, lng: p.lng, pan: rvF.single ? routeBearingNear(p.lat, p.lng) : (p.bear != null ? p.bear : routeBearingAt(p.s)), nav: !rvF.single, playing: !!rvF.play, sec: rvF.sec, step: rvF.step, prog: rvF.single ? null : Math.round(rvF.i / Math.max(1, rvF.list.length - 1) * 100),
+    rvLastShow = { type: 'show', lat: p.lat, lng: p.lng, pan: rvF.single ? (p.tgt ? null : routeBearingNear(p.lat, p.lng)) : (p.bear != null ? p.bear : routeBearingAt(p.s)), tlat: p.tgt ? p.tgt.lat : null, tlng: p.tgt ? p.tgt.lng : null, nav: !rvF.single, playing: !!rvF.play, sec: rvF.sec, step: rvF.step, prog: rvF.single ? null : Math.round(rvF.i / Math.max(1, rvF.list.length - 1) * 100),
       follow: rvMapFollow(), title: rvF.single ? '🎥 로드뷰' : `🎥 ${(activeRoute() || {}).name || '노선'} · 지점 ${rvF.i + 1}/${rvF.list.length}`,
       sub: rvF.single ? '' : p.lk > 0 ? rvPosTxt(p) + ' · ← → 로 넘기기' : `시점에서 ${fmtLen(p.s)} · 구간 ${p.k + 1} (${vName(sg.a)}→${vName(sg.b)})${pipeText(segPipe[p.k]) ? ' · ' + pipeText(segPipe[p.k]) : ''} · ← → 로 넘기기` };
     rvBC.postMessage(rvLastShow);
   } else if(rvF.embed){
-    kShowAt(byId('rvView'), p.lat, p.lng, rvF.single ? routeBearingNear(p.lat, p.lng) : (p.bear != null ? p.bear : routeBearingAt(p.s)));
+    kShowAt(byId('rvView'), p.lat, p.lng, rvF.single ? (p.tgt ? null : routeBearingNear(p.lat, p.lng)) : (p.bear != null ? p.bear : routeBearingAt(p.s)), null, p.tgt);
   } else {
     const url = rvUrl(p, rvF.prov);
     let ok = false;
@@ -5974,7 +6002,9 @@ function nedField(res, rootKey){
   return Array.isArray(f) ? f : (f ? [f] : []);
 }
 
-async function runQuery(){
+let qRun = false;
+async function runQuery(){ if(qRun) return; qRun = true; renderRouteHead(); try{ return await runQuery0(); } finally{ qRun = false; renderRouteHead(); } }
+async function runQuery0(){
   if(!cfg.key){ openSettings(); return; }
   if(drawing || !hasTarget()) return;
   setTab('parcel');
@@ -7208,7 +7238,7 @@ function showDetail(r){
   d.querySelectorAll('.dtabs [data-t]').forEach(b => b.onclick = () => { LS.set('dtab', b.dataset.t); showDetail(r); });
   d.style.display = 'flex';
   d.querySelector('[data-d=naver]').onclick = () => openRoadview(r.rv[1], r.rv[0], 'naver');
-  d.querySelector('[data-d=kakao]').onclick = () => openRoadview(r.rv[1], r.rv[0], 'kakao');
+  d.querySelector('[data-d=kakao]').onclick = () => openRoadview(r.rv[1], r.rv[0], 'kakao', rvTgtOf(r));
   d.querySelector('[data-d=eum]').onclick = () => openEum(r);
   { const b = d.querySelector('[data-d=diag]'); if(b) b.onclick = () => bldDiag(r); }
   { const b = d.querySelector('[data-d=bldnow]'); if(b) b.onclick = async () => { const sk = cfg.bldSkip; cfg.bldSkip = false; b.disabled = true; b.textContent = '조회 중…'; try{ await fetchBld(r); }catch(e){} cfg.bldSkip = sk; showDetail(r); renderTable(); }; }
@@ -7225,7 +7255,7 @@ $('#tbl tbody').addEventListener('click', e => {
   const r = results.find(x => x.pnu === tr.dataset.pnu); if(!r) return;
   if(e.target.closest('button[data-eum]')){ select(r, false); openEum(r); return; }
   const b = e.target.closest('button[data-rv]');
-  if(b){ select(r, false); openRoadview(r.rv[1], r.rv[0], b.dataset.rv); return; }
+  if(b){ select(r, false); openRoadview(r.rv[1], r.rv[0], b.dataset.rv, rvTgtOf(r)); return; }
   select(r, true);
 });
 
@@ -7255,8 +7285,10 @@ function loadNaver(){
   });
   return naverLoaded;
 }
-async function openRoadview(lat, lng, kind){
-  if(kind === 'kakao' && await showRoadviewAt(lat, lng)) return;
+/* v68: 필지 로드뷰 — 필지 안쪽 중앙(labelPoint)을 바라봄 */
+function rvTgtOf(r){ try{ const c = r.feature ? labelPoint(r.feature) : r.center; return c ? { lat: c[1], lng: c[0] } : null; }catch(e){ return null; } }
+async function openRoadview(lat, lng, kind, tgt){
+  if(kind === 'kakao' && await showRoadviewAt(lat, lng, tgt)) return;
   if(kind === 'kakao'){
     window.open(`https://map.kakao.com/link/roadview/${lat.toFixed(7)},${lng.toFixed(7)}`, 'roadview');
     return;
@@ -10407,7 +10439,7 @@ function recUse(){
 const APPV66 = (document.title.match(/v([\w-]+)/) || [])[1] || '';
 setTimeout(() => { if(LS.get('uiSimple', '1') === '1') uiSimple(true); else { UI66.on = true; uiSimple(false); } }, 0);
 
-window.__app = { rvBuild, uiSimple, recRun, recUse, recStart, openReport, repSvg, recFill, autoQuerySoon, get recRes(){ return recRes; }, routeBearingNear, routeVerdict, lenSplit, tsvToHtml, copyText, openKgPanel, bldUse, gasCopyTsv, grNorm, gasJudge, gasTsv, gasExcel, kgFlrFill, flrCache, nearRouteQuery, get dqList(){ return dqList; }, get brs(){ return brs; }, startBranchDraw, rvPipeLines, rvPipeDots, roleLook, get lineStyles(){ return lineStyles; }, kgScript, get kgWaitClip(){ return kgWaitClip; }, bldNorm, kgRelayScript, get kgLink(){ return kgLink; }, get kgQ(){ return kgQ; }, kgEnqueue, get offOk(){ return offOk; }, offSummary, atchCache, get routeKinds(){ return routeKinds; }, sideStripsAll, get actOverlaps(){ return actOverlaps; }, drawGhosts, vdAll, shiftRisk, kgApply, KG, crossIv, kgScript, vdOvSet, shiftOkSet, get routes(){ return routes; }, renderRoutes, get stations(){ return stations; }, get manual(){ return manualEdits; }, setTileCors(v){ tileCors = v; }, cfg, get results(){ return results; }, map, runQuery, resetAll, get allResults(){ return allResults; }, winFit, get issues(){ return issues; }, get segPipe(){ return segPipe; }, get undoN(){ return undoStack.length; }, get freeMemos(){ return freeMemos; }, WINS, get pts(){ return pts.map(p => [p.lat, p.lng]); }, get state(){ return { drawing, drawMode, shapeKind, pts: pts.length, hasShape: !!shapeGeom }; } };
+window.__app = { openRoadview, rvTgtOf, llBearing, rvBuild, uiSimple, recRun, recUse, recStart, openReport, repSvg, recFill, autoQuerySoon, get recRes(){ return recRes; }, routeBearingNear, routeVerdict, lenSplit, tsvToHtml, copyText, openKgPanel, bldUse, gasCopyTsv, grNorm, gasJudge, gasTsv, gasExcel, kgFlrFill, flrCache, nearRouteQuery, get dqList(){ return dqList; }, get brs(){ return brs; }, startBranchDraw, rvPipeLines, rvPipeDots, roleLook, get lineStyles(){ return lineStyles; }, kgScript, get kgWaitClip(){ return kgWaitClip; }, bldNorm, kgRelayScript, get kgLink(){ return kgLink; }, get kgQ(){ return kgQ; }, kgEnqueue, get offOk(){ return offOk; }, offSummary, atchCache, get routeKinds(){ return routeKinds; }, sideStripsAll, get actOverlaps(){ return actOverlaps; }, drawGhosts, vdAll, shiftRisk, kgApply, KG, crossIv, kgScript, vdOvSet, shiftOkSet, get routes(){ return routes; }, renderRoutes, get stations(){ return stations; }, get manual(){ return manualEdits; }, setTileCors(v){ tileCors = v; }, cfg, get results(){ return results; }, map, runQuery, resetAll, get allResults(){ return allResults; }, winFit, get issues(){ return issues; }, get segPipe(){ return segPipe; }, get undoN(){ return undoStack.length; }, get freeMemos(){ return freeMemos; }, WINS, get pts(){ return pts.map(p => [p.lat, p.lng]); }, get state(){ return { drawing, drawMode, shapeKind, pts: pts.length, hasShape: !!shapeGeom }; } };
 })();
 </script>
 </body>
