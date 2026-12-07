@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>노선 필지 조회기 v72</title>
+<title>노선 필지 조회기 v73</title>
 <meta http-equiv="Cache-Control" content="no-cache">
 <style>/* required styles */
 
@@ -1428,7 +1428,7 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
 <div id="app">
 <header>
   <div class="hrow">
-    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v72</small></h1>
+    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v73</small></h1>
     <div class="grp">
       <span class="srch-wrap"><input id="search" type="text" placeholder="지번·주소·장소 검색 (예: 하계리 17-29, 17-29)" autocomplete="off"><div id="sugg"></div></span>
       <button id="btnSearch">검색</button><button id="btnJbList" title="지번 여러 개를 붙여 넣어 한꺼번에 조회 (엑셀에서 복사해 붙여넣기 가능)">📋 여러 지번</button>
@@ -5582,8 +5582,8 @@ if(rvBC) rvBC.onmessage = e => {
 function rvExtOpen(){
   if(!rvBC){ toast('이 브라우저는 창끼리 연결을 지원하지 않습니다. 크롬·엣지 최신 버전을 써 주세요.'); return false; }
   if(!(rvExtWin && !rvExtWin.closed)){
-    const W = 1000, H = 720, left = Math.max(0, (screen.availWidth || 1600) - W - 20);
-    rvExtWin = window.open(location.pathname + '?rv=1', 'kgeopRvWin', `width=${W},height=${H},left=${left},top=60`);
+    const g = typeof rvGeo === 'function' ? rvGeo() : null, W = g ? g[2] : 1000, H = g ? g[3] : 720, left = g ? g[0] : Math.max(0, (screen.availWidth || 1600) - W - 20), top = g ? g[1] : 60;
+    rvExtWin = window.open(location.pathname + '?rv=1', 'kgeopRvWin', `width=${W},height=${H},left=${left},top=${top}`);
     if(!rvExtWin){ toast('팝업이 차단되어 로드뷰 창을 열지 못했습니다. 주소창 오른쪽에서 이 사이트의 팝업을 허용한 뒤 다시 눌러 주세요.', 9000); return false; }
   } else bringFront(rvExtWin, 'kgeopRvWin');
   rvExtOn = true;
@@ -7231,7 +7231,7 @@ async function kgOpenParcel(it){
     if(kgOf(r) || Date.now() - t0 > 60000){ r.loading = false; kgSync([r]); showDetail(r); status(`${it.main} — ${kgOf(r) ? 'KGEOP 정보 반영' : 'KGEOP 정보를 못 받음'}`); return; } setTimeout(wait, 1000); }; wait();
 }
 /* v72: 누른 순간(사용자 동작 안)에 상세 새 창을 열어 둠 — 데이터를 받은 뒤 열면 팝업이 막혀 화면 안에 붙던 문제 */
-function detailRenewNow(){ try{ if(winIn('detail')){ if(LS.get('detailFront', '1') !== '0') winRenew('detail'); return; } const d0 = byId('detail'); if(d0 && sessionStorage.getItem('kgeop.detailDock') !== '1' && LS.get('winMode', 'new') === 'new' && !(popWin && !popWin.closed)) detailWin(d0, false); }catch(e){} }
+function detailRenewNow(){ try{ if(winIn('detail')){ if(LS.get('detailFront', '1') !== '0') winRenew('detail'); return; } const d0 = byId('detail'); if(d0 && sessionStorage.getItem('kgeop.detailDock') !== '1' && LS.get('winMode2', 'new') === 'new' && !(popWin && !popWin.closed)) detailWin(d0, false); }catch(e){} }
 async function showSingleParcel(ll){
   detailRenewNow();
   if(!vwProbeP) vwDataProbe();
@@ -7341,7 +7341,7 @@ function detailWin(d, focus){
 function showDetail(r){
   { const d0 = byId('detail'), ae = d0 && d0.ownerDocument.activeElement; if(ae && ae.classList && ae.classList.contains('ge-in') && d0.contains(ae) && detailShownPnu === r.pnu){ clearTimeout(showDetail._t); showDetail._t = setTimeout(() => showDetail(r), 1500); return; } }
   kgSync([r]);
-  { const d0 = byId('detail'); if(d0 && sessionStorage.getItem('kgeop.detailDock') !== '1' && LS.get('winMode', 'new') === 'new') detailWin(d0, false); }
+  { const d0 = byId('detail'); if(d0 && sessionStorage.getItem('kgeop.detailDock') !== '1' && LS.get('winMode2', 'new') === 'new') detailWin(d0, false); }
   /* v33-1: 새 창 상세가 뒤에 숨어 있어도 다른 필지를 누르면 앞으로 (같은 필지를 다시 그릴 때는 그대로) */
   { const fresh = r.pnu !== detailShownPnu; detailShownPnu = r.pnu; if(fresh && winIn('detail') && LS.get('detailFront', '1') === '1') winPeek('detail'); if(fresh && kgLink && !kgOf(r) && !r.dq) kgEnqueue([r.pnu], true); }
   if(LS.get('detailFloat', '0') === '1' && !winIn('detail') && !(popWin && !popWin.closed)) setDetailFloat(true, true);
@@ -7394,7 +7394,7 @@ function showDetail(r){
   if(!d.classList.contains('float') && !winIn('detail')){ const sp = $('#detailSplit'); if(sp) sp.style.display = 'block'; const h = Number(LS.get('detailH', '0')); if(h > 80){ d.style.height = h + 'px'; d.style.maxHeight = 'none'; } }
   else if(!winIn('detail')) dragPanel(d, d.querySelector('.dh'), 'detailf');
   d.querySelector('.dclose').onclick = closeDetail;
-  d.querySelector('.dpop').onclick = () => { if(d.classList.contains('float')){ setDetailFloat(false); showDetail(r); return; } if(LS.get('winMode', 'new') !== 'new'){ setDetailFloat(true); showDetail(r); return; } try{ sessionStorage.removeItem('kgeop.detailDock'); }catch(e){} winUndock('detail'); if(!detailWin(d, true)){ setDetailFloat(true); } showDetail(r); };
+  d.querySelector('.dpop').onclick = () => { if(d.classList.contains('float')){ setDetailFloat(false); showDetail(r); return; } if(LS.get('winMode2', 'new') !== 'new'){ setDetailFloat(true); showDetail(r); return; } try{ sessionStorage.removeItem('kgeop.detailDock'); }catch(e){} winUndock('detail'); if(!detailWin(d, true)){ setDetailFloat(true); } showDetail(r); };
   if(tab === 'memo') bindMemoPane(d, r);
   { const g = d.querySelector('.ge-one'); if(g){ g._geOne = true; g._geRerender = () => showDetail(r); gasEntryBind(g); } const dt = d.querySelector('details.ge-dt'); if(dt) dt.addEventListener('toggle', () => LS.set('geDtOpen', dt.open ? '1' : '0')); }
   if(tab === 'bld' && cfg.bldKey){ const need = [].concat((r.bld || []).length || (kgBlds(r) || []).length ? [r.pnu] : [], (r.bldAtch || []).map(x => x.main)).filter(p => !flrCache.has(p)); if(need.length) Promise.all(need.map(fetchFlr)).then(() => { if(selected === r.pnu || singlePnu === r.pnu) showDetail(r); }); }
@@ -9575,7 +9575,7 @@ function applyImport(){
 function openSettings(){
   $('#sKey').value = cfg.key; $('#sDomain').value = cfg.domain; $('#sNcp').value = cfg.ncp; $('#sBldKey').value = cfg.bldKey;
   $('#sKakao').value = cfg.kakaoKey; kakaoInfo();
-  $('#sBldSkip').checked = cfg.bldSkip; $('#sBldCache').checked = cfg.bldCache; $('#sWinMode').value = LS.get('winMode', 'new');
+  $('#sBldSkip').checked = cfg.bldSkip; $('#sBldCache').checked = cfg.bldCache; $('#sWinMode').value = LS.get('winMode2', 'new');
   $('#dlgSettings').showModal();
 }
 $('#sCancel').onclick = () => $('#dlgSettings').close();
@@ -9602,7 +9602,7 @@ $('#sSave').onclick = () => {
   cfg.bldKey = $('#sBldKey').value.trim(); LS.set('bldKey', cfg.bldKey);
   { const k = $('#sKakao').value.trim(); if(k !== cfg.kakaoKey){ cfg.kakaoKey = k; LS.set('kakaoKey', k); kakaoReady = null; } }
   cfg.bldSkip = $('#sBldSkip').checked; LS.set('bldSkip', cfg.bldSkip ? '1' : '0');
-  { const wm = $('#sWinMode').value; if(wm !== LS.get('winMode', 'new')){ LS.set('winMode', wm); ['ed', 'detail', 'cmpPanel', 'jbPanel', 'diagPanel'].forEach(k => LS.set('win.in.' + k, '0')); } }
+  { const wm = $('#sWinMode').value; if(wm !== LS.get('winMode2', 'new')){ LS.set('winMode2', wm); ['ed', 'detail', 'cmpPanel', 'jbPanel', 'diagPanel'].forEach(k => LS.set('win.in.' + k, '0')); } }
   cfg.bldCache = $('#sBldCache').checked; LS.set('bldCache', cfg.bldCache ? '1' : '0');
   LS.set('key', cfg.key); LS.set('domain', cfg.domain); LS.set('ncp', cfg.ncp);
   $('#dlgSettings').close();
@@ -9685,7 +9685,7 @@ async function runDiag(){
     fb.querySelector('[data-dg=again]').onclick = runDiag; };
   const T = async (k, fn) => { put(k, 'wait', '확인 중…'); const t0 = Date.now(); try{ const r = await fn(); put(k, r[0], r[1] + ` (${((Date.now() - t0) / 1000).toFixed(1)}초)`); return r; }catch(e){ put(k, 'bad', (e.message || String(e)).slice(0, 140)); return ['bad']; } };
   const tm = (p2, ms) => Promise.race([p2, new Promise((_, rj) => setTimeout(() => rj(new Error('응답 시간 초과')), ms))]);
-  put('조회기', 'ok', `${document.title} · 창 방식 ${LS.get('winMode', 'new')} · 배경 ${baseFallback ? '임시 지도(브이월드 장애 감지됨)' : '브이월드'} · 데이터 ${vwDown ? '장애 → 카카오·KGEOP 대체' : '정상'} · 노선 ${routes.length}개`);
+  put('조회기', 'ok', `${document.title} · 창 방식 ${LS.get('winMode2', 'new')} · 배경 ${baseFallback ? '임시 지도(브이월드 장애 감지됨)' : '브이월드'} · 데이터 ${vwDown ? '장애 → 카카오·KGEOP 대체' : '정상'} · 노선 ${routes.length}개`);
   const c = map.getCenter(), z = 15, tx = Math.floor((c.lng + 180) / 360 * 2 ** z), ty = Math.floor((1 - Math.log(Math.tan(c.lat * Math.PI / 180) + 1 / Math.cos(c.lat * Math.PI / 180)) / Math.PI) / 2 * 2 ** z);
   if(!cfg.key) put('브이월드 키', 'bad', '⚙ 설정에 브이월드 키가 없음');
   else {
@@ -9828,8 +9828,7 @@ const WIN_CSS = `body.winbody{margin:0;display:flex;flex-direction:column;height
 .winbar #winX{font-size:13px;padding:1px 9px;border:none;background:transparent;color:#495057} .winbar #winX:hover{background:#ffe3e3;color:#c92a2a}
 #detail.inwin{padding:8px 12px}`;
 let winBlockedToast = false;
-function winWanted(key){ return LS.get('winMode', 'new') === 'new' && sessionStorage.getItem('kgeop.win.in.' + key) !== '1'; }
-try{ if(LS.get('mig72', '') !== '1'){ LS.set('mig72', '1'); LS.set('winMode', 'new'); LS.set('detailWin2', '1'); Object.keys(localStorage).filter(k => /^kgeopRoute\.win\.in\./.test(k)).forEach(k => localStorage.removeItem(k)); } }catch(e){}
+function winWanted(key){ return LS.get('winMode2', 'new') === 'new' && sessionStorage.getItem('kgeop.win.in.' + key) !== '1'; }
 function winIn(key){ const W = WINS[key]; return !!(W && W.w && !W.w.closed); }
 function winOpen(key, el, title, opt = {}){
   const W = WINS[key] || (WINS[key] = {});
@@ -10762,6 +10761,31 @@ function qtyMapDraw(){
 
 window.__qtyReady = true;
 window.__app = { exportExcel, drawParcels, renderTable, renderRouteHead, vdAll, renderRoutes, showDetail, openQty, qtyOf, qtyCost, qtyDrawStart, qtyDrawEnd, gasExportMenu, gasExpRows, geDetailHtml, openRoadview, rvTgtOf, llBearing, rvBuild, uiSimple, recRun, recUse, recStart, openReport, repSvg, recFill, autoQuerySoon, get recRes(){ return recRes; }, routeBearingNear, routeVerdict, lenSplit, tsvToHtml, copyText, openKgPanel, bldUse, gasCopyTsv, grNorm, gasJudge, gasTsv, gasExcel, kgFlrFill, flrCache, nearRouteQuery, get dqList(){ return dqList; }, get brs(){ return brs; }, startBranchDraw, rvPipeLines, rvPipeDots, roleLook, get lineStyles(){ return lineStyles; }, kgScript, get kgWaitClip(){ return kgWaitClip; }, bldNorm, kgRelayScript, get kgLink(){ return kgLink; }, get kgQ(){ return kgQ; }, kgEnqueue, get offOk(){ return offOk; }, offSummary, atchCache, get routeKinds(){ return routeKinds; }, sideStripsAll, get actOverlaps(){ return actOverlaps; }, drawGhosts, vdAll, shiftRisk, kgApply, KG, crossIv, kgScript, vdOvSet, shiftOkSet, get routes(){ return routes; }, renderRoutes, get stations(){ return stations; }, get manual(){ return manualEdits; }, setTileCors(v){ tileCors = v; }, cfg, get results(){ return results; }, map, runQuery, resetAll, get allResults(){ return allResults; }, winFit, get issues(){ return issues; }, get segPipe(){ return segPipe; }, get undoN(){ return undoStack.length; }, get freeMemos(){ return freeMemos; }, WINS, get pts(){ return pts.map(p => [p.lat, p.lng]); }, get state(){ return { drawing, drawMode, shapeKind, pts: pts.length, hasShape: !!shapeGeom }; } };
+
+/* ===================== v73: 2화면 배치 — 두 번째 모니터에 필지 상세 · 로드뷰 창 =====================
+   크롬 '창 관리' 권한(getScreenDetails)이 있으면 실제 두 번째 모니터를 찾고, 없거나 거절하면 지금 화면 오른쪽에 같은 크기 모니터가 있다고 보고 계산.
+   자리는 버튼을 눌렀을 때만 저장(win.detail · win.rv) — 저장된 노선·메모 등 자료는 건드리지 않음 */
+async function twoScreenTarget(){
+  try{ if(window.getScreenDetails){ const sd = await window.getScreenDetails(); const cur = sd.currentScreen; const o = sd.screens.find(s => s !== cur && (s.left !== cur.left || s.top !== cur.top)); if(o) return { L: o.availLeft, T: o.availTop, W: o.availWidth, H: o.availHeight, real: true }; } }catch(e){}
+  const sw = screen.availWidth || 1920, sh = screen.availHeight || 1040, l0 = screen.availLeft || 0;
+  return { L: l0 + sw, T: screen.availTop || 0, W: sw, H: sh, real: false };
+}
+function twoScreenGeo(t){ const sp = LS.get('twoSplit', 'lr');
+  if(sp === 'tb'){ const h1 = Math.round(t.H * .46); return { det: [t.L, t.T, t.W, h1], rv: [t.L, t.T + h1, t.W, t.H - h1] }; }
+  const w1 = Math.round(t.W * .42); return { det: [t.L, t.T, w1, t.H], rv: [t.L + w1, t.T, t.W - w1, t.H] }; }
+async function twoScreenLayout(){
+  const t = await twoScreenTarget(), g = twoScreenGeo(t);
+  LS.set('win.detail', JSON.stringify(g.det)); LS.set('win.rv', JSON.stringify(g.rv));
+  const mv = (w, a) => { try{ w.moveTo(a[0], a[1]); w.resizeTo(a[2], a[3]); }catch(e){} };
+  if(winIn('detail')){ mv(WINS.detail.w, g.det); WINS.detail.keepSz = true; }
+  if(rvExtWin && !rvExtWin.closed) mv(rvExtWin, g.rv);
+  toast(t.real ? '두 번째 모니터에 필지 상세(왼쪽)·로드뷰(오른쪽) 자리를 잡았습니다 — 필지를 누르면 그 자리에 뜹니다.' : '두 번째 모니터를 직접 찾지 못해(크롬 창 관리 권한 없음) 지금 화면 오른쪽을 두 번째 모니터로 보고 자리를 잡았습니다. 창을 한 번 옮겨 두면 그 자리를 기억합니다.', 7000, { label: LS.get('twoSplit', 'lr') === 'tb' ? '좌우로 나누기' : '위아래로 나누기', fn: () => { LS.set('twoSplit', LS.get('twoSplit', 'lr') === 'tb' ? 'lr' : 'tb'); twoScreenLayout(); } });
+}
+/* 로드뷰 전용 창도 자리·크기 기억 */
+function rvGeo(){ try{ const g = JSON.parse(LS.get('win.rv', '') || 'null'); return Array.isArray(g) && g.length === 4 ? g : null; }catch(e){ return null; } }
+setInterval(() => { try{ if(rvExtWin && !rvExtWin.closed){ const g = [rvExtWin.screenX, rvExtWin.screenY, rvExtWin.outerWidth, rvExtWin.outerHeight], o = rvGeo(); if(g[2] > 200 && (!o || o.join() !== g.join()) && rvExtWin._geoMoved) LS.set('win.rv', JSON.stringify(g)); if(!rvExtWin._geo0) rvExtWin._geo0 = g.join(); else if(rvExtWin._geo0 !== g.join()) rvExtWin._geoMoved = true; } }catch(e){} }, 1500);
+setTimeout(() => { const sig = byId('sbSig'); if(sig && !byId('btn2Scr')){ const b = document.createElement('button'); b.id = 'btn2Scr'; b.textContent = '🖥 2화면'; b.title = '두 번째 모니터에 필지 상세·로드뷰 창 자리 잡기'; b.onclick = () => twoScreenLayout(); sig.parentNode.insertBefore(b, sig); } }, 0);
+Object.assign(window.__app, { twoScreenLayout, rvExtOpen });
 })();
 </script>
 </body>
