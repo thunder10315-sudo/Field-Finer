@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>노선 필지 조회기 v62</title>
+<title>노선 필지 조회기 v64</title>
 <meta http-equiv="Cache-Control" content="no-cache">
 <style>/* required styles */
 
@@ -768,7 +768,7 @@ aside{display:flex;flex-direction:column;background:var(--panel);border-left:1px
 #asideTabs button{border:none;border-bottom:3px solid transparent;border-radius:0;background:none;padding:7px 14px 6px;font-weight:700;color:#6b7280;font-size:13px}
 #asideTabs button.on{color:#1f6feb;border-bottom-color:#1f6feb}
 #asideTabs button span{font-weight:400;font-size:12px}
-aside.tab-route #compare, aside.tab-route #vdCard, aside.tab-route #summary, aside.tab-route #filterBar, aside.tab-route #tableWrap, aside.tab-route #detailSplit, aside.tab-route #detail{display:none!important}
+aside.tab-route #routeHead, aside.tab-route #compare, aside.tab-route #vdCard, aside.tab-route #summary, aside.tab-route #filterBar, aside.tab-route #tableWrap, aside.tab-route #detailSplit, aside.tab-route #detail{display:none!important}
 aside:not(.tab-route) #routePane{display:none}
 body.popped aside #routePane{display:block!important}
 #routePane{flex:1;overflow:auto;padding:10px 12px;min-height:0}
@@ -883,6 +883,10 @@ details.rc-more{margin:2px 0 6px;border-top:1px dashed #dee2e6;padding-top:4px} 
 .ge-pick{margin:0 6px 0 0;vertical-align:-2px;cursor:pointer} .ge-pex{margin-left:4px;color:#c92a2a;border-color:#ffc9c9} .ge-t tr.ge-p.allx td{background:#f1f3f5!important;color:#adb5bd} .ge-t tr.ge-p.allx .ge-pex{color:#1c7ed6;border-color:#a5d8ff}
 .ge-pickbar{background:#e7f5ff;border-radius:6px;padding:2px 6px;font-size:12px} .ge-pickbar button{font-size:11.5px;padding:1px 6px;margin-left:3px}
 .ge-prog{font-size:12px;color:#1971c2;font-weight:700}
+#routeHead{padding:8px 12px;border-bottom:1px solid var(--line);background:#fbfcfe} #routeHead:empty{display:none}
+.rh-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap} .rh-name{font-weight:700;font-size:14px;border:none;background:none;padding:0;cursor:pointer;color:#1b1f24;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .rh-name:hover{color:#1c7ed6}
+.rh-len{font-size:12.5px;color:#495057;margin-top:3px} .rh-vd{margin-top:6px;padding:6px 10px;border-radius:8px;font-size:13px;font-weight:700} .rh-vd.ok{background:#ebfbee;color:#2b8a3e} .rh-vd.permit{background:#e7f5ff;color:#1864ab} .rh-vd.no{background:#fff0f0;color:#c92a2a} .rh-vd.hold{background:#fff9db;color:#8a5a00} .rh-vd .small{font-weight:400}
+.rh-mc{margin-top:6px;display:flex;align-items:center;gap:4px;color:#495057} .rh-mc button{font-size:11.5px;padding:1px 8px} .rh-mc button.on{background:#1c7ed6;color:#fff;border-color:#1c7ed6} .rh-acts{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px} .rh-acts button{font-size:12px;padding:4px 9px} .rh-acts .primary{font-weight:700}
 .dq-more{margin:4px 0} .dq-more>summary{cursor:pointer;font-size:12px;color:#1c7ed6}
 .dq-t{width:100%;border-collapse:collapse;font-size:12px} .dq-t th{background:#f8f9fa;text-align:left;padding:3px 5px;position:sticky;top:-8px} .dq-t td{padding:3px 5px;border-bottom:1px solid #f1f3f5;vertical-align:top} .dq-t tr.on td{background:#fff4e6}
 body.dqmode #map{cursor:crosshair} #btnDragQ.on{background:#e3fafc;border-color:#0b7285;font-weight:700}
@@ -1284,8 +1288,9 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
     cli.getNearestPanoId(pos, 50, function(id){
       $id('roNone').style.display = id ? 'none' : 'flex';
       if(!id){ send({ type: 'vp', none: true }); return; }
-      rv.setPanoId(id, pos);
-      setTimeout(function(){ if(pan != null) try{ rv.setViewpoint({ pan: pan, tilt: 0, zoom: 0 }); }catch(e){} }, 400);
+      var look = pos; if(pan != null){ var rb = pan * Math.PI / 180; look = new kakao.maps.LatLng(p.lat + Math.cos(rb) * 40 / 111320, p.lng + Math.sin(rb) * 40 / (111320 * Math.cos(p.lat * Math.PI / 180))); }
+      rv.setPanoId(id, look);
+      [300, 800, 1600].forEach(function(ms){ setTimeout(function(){ if(pan != null) try{ rv.setViewpoint({ pan: pan, tilt: 0, zoom: 0 }); }catch(e){} }, ms); });
     });
   }
   function build(){
@@ -1356,7 +1361,7 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
 <div id="app">
 <header>
   <div class="hrow">
-    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v62</small></h1>
+    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v64</small></h1>
     <div class="grp">
       <span class="srch-wrap"><input id="search" type="text" placeholder="지번·주소·장소 검색 (예: 하계리 17-29, 17-29)" autocomplete="off"><div id="sugg"></div></span>
       <button id="btnSearch">검색</button><button id="btnJbList" title="지번 여러 개를 붙여 넣어 한꺼번에 조회 (엑셀에서 복사해 붙여넣기 가능)">📋 여러 지번</button>
@@ -1384,8 +1389,8 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
     <div class="grp" title="그린 선·도형의 굵기와 색">
       <span class="lbl">노선</span>
       <select id="routeWeight"><option value="2">얇게</option><option value="3">보통</option><option value="5">굵게</option><option value="8">아주 굵게</option></select>
-      <input type="color" id="routeColor" value="#e03131" title="기본 선 색 — 용도를 정하지 않은 노선 (용도 색은 노선 카드 [용도]에서)"><button id="btnLineStyle" title="선 색·모양(실선·파선·점선)·굵기 — 본선·가지·인입관·다른 노선">🎨 선 모양</button>
-      <label title="지도에서 그린 노선(선·가지·점·도로 면·강조·배관 글자·다른 노선·메모)을 숨겼다 보였다 합니다 (단축키 R · H를 누르고 있는 동안만 숨김)"><input type="checkbox" id="chkRouteShow" checked> 보이기</label><span class="fdrop vdrop"><button id="btnVis" title="무엇을 보일지 고르기 · 진하기">▾</button><div id="visMenu"></div></span><button id="btnPeek" title="누르고 있는 동안만 노선을 모두 숨김 — 위성사진·지적선을 바로 확인 (키보드 H)">👁 잠깐 숨김</button>
+      <input type="color" id="routeColor" value="#e03131" title="기본 선 색 — 용도를 정하지 않은 노선 (용도 색은 노선 카드 [용도]에서)"><button id="btnLineStyle" title="선 색·모양(실선·파선·점선)·굵기 — 공급관(본선·분기)·인입관·다른 노선">🎨 선 모양</button>
+      <label title="지도에서 그린 노선(선·분기·점·도로 면·강조·배관 글자·다른 노선·메모)을 숨겼다 보였다 합니다 (단축키 R · H를 누르고 있는 동안만 숨김)"><input type="checkbox" id="chkRouteShow" checked> 보이기</label><span class="fdrop vdrop"><button id="btnVis" title="무엇을 보일지 고르기 · 진하기">▾</button><div id="visMenu"></div></span><button id="btnPeek" title="누르고 있는 동안만 노선을 모두 숨김 — 위성사진·지적선을 바로 확인 (키보드 H)">👁 잠깐 숨김</button>
       <span class="lbl" style="margin-left:4px" title="지금 열지 않은 다른 노선의 색">다른 노선</span><input type="color" id="ghostColor" value="#ffd43b" title="다른 노선(지금 열지 않은 노선) 색 — 위성사진에서 잘 보이는 밝은 색 추천">
     </div>
     <div class="grp" style="margin-left:auto">
@@ -1487,13 +1492,14 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
   <div id="splitter" title="끌어서 지도·목록 크기 조절 · 더블클릭: 목록 접기/펴기"></div>
   <div class="progress" id="prog"></div>
   <div id="statusBar"><span id="status">선을 그린 뒤 [필지 조회]를 누르세요.</span></div>
-  <div id="asideTabs"><button data-tab="route" title="그린 노선 목록 · 노선 정보 · 수정">🧭 노선 <span id="tabRouteN"></span></button><button data-tab="parcel" class="on" title="조회한 필지 목록과 필지 상세">📋 필지 <span id="tabParcelN"></span></button></div>
+  <div id="asideTabs"><button data-tab="route" title="노선 목록 · 폴더 · 노선 상세">🧭 노선 목록 <span id="tabRouteN"></span></button><button data-tab="parcel" class="on" title="열린 노선 + 그 노선의 필지">📋 이 노선 · 필지 <span id="tabParcelN"></span></button></div>
   <div id="routePane">
     <div class="rp-head"><input id="rpName" type="text" placeholder="새 노선 이름 (미리 정하기, 선택)" title="이름을 적고 새 노선을 그리면 그 이름으로 저장됩니다"><button id="rpNew" class="primary">✏ 새 노선 그리기</button><button id="rpImport" title="GeoJSON·KML·DXF·CSV/엑셀 좌표">📂 불러오기</button><button id="rpCmp" title="노선 여러 개를 나란히 비교 (연장·사유지·허가 검토 대상)" style="display:none">⚖ 비교</button></div>
     <div class="rp-tools"><input id="rpSearch" type="search" placeholder="🔍 노선 찾기 (이름·지번)" autocomplete="off"><button id="rpNewFolder" title="노선을 묶을 폴더 만들기">📁 새 폴더</button><span class="fdrop"><button id="rpBackupBtn" title="노선 백업·복원">💾 백업 ▾</button><div id="rpBackupMenu" class="mini-menu"><button data-bk="all">💾 전체 백업 파일로 저장</button><button data-bk="restore">📥 백업 파일 불러오기</button></div></span><input id="rpRestoreFile" type="file" accept=".json,application/json" style="display:none"></div>
     <div id="routeList"></div>
     <div id="rpStore" class="small"></div>
   </div>
+  <div id="routeHead"></div>
   <div id="compare"></div>
   <div id="vdCard"></div>
   <div id="summary"><button id="sumToggle" class="sumt" title="요약 펼치기/접기">▸</button></div>
@@ -1617,7 +1623,7 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
         <li>지도 우클릭: 그 위치 로드뷰 · 토지이음 · KGEOP · 이 구간 편집</li>
         <li>필지 상세 ⧉ = 떠 있는 창으로 보기 · 오른쪽 창 가장자리 ▶ (또는 \ 키) = 목록 접고 지도 넓게</li>
         <li>필요할 때만: 📋 여러 지번(지번 목록 붙여넣어 한꺼번에 조회) · 노선 탭 ⚖ 비교(노선 2개 이상)</li>
-        <li>갈라지는 배관은 노선 카드 <b>➕ 가지 구간 추가</b> — 노선 위 갈라지는 곳부터 그리면 같은 노선의 구간이 되어, 거리가 겹치지 않고 [필지 조회]에 모든 필지가 나옴</li>
+        <li>갈라지는 배관은 노선 카드 <b>➕ 공급관 분기</b> — 노선 위 갈라지는 곳부터 그리면 같은 노선의 구간이 되어, 거리가 겹치지 않고 [필지 조회]에 모든 필지가 나옴</li>
         <li>노선 숨기기: 위쪽 노선 [보이기] 끄기 (또는 R 키) · 노선 편집·상세 ⧉·비교 창은 새 창으로 열림 (⚙ 설정에서 '화면 안'으로 바꿀 수 있음)</li>
         <li><b>조회 범위</b>: 배관이 지나는 필지 + <b>선 양옆 폭(도로 면) 안 필지</b>(기본) — 도로 위 사유지 확인용 · 🏠 건물·건축 가능 = 건물이 있거나 지목상 건물이 설 수 있는 필지</li>
         <li><b>🛣 도로 폭 점검</b>: 양옆 폭이 실제 도로와 맞는지 — 조회 후 사유지에 영향 있는 곳만 셈 · [보기]로 비교해 가장자리를 끌어 고치거나 [✓ 이대로]</li>
@@ -2153,7 +2159,7 @@ function roleLook(role){
 }
 const DASH_DOTS = { solid: [1], dash: [1, 1, 1, 0, 0], longdash: [1, 1, 1, 1, 1, 0, 0], dot: [1, 0, 0], dashdot: [1, 1, 1, 0, 1, 0] };
 function routeStyle(role){ const lk = roleLook(role || 'main'), da = dashArr(lk.dash, lk.w); return { color: lk.color, weight: lk.w, interactive: false, lineJoin: 'round', lineCap: lk.dash === 'dot' ? 'round' : da ? 'butt' : 'round', dashArray: da, pane: 'routeP' }; }
-const VIS_PARTS = [['line', '노선 선 · 가지 · 점 · 선택 강조', ['routeP', 'routeMk', 'routeHi']], ['corr', '도로 면(양옆 폭)', ['corrP']], ['pipe', '배관 글자', ['pipeLabP']], ['ghost', '다른 노선', ['ghostP']], ['memo', '📝 메모 표시', ['memoP']], ['vdb', '배관 판정 색 띠 (기본 꺼짐)', ['vdP']]];
+const VIS_PARTS = [['line', '노선 선 · 분기 · 점 · 선택 강조', ['routeP', 'routeMk', 'routeHi']], ['corr', '도로 면(양옆 폭)', ['corrP']], ['pipe', '배관 글자', ['pipeLabP']], ['ghost', '다른 노선', ['ghostP']], ['memo', '📝 메모 표시', ['memoP']], ['vdb', '배관 판정 색 띠 (기본 꺼짐)', ['vdP']]];
 let visParts = (() => { try{ return Object.assign({ line: true, corr: true, pipe: true, ghost: true, memo: true, vdb: false }, JSON.parse(LS.get('visParts', '{}') || '{}')); }catch(e){ return { line: true, corr: true, pipe: true, ghost: true, memo: true, vdb: false }; } })(), visPeek = false;
 function applyVis(){
   const on = LS.get('routeShow', '1') === '1' && !visPeek, a = Math.max(.15, Math.min(1, Number(LS.get('routeAlpha', '100')) / 100));
@@ -3233,7 +3239,7 @@ function bldUseBox(r){
   rows.push(['무허가·변동', u.flags.length ? u.flags.map(f => `<div class="bu-f ${f[0]}">⚠ ${esc(f[1])}</div>`).join('') : (u.n ? '<span style="color:#2b8a3e">대장과 지도 건물이 맞음</span>' : u.map ? '' : '<span class="small">건물 없음</span>')]);
   return `<table class="dkv bu-box"><tbody>${rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table>`;
 }
-/* 노선 주변 필지 — 노선(본선·가지·인입관) 양옆 N m 안의 필지와 건물을 한 번에 (수요가 후보 살피기) */
+/* 노선 주변 필지 — 노선(공급관(본선·분기)·인입관) 양옆 N m 안의 필지와 건물을 한 번에 (수요가 후보 살피기) */
 const NEAR_PRESET = [3, 5, 10, 15, 20, 30, 50];
 function nearRangeM(){ return Math.max(1, Math.min(150, Number(LS.get('nearRouteM', '10')) || 10)); }
 /* v51: 주변 건물 범위 — 누르면 m 고르기 (자주 쓰는 값 + 직접 입력) */
@@ -3241,7 +3247,7 @@ function nearRangeMenu(btn){
   const doc = btn.ownerDocument; let m = doc.getElementById('nearRangeMenu'); if(m){ m.remove(); return; }
   m = doc.createElement('div'); m.id = 'nearRangeMenu'; m.className = 'nrm';
   const cur = nearRangeM();
-  m.innerHTML = `<b>🏘 노선 양옆 몇 m까지 볼까요?</b><div class="small" style="color:#868e96;margin-top:2px">배관 선(본선·가지·인입관)에서 양쪽으로 잰 거리</div>
+  m.innerHTML = `<b>🏘 노선 양옆 몇 m까지 볼까요?</b><div class="small" style="color:#868e96;margin-top:2px">배관 선(공급관(본선·분기)·인입관)에서 양쪽으로 잰 거리</div>
     <div class="nrm-p">${NEAR_PRESET.map(v => `<button data-m="${v}" class="${v === cur ? 'on' : ''}">${v}m</button>`).join('')}</div>
     <div class="nrm-r">직접 <input type="number" min="1" max="150" step="1" value="${cur}" style="width:70px"> m <span style="flex:1"></span><button class="primary" data-go>조회</button></div>`;
   const inp = m.querySelector('input'), go = v => { m.remove(); nearRouteQuery(v); };
@@ -3650,6 +3656,39 @@ function vdAll(){
   return v;
 }
 function vdOf(r){ if(!r || r.single) return null; return vdAll().by.get(r.pnu) || null; }
+/* v64: 노선 투자 판단 — 공급관(본선+분기) 기준. 인입관 문제는 따로 덧붙임 */
+function routeVerdict(){
+  const V = vdAll(); if(!V.tot) return null;
+  const isSvc = lk => lk > 0 && brs[lk - 1] && brKind(brs[lk - 1]) === 'svc';
+  const sum = f => { const o = { ok: 0, permit: 0, no: 0, hold: 0 }, runs = { no: 0, hold: 0 }; let last = null; V.segs.filter(f).forEach(s2 => { o[s2.k] += s2.len; if((s2.k === 'no' || s2.k === 'hold') && !(last && last.k === s2.k && last.lk === s2.lk && Math.abs(last.b - s2.a) < 1)) runs[s2.k]++; last = s2; }); return { len: o, runs }; };
+  const sp = sum(x => !isSvc(x.lk)), sv = sum(x => isSvc(x.lk));
+  let k, t;
+  if(sp.len.no > 0.05){ k = 'no'; t = `투자 불가 — 공급관이 사유지(계획도로 밖) ${sp.runs.no}곳 ${fmtLen(sp.len.no)} 통과 (노선 조정·사용 승낙 필요)`; }
+  else if(sp.len.hold > 0.05){ k = 'hold'; t = `판단 보류 — 확인할 곳 ${sp.runs.hold}곳 ${fmtLen(sp.len.hold)}`; }
+  else if(sp.len.permit > 0.05){ k = 'permit'; t = `조건부 가능 — 시 허가 ${fmtLen(sp.len.permit)}`; }
+  else { k = 'ok'; t = '투자 가능 — 공급관 전 구간 국·공유지·도로'; }
+  const extra = sv.len.no > 0.05 ? `인입관 사용 승낙 필요 ${sv.runs.no}곳` : sv.len.hold > 0.05 ? `인입관 확인 ${sv.runs.hold}곳` : '';
+  return { k, t, extra };
+}
+function renderRouteHead(){
+  const el = byId('routeHead'); if(!el) return;
+  const it = activeRoute(), line = isLine() && pts.length >= 2;
+  if(!it && !hasTarget()){ el.innerHTML = `<div class="rh-top"><span class="small" style="color:#868e96">열린 노선 없음</span><span style="flex:1"></span><button data-rh="new" class="primary">✏ 새 노선 그리기</button><button data-rh="list">🧭 노선 목록</button></div>`; }
+  else {
+    const rv = results.length && line ? routeVerdict() : null;
+    el.innerHTML = `<div class="rh-top"><button class="rh-name" data-rh="list" title="노선 목록·상세 보기">🧭 ${esc((it && it.name) || suggestName())} ▾</button>${it && it.done ? '<span class="small" style="color:#2b8a3e">✅ 완료</span>' : ''}${it && it.stale && lastQueryMeta ? '<span class="small" style="color:#e8590c">수정됨 — 다시 조회 필요</span>' : ''}</div>
+      ${line ? `<div class="rh-len">${lenSplitHtml()}${results.length ? ` · 필지 ${results.length}` : ''}</div>` : ''}
+      ${rv ? `<div class="rh-vd ${rv.k}">${esc(rv.t)}${rv.extra ? ` <span class="small">· ${esc(rv.extra)}</span>` : ''}</div>` : ''}
+      ${results.length && line ? `<div class="rh-mc small">지도 필지 색 <button data-mc="vd" class="${LS.get('mapColor', 'vd') === 'vd' ? 'on' : ''}">판정</button><button data-mc="own" class="${LS.get('mapColor', 'vd') !== 'vd' ? 'on' : ''}">소유</button></div>` : ''}
+      <div class="rh-acts"><button data-rh="query" class="primary">🔍 ${lastQueryMeta ? '다시 조회' : '필지 조회'}</button>${line ? '<button data-rh="edit">✏ 편집</button><button data-rh="br" title="공급관이 갈라지는 분기 (공급관에 포함)">＋ 분기</button><button data-rh="svc" title="공급관에서 수요가 필지로 들어가는 인입관 (PE 63A)">＋ 인입관</button><button data-rh="near">🏘 주변 건물</button><button data-rh="rv">🎥 로드뷰</button>' : ''}${results.length ? '<button data-rh="excel">📊 엑셀</button>' : ''}</div>`;
+  }
+  el.querySelectorAll('[data-mc]').forEach(b => b.onclick = () => { LS.set('mapColor', b.dataset.mc); drawParcels(); renderRouteHead(); });
+  el.querySelectorAll('[data-rh]').forEach(b => b.onclick = () => { const a = b.dataset.rh;
+    if(a === 'list') setTab('route'); else if(a === 'new'){ setTab('route'); const n = byId('rpNew'); if(n) n.click(); }
+    else if(a === 'query') runQuery(); else if(a === 'edit') openEditor(edOpen ? edSel : -1, null, true);
+    else if(a === 'br') startBranchDraw('br'); else if(a === 'svc') startBranchDraw('svc'); else if(a === 'near') nearRangeMenu(b);
+    else if(a === 'rv') startRvFollow(0); else if(a === 'excel') exportExcel(); });
+}
 function vdHeadline(V){
   const t = V.tot; if(!t) return { k: 'hold', i: '…', t: '조회 전', sub: '' };
   const line = isLine(), L2 = k => line ? ` ${fmtLen(t.len[k])}` : '';
@@ -4079,7 +4118,7 @@ function endDraw(cancel){
   buildEditHandles();
   if(hasTarget()) status(`${targetLabel()} — [필지 조회]를 누르세요.` + (shapeKind === 'circle' ? '' : ' (점을 끌어 수정할 수 있어요)'));
   if(FULL && shapeKind === 'line') applyStored(true, true).then(async ok => { if(!ok){ if(!bndLines) await autoWidths(true); await ensureDraftBlds(); buildDraft(); const todo = reviewTodo().length; status(`도로 면 초안 — 확인이 필요한 곳 ${todo}곳. 도로경계 자료를 보관해 두면 초안이 정확해집니다.`); } syncActive(false); });
-  if(!cancel && hasTarget()){ newRouteFromCurrent(); setTab('route'); }
+  if(!cancel && hasTarget()){ newRouteFromCurrent(); setTab(LS.get('openToParcel', '1') === '1' ? 'parcel' : 'route'); }
   endBranch();
 }
 function rectGeom(a, b){
@@ -4104,9 +4143,13 @@ function routeLength(){ return pts.length < 2 ? 0 : turf.length(toLine(), { unit
 let brs = [], brDraw = null;
 const brLayer = L.layerGroup().addTo(map);
 const brKind = b => b && b.kind === 'svc' ? 'svc' : 'br';
-const brName = i => { const b = brs[i]; if(!b) return `가지 ${i + 1}`; const k = brKind(b), n = brs.slice(0, i + 1).filter(x => brKind(x) === k).length; return k === 'svc' ? `인입 ${n}` + (b.to ? `(${b.to})` : '') : `가지 ${n}`; };
+const brName = i => { const b = brs[i]; if(!b) return `분기 ${i + 1}`; const k = brKind(b), n = brs.slice(0, i + 1).filter(x => brKind(x) === k).length; return k === 'svc' ? `인입 ${n}` + (b.to ? `(${b.to})` : '') : `분기 ${n}`; };
 const SVC_PIPE = { mat: 'PE', dia: '63' };
-function brCountText(){ const a = brOk().filter(b => brKind(b) === 'br').length, c = brOk().length - a; return [a ? `가지 ${a}` : '', c ? `인입관 ${c}` : ''].filter(Boolean).join(' · '); }
+function brCountText(){ const a = brOk().filter(b => brKind(b) === 'br').length, c = brOk().length - a; return [a ? `공급관 분기 ${a}` : '', c ? `인입관 ${c}` : ''].filter(Boolean).join(' · '); }
+/* v64: 연장 나눔 — 공급관 = 본선 + 분기(가지), 인입관 = 공급관에서 수요가 필지로 들어가는 관 */
+function lenSplit(){ const br = brOk().filter(b => brKind(b) === 'br'), sv = brOk().filter(b => brKind(b) === 'svc');
+  return { main: routeLength(), br: br.reduce((a, b) => a + brLen(b), 0), nBr: br.length, svc: sv.reduce((a, b) => a + brLen(b), 0), nSvc: sv.length, supply: routeLength() + br.reduce((a, b) => a + brLen(b), 0) }; }
+function lenSplitHtml(){ const L0 = lenSplit(); return `공급관 <b>${fmtLen(L0.supply)}</b>${L0.nBr ? ` <span class="small">(본선 ${fmtLen(L0.main)} + 분기 ${L0.nBr}개 ${fmtLen(L0.br)})</span>` : ''}${L0.nSvc ? ` · 인입관 <b>${fmtLen(L0.svc)}</b> <span class="small">(${L0.nSvc}곳)</span>` : ''}`; }
 function brLine(b){ return turf.lineString(b.ll.map(p => [p.lng, p.lat])); }
 function brLen(b){ return b.ll.length < 2 ? 0 : turf.length(brLine(b), { units: 'meters' }); }
 function brOk(){ return brs.filter(b => b.ll.length >= 2); }
@@ -4132,7 +4175,7 @@ function drawBranches(){
   { const cs = brCorrAll(); if(cs.length) brCorrLayer = L.geoJSON(turf.featureCollection(cs), { style: { color: cfg.routeColor, weight: 1.2, dashArray: '5,4', fillColor: cfg.routeColor, fillOpacity: .13 }, interactive: false, pane: 'corrP' }).addTo(map); }
   brs.forEach((b, i) => { if(b.ll.length < 2) return;
     L.polyline(b.ll, routeStyle(brKind(b))).addTo(brLayer);
-    L.polyline(b.ll, { weight: 14, opacity: 0, className: 'route-hit', pane: 'routeP' }).on('click', e => { if(drawing || measuring || brDraw) return; L.DomEvent.stop(e); edBr = i; if(edTab === 'review') edTab = 'width'; openEditor(-1); }).bindTooltip(`${brName(i)} · ${fmtLen(brLen(b))} · 도로 폭 ${brW(b)}m — 눌러서 이 가지 구간 편집`, { sticky: true, direction: 'top', offset: [0, -8] }).addTo(brLayer); });
+    L.polyline(b.ll, { weight: 14, opacity: 0, className: 'route-hit', pane: 'routeP' }).on('click', e => { if(drawing || measuring || brDraw) return; L.DomEvent.stop(e); edBr = i; if(edTab === 'review') edTab = 'width'; openEditor(-1); }).bindTooltip(`${brName(i)} · ${fmtLen(brLen(b))} · 도로 폭 ${brW(b)}m — 눌러서 이 분기 편집`, { sticky: true, direction: 'top', offset: [0, -8] }).addTo(brLayer); });
 }
 /* 인입관 끝점이 들어간 필지(수요가) */
 function svcTarget(ll){
@@ -4144,12 +4187,12 @@ function svcTarget(ll){
 function onBranchEdited(){ brs.forEach(b => { if(brKind(b) === 'svc' && b.ll.length >= 2){ const tp = svcTarget(b.ll[b.ll.length - 1]); if(tp){ b.to = tp.jibun; b.toPnu = tp.pnu; } } }); onBranchEdited0(); }
 function onBranchEdited0(){ setTimeout(rvPipesPush, 0); resnapBranches(); drawBranches(); buildEditHandles(); drawPipeLabels(); onShapeEdited(); }
 function startBranchDraw(kind){
-  if(!isLine() || pts.length < 2 || drawing){ status('노선을 그린 뒤에 가지 구간을 추가할 수 있습니다.'); return; }
+  if(!isLine() || pts.length < 2 || drawing){ status('노선을 그린 뒤에 공급관 분기·인입관을 추가할 수 있습니다.'); return; }
   { const it = activeRoute(); if(it && it.done){ toast('완료한 노선입니다 — 카드의 [✅ 완료]를 눌러 수정 중으로 바꾼 뒤 추가하세요.', 6000); return; } }
   if(LS.get('routeShow', '1') !== '1') setRouteShow(true, true);
   brDraw = { ll: [], line: null, rub: null, kind: kind === 'svc' ? 'svc' : 'br' }; editLayer.clearLayers();
   map.doubleClickZoom.disable(); document.body.classList.add('drawing');
-  $('#drawHint').textContent = brDraw.kind === 'svc' ? '인입관 — 먼저 공급관(본선·가지) 위 분기점을 누르고, 수요가 필지 안쪽까지 점 추가 · 더블클릭/Enter: 완료 (PE 63으로 집계) · Esc: 취소' : '가지(공급관) — 먼저 노선 위 갈라지는 곳을 누르세요(선에 붙음) · 그다음 점 추가 · 더블클릭/Enter: 완료 · Backspace: 되돌리기 · Esc: 취소';
+  $('#drawHint').textContent = brDraw.kind === 'svc' ? '인입관 — 먼저 공급관(본선·분기) 위 분기점을 누르고, 수요가 필지 안쪽까지 점 추가 · 더블클릭/Enter: 완료 (PE 63으로 집계) · Esc: 취소' : '가지(공급관) — 먼저 노선 위 갈라지는 곳을 누르세요(선에 붙음) · 그다음 점 추가 · 더블클릭/Enter: 완료 · Backspace: 되돌리기 · Esc: 취소';
   $('#drawHint').style.display = 'block';
 }
 function brDrawRedraw(cur){
@@ -4164,7 +4207,7 @@ function endBranchDraw(cancel){
   const d = brDraw; brDraw = null;
   [d.line, d.rub].forEach(l => { if(l) map.removeLayer(l); });
   map.doubleClickZoom.enable(); document.body.classList.remove('drawing'); $('#drawHint').style.display = 'none'; { const t = byId('lenTip'); if(t) t.style.display = 'none'; }
-  if(cancel || d.ll.length < 2){ buildEditHandles(); status('가지 구간 추가를 취소했습니다.'); return; }
+  if(cancel || d.ll.length < 2){ buildEditHandles(); status('분기·인입관 추가를 취소했습니다.'); return; }
   const near = segAt(d.ll[0]); syncSegPipe();
   syncVW(); const nw = vW.length ? Math.round(((vW[Math.max(0, near)] || 0) + (vW[Math.max(0, near) + 1] || 0)) / 2 * 2) / 2 : 0;
   if(d.kind === 'svc'){
@@ -4172,7 +4215,7 @@ function endBranchDraw(cancel){
     brs.push({ kind: 'svc', ll: d.ll, pipe: Object.assign({ pres: pr }, SVC_PIPE), w: 1, to: tp ? tp.jibun : '', toPnu: tp ? tp.pnu : '' });
   } else brs.push({ kind: 'br', ll: d.ll, pipe: Object.assign({ mat: '', dia: '', pres: '' }, segPipe[Math.max(0, near)] || {}), w: nw > 0 ? nw : brDefW() });
   onBranchEdited();
-  status(`${brName(brs.length - 1)} ${fmtLen(brLen(brs[brs.length - 1]))}을(를) 추가했습니다 — 총 연장 ${fmtLen(totalLength())}.` + (d.kind === 'svc' ? ' 인입관은 PE 63으로 집계됩니다(배관 탭에서 바꿀 수 있음).' : ' [필지 조회]를 누르면 가지 구간 필지도 함께 나옵니다.'));
+  status(`${brName(brs.length - 1)} ${fmtLen(brLen(brs[brs.length - 1]))}을(를) 추가했습니다 — 총 연장 ${fmtLen(totalLength())}.` + (d.kind === 'svc' ? ' 인입관은 PE 63으로 집계됩니다(배관 탭에서 바꿀 수 있음).' : ' [필지 조회]를 누르면 분기 구간 필지도 함께 나옵니다.'));
 }
 function delBranch(i){ const b = brs[i]; if(!b) return; if(edBr === i) edBr = null; else if(edBr != null && edBr > i) edBr--; brs.splice(i, 1); onBranchEdited(); toast(`${brName(i)}을(를) 지웠습니다.`, 7000, { label: '되돌리기', fn: () => { brs.splice(i, 0, b); onBranchEdited(); } }); }
 function fmtLen(m){ return m >= 1000 ? (m/1000).toFixed(2)+'km' : Math.round(m)+'m'; }
@@ -4195,7 +4238,7 @@ map.on('click', e => {
   anchor = null; endDraw(false);
 });
 map.on('dblclick', e => { if(brDraw){ L.DomEvent.stop(e); endBranchDraw(false); return; } if(drawing && (drawMode === 'line' || drawMode === 'poly')){ L.DomEvent.stop(e); endDraw(false); } });
-map.on('mousemove', e => { if(!brDraw) return; brDrawRedraw(e.latlng); const tip = byId('lenTip'); if(tip && brDraw.ll.length){ let t = 0; for(let i = 1; i < brDraw.ll.length; i++) t += map.distance(brDraw.ll[i - 1], brDraw.ll[i]); t += map.distance(brDraw.ll[brDraw.ll.length - 1], e.latlng); tip.textContent = `가지 ${fmtLen(t)} · 노선 총 ${fmtLen(totalLength() + t)}`; tip.style.left = e.containerPoint.x + 'px'; tip.style.top = e.containerPoint.y + 'px'; tip.style.display = 'block'; } });
+map.on('mousemove', e => { if(!brDraw) return; brDrawRedraw(e.latlng); const tip = byId('lenTip'); if(tip && brDraw.ll.length){ let t = 0; for(let i = 1; i < brDraw.ll.length; i++) t += map.distance(brDraw.ll[i - 1], brDraw.ll[i]); t += map.distance(brDraw.ll[brDraw.ll.length - 1], e.latlng); tip.textContent = `분기 ${fmtLen(t)} · 노선 총 ${fmtLen(totalLength() + t)}`; tip.style.left = e.containerPoint.x + 'px'; tip.style.top = e.containerPoint.y + 'px'; tip.style.display = 'block'; } });
 document.addEventListener('keydown', e => { if(!brDraw) return; const t = e.target; if(t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return; if(e.key === 'Escape'){ e.preventDefault(); e.stopImmediatePropagation(); endBranchDraw(true); } else if(e.key === 'Enter'){ e.preventDefault(); endBranchDraw(false); } else if(e.key === 'Backspace'){ e.preventDefault(); brDraw.ll.pop(); brDrawRedraw(); } }, true);
 map.on('mousemove', e => {
   const tip = byId('lenTip');
@@ -4523,8 +4566,26 @@ function renderMemoAll(){
     if(rid && rid !== activeId){ activateRoute(rid, false); setTimeout(go, 300); } else go(); });
 }
 function addrText(pr){ const addr = pr.addr || '', jb = jibunNo(pr.jibun); return addr ? addr.split(' ').slice(0, -1).concat([jb]).join(' ') : jb; }
+/* v63: 표(TSV)를 복사할 때 HTML 표도 같이 넣어 엑셀이 지번(17-29 → 날짜)·PNU(19자리 → 4.37E+18)·0075 같은 값을 바꾸지 않게 '텍스트' 형식으로 붙게 함 */
+function tsvToHtml(text){
+  const rows = String(text).replace(/\r/g, '').split('\n').map(l => l.split('\t')); const head = rows[0] || [];
+  const TXT_HEAD = /지번|PNU|pnu|번호|코드|본번|부번|^층$|등급|소재지|주소|도로명|건물|용도|메모|판단|근거|소유|지목|구분|층별/;
+  const isHead = head.some(v => v && !/^-?[\d.,]+$/.test(v));
+  const textCol = head.map(h => isHead && TXT_HEAD.test(h) && !/순서|면적|세대|가구|호|수$|합|㎡/.test(h));
+  const e = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const cell = (v, ci, hd) => { const num = /^-?\d+(\.\d+)?$/.test(v) && !/^0\d/.test(v) && v.replace(/[-.]/g, '').length <= 11;
+    const asText = hd || textCol[ci] || !num; return `<td${asText ? ' style="mso-number-format:\'\\@\'"' : ''}>${hd ? '<b>' + e(v) + '</b>' : e(v)}</td>`; };
+  return '<html><head><meta charset="utf-8"></head><body><table>' + rows.map((r, ri) => '<tr>' + r.map((v, ci) => cell(v, ci, isHead && ri === 0)).join('') + '</tr>').join('') + '</table></body></html>';
+}
 async function copyText(text){
   const fw = (typeof winDocs === 'function' ? winDocs() : [document]).map(d => d.defaultView).find(v => { try{ return v.document.hasFocus(); }catch(e){ return false; } }) || window;
+  const tsv = /\t/.test(text) && /\n/.test(text);
+  if(tsv){
+    const html = tsvToHtml(text);
+    try{ if(fw.ClipboardItem){ await fw.navigator.clipboard.write([new fw.ClipboardItem({ 'text/plain': new Blob([text], { type: 'text/plain' }), 'text/html': new Blob([html], { type: 'text/html' }) })]); return true; } }catch(e){}
+    try{ const dd = fw.document; let ok = false; const h = ev => { ev.preventDefault(); ev.clipboardData.setData('text/plain', text); ev.clipboardData.setData('text/html', html); ok = true; };
+      dd.addEventListener('copy', h, { once: true }); dd.execCommand('copy'); dd.removeEventListener('copy', h); if(ok) return true; }catch(e){}
+  }
   try{ await fw.navigator.clipboard.writeText(text); return true; }catch(e){}
   try{ const dd = fw.document, ta = dd.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; dd.body.appendChild(ta); ta.select(); const ok = dd.execCommand('copy'); ta.remove(); return ok; }catch(e){ return false; }
 }
@@ -5058,7 +5119,7 @@ function renderEditor(){
   box.querySelector('#edDyn').innerHTML = `<div class="eh" title="끌어서 옮기기 · 더블클릭: 처음 위치"><b>✏ 노선 편집</b><span class="small" style="color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(it ? it.name : '')}</span>
       <button class="rx" data-e="wide" title="넓게/좁게">${box.classList.contains('wide') ? '⤡' : '⤢'}</button><button class="rx" data-e="min" title="접기">▁</button><button class="rx" data-e="win" title="새 창으로 띄우기">↗</button><button class="rx" data-e="close" title="닫기">✕</button></div>
     <div class="es">
-      <div><span>노선 연장</span><b>${fmtLen(totalLength())}</b>${brOk().length ? `<span class="small">본선 ${fmtLen(routeLength())} + 가지 ${brOk().length}</span>` : ''}</div>
+      <div><span>노선 연장</span><b>${fmtLen(totalLength())}</b>${brOk().length ? `<span class="small">본선 ${fmtLen(routeLength())} + 분기·인입 ${brOk().length}</span>` : ''}</div>
       <div><span>도로 면 면적(전체)</span><b>${whole ? area(whole.area) : '-'}</b></div>
       <div><span>평균 도로 폭</span><b>${whole ? whole.avg.toFixed(1) + 'm' : '-'}</b></div>
       ${lastQueryMeta ? `<div><span>조회 필지 / 사유지</span><b>${results.length} / <span style="color:#c92a2a;display:inline;font-size:13px">${results.filter(isPrivate).length}</span></b></div>` : ''}
@@ -5070,11 +5131,11 @@ function renderEditor(){
       <tr class="seg${edSel < 0 && edBr == null ? ' on' : ''}" data-s="-1"><td><b>노선 전체</b></td><td>${fmtLen(routeLength())}</td><td>${wIn(-1, whole)}</td><td>${whole ? area(whole.area) : '-'}</td>${lastQueryMeta ? `<td>${results.filter(isPrivate).length}</td>` : ''}</tr>
       ${segs.map(segRow).join('')}
       ${brOk().map(b => { const i = brs.indexOf(b), w = brW(b), ar = (() => { try{ return turf.area(brCorr(b)); }catch(e){ return null; } })(); return `<tr class="seg br-row${edBr === i ? ' on' : ''}" data-b="${i}"><td>${brName(i)}<div class="small">갈라진 구간${b.w > 0 ? '' : ' · 기본 폭'}</div></td><td>${fmtLen(brLen(b))}</td><td><span class="wcell"><input class="bw" type="number" min="0" max="100" step="0.5" data-b="${i}" value="${w}" title="숫자를 고치면 ${brName(i)}에 바로 적용"><span>m</span><button class="bmeas" data-b="${i}" title="위성사진에서 도로 양 끝을 클릭해 재고 ${brName(i)}에 넣기">📏</button></span></td><td>${ar != null ? area(ar) : '-'}</td>${lastQueryMeta ? `<td>${results.filter(r => isPrivate(r) && (r.via || []).includes(brName(i))).length}</td>` : ''}</tr>`; }).join('')}</table></div>
-    ${brOk().length ? '<div class="small" style="color:var(--muted);margin:-2px 0 6px">가지 구간은 선을 가운데로 보고 적은 폭만큼 도로 면을 잡습니다(도로 폭 점검·가장자리 끌기는 본선만).</div>' : ''}
+    ${brOk().length ? '<div class="small" style="color:var(--muted);margin:-2px 0 6px">분기·인입관은 선을 가운데로 보고 적은 폭만큼 도로 면을 잡습니다(도로 폭 점검·가장자리 끌기는 본선만).</div>' : ''}
     ${edBr != null && brs[edBr] ? (() => { const b = brs[edBr], ar = (() => { try{ return turf.area(brCorr(b)); }catch(e){ return null; } })(), bp = lastQueryMeta ? results.filter(r => (r.via || []).includes(brName(edBr))) : null; return `<div class="sel-box">
       <div><b>${brName(edBr)}</b> <span class="small" style="color:var(--muted)">· 길이 ${fmtLen(brLen(b))} · 도로 폭 ${brW(b)}m · 도로 면 ${ar != null ? area(ar) : '-'}</span></div>
-      <div class="row"><button data-bfit="${edBr}">📍 지도에서 보기</button><button data-bmeas2="${edBr}">📏 폭 재기</button><button data-bdel="${edBr}" style="color:#c92a2a">🗑 이 가지 구간 지우기</button></div>
-      ${bp ? `<h5>이 가지 구간의 필지 ${bp.length}개 · 사유지 ${bp.filter(isPrivate).length}개</h5>${bp.filter(isPrivate).length ? `<div class="pl">${bp.filter(isPrivate).map(r => `<button data-p="${esc(r.pnu)}" title="${esc(ownerText(r))}">${esc(riJibun(r.addr, r.jibun))}</button>`).join('')}</div>` : '<div class="small" style="color:var(--muted)">사유지 없음</div>'}` : '<div class="small" style="color:var(--muted)">[필지 조회] 뒤에 이 가지 구간의 필지가 나옵니다.</div>'}
+      <div class="row"><button data-bfit="${edBr}">📍 지도에서 보기</button><button data-bmeas2="${edBr}">📏 폭 재기</button><button data-bdel="${edBr}" style="color:#c92a2a">🗑 이 분기 지우기</button></div>
+      ${bp ? `<h5>이 분기의 필지 ${bp.length}개 · 사유지 ${bp.filter(isPrivate).length}개</h5>${bp.filter(isPrivate).length ? `<div class="pl">${bp.filter(isPrivate).map(r => `<button data-p="${esc(r.pnu)}" title="${esc(ownerText(r))}">${esc(riJibun(r.addr, r.jibun))}</button>`).join('')}</div>` : '<div class="small" style="color:var(--muted)">사유지 없음</div>'}` : '<div class="small" style="color:var(--muted)">[필지 조회] 뒤에 이 가지 구간의 필지가 나옵니다.</div>'}
     </div>`; })() : `<div class="sel-box">
       <div><b>${edSel < 0 ? '노선 전체' : `구간 ${edSel + 1} (${vName(edSel)} → ${vName(edSel + 1)})`}</b> <span class="small" style="color:var(--muted)">· 길이 ${fmtLen(edSel < 0 ? routeLength() : segs[edSel].len)} · 도로 면 ${sel ? area(sel.area) : '-'} · 평균 폭 ${sel ? sel.avg.toFixed(1) + 'm' : '-'}</span></div>
       <div class="row"><button data-e="fit">📍 지도에서 보기</button><button data-rvs="${edSel}">🎥 로드뷰 따라가기</button><button data-e="edge" title="도로 양쪽 가장자리 점(파랑=왼쪽, 주황=오른쪽)을 끌어 위성사진의 도로 끝에 맞춥니다. 한쪽만 넓은 길에 씁니다.">✋ 가장자리 직접 끌기${edgeEdit ? ' (켜짐)' : ''}</button></div>
@@ -5139,9 +5200,9 @@ function pipePaneHtml(segs){
     <div class="segs"><table class="pt"><tr><th>범위</th><th>길이</th><th>재질</th><th>관경(mm)</th><th>압력</th></tr>
     <tr class="seg${edSel < 0 && edBr == null ? ' on' : ''}" data-s="-1"><td><b>노선 전체</b></td><td>${fmtLen(totalLength())}</td><td>${cell(-1, 'mat', same('mat'), '여러 값', 'dlMat')}</td><td>${cell(-1, 'dia', same('dia'), '여러 값')}</td><td>${cell(-1, 'pres', same('pres'), '여러 값', 'dlPres')}</td></tr>
     ${segs.map(sg => { const x = segPipe[sg.k] || {}; return `<tr class="seg${edSel === sg.k ? ' on' : ''}" data-s="${sg.k}"><td>구간 ${sg.k + 1}<div class="small">${vName(sg.a)}→${vName(sg.b)}</div></td><td>${fmtLen(sg.len)}</td><td>${cell(sg.k, 'mat', x.mat || '', 'PE·PLP', 'dlMat')}</td><td>${cell(sg.k, 'dia', x.dia || '', '예: 100')}</td><td>${cell(sg.k, 'pres', x.pres || '', '저압·중압', 'dlPres')}</td></tr>`; }).join('')}
-    ${brOk().map(b => { const i = brs.indexOf(b), x = b.pipe || {}; const bc = (f, ph, list) => `<input class="pib" data-b="${i}" data-f="${f}" value="${esc(x[f] || '')}" placeholder="${ph}"${list ? ` list="${list}"` : ''}>`; return `<tr class="seg br-row${edBr === i ? ' on' : ''}" data-b="${i}"><td>${brName(i)}<div class="small">갈라진 구간 <a href="javascript:void 0" data-bdel="${i}" title="이 가지 구간 지우기">지우기</a></div></td><td>${fmtLen(brLen(b))}</td><td>${bc('mat', 'PE·PLP', 'dlMat')}</td><td>${bc('dia', '예: 100')}</td><td>${bc('pres', '저압·중압', 'dlPres')}</td></tr>`; }).join('')}
+    ${brOk().map(b => { const i = brs.indexOf(b), x = b.pipe || {}; const bc = (f, ph, list) => `<input class="pib" data-b="${i}" data-f="${f}" value="${esc(x[f] || '')}" placeholder="${ph}"${list ? ` list="${list}"` : ''}>`; return `<tr class="seg br-row${edBr === i ? ' on' : ''}" data-b="${i}"><td>${brName(i)}<div class="small">갈라진 구간 <a href="javascript:void 0" data-bdel="${i}" title="이 분기 지우기">지우기</a></div></td><td>${fmtLen(brLen(b))}</td><td>${bc('mat', 'PE·PLP', 'dlMat')}</td><td>${bc('dia', '예: 100')}</td><td>${bc('pres', '저압·중압', 'dlPres')}</td></tr>`; }).join('')}
     </table></div>
-    <div class="row" style="margin:4px 0 8px"><button data-addbr="1" title="공급관이 갈라져 나가는 가지를 그립니다 — 되돌아오는 거리가 겹치지 않음">➕ 가지(공급관)</button><button data-addbr="svc" title="공급관에서 수요가 필지로 들어가는 인입관 — PE 63으로 집계">🏠 인입관</button></div>
+    <div class="row" style="margin:4px 0 8px"><button data-addbr="1" title="공급관이 갈라지는 분기를 그립니다 — 되돌아오는 거리가 겹치지 않음">➕ 공급관 분기</button><button data-addbr="svc" title="공급관에서 수요가 필지로 들어가는 인입관 — PE 63으로 집계">🏠 인입관</button></div>
     <h5>압력·재질·관경별 연장</h5>
     ${pipeAggHtml()}
     <div class="row" style="margin-top:6px"><label style="display:flex;gap:4px;align-items:center;cursor:pointer"><input type="checkbox" id="chkPipeLab"${LS.get('pipeLab', '1') === '1' ? ' checked' : ''}> 지도에 배관 정보 표시</label>
@@ -5175,7 +5236,7 @@ function loadKakao(){
   }).catch(e => { kakaoReady = null; throw e; });
   return kakaoReady;
 }
-/* v40: 로드뷰에 배관 — 지금 연 노선(본선·가지·인입관)을 로드뷰 바닥에 점으로 이어 그림 (카카오 로드뷰는 선을 못 그려서 점 오버레이) */
+/* v40: 로드뷰에 배관 — 지금 연 노선(공급관(본선·분기)·인입관)을 로드뷰 바닥에 점으로 이어 그림 (카카오 로드뷰는 선을 못 그려서 점 오버레이) */
 function rvPipeLines(){
   if(!isLine() || pts.length < 2) return [];
   const out = [{ c: pts.map(p => [p.lng, p.lat]), look: roleLook('main') }];
@@ -5221,8 +5282,9 @@ function kShowAt(container, lat, lng, pan, onNone){
     const msg = container.parentElement.querySelector('.rv-none');
     if(!id){ if(msg) msg.style.display = 'flex'; drawRvFov({ none: true }); if(onNone) onNone(); return; }
     if(msg) msg.style.display = 'none';
-    rv.setPanoId(id, pos);
-    setTimeout(() => { if(pan != null) try{ rv.setViewpoint({ pan, tilt: 0, zoom: 0 }); }catch(e){} }, 400);
+    let look = pos; if(pan != null){ const rb = pan * Math.PI / 180; look = new kakao.maps.LatLng(lat + Math.cos(rb) * 40 / 111320, lng + Math.sin(rb) * 40 / (111320 * Math.cos(lat * Math.PI / 180))); }
+    rv.setPanoId(id, look);
+    [300, 800, 1600].forEach(ms => setTimeout(() => { if(pan != null && kPendingPan === pan) try{ rv.setViewpoint({ pan, tilt: 0, zoom: 0 }); }catch(e){} }, ms));
   });
 }
 $('#sKakaoTest').onclick = async () => {
@@ -5356,6 +5418,14 @@ async function showRoadviewAt(lat, lng){
   }
   return false;
 }
+/* v64: 필지 로드뷰도 노선 방향(시점→종점)으로 — 가까운 공급관·인입관 선의 진행 방향. 노선이 멀면(150m) null */
+function routeBearingNear(lat, lng){
+  try{ const pt = turf.point([lng, lat]); let best = null;
+    allLines().forEach(o => { const np = turf.nearestPointOnLine(o.line, pt, { units: 'meters' }); if(!best || np.properties.dist < best.d) best = { d: np.properties.dist, o, loc: np.properties.location }; });
+    if(!best || best.d > 150) return null; const L2 = turf.length(best.o.line, { units: 'meters' });
+    const a = turf.along(best.o.line, Math.max(0, best.loc - 3), { units: 'meters' }), b = turf.along(best.o.line, Math.min(L2, best.loc + 3), { units: 'meters' });
+    return (turf.bearing(a, b) + 360) % 360; }catch(e){ return null; }
+}
 function routeBearingAt(s){
   try{ const line = toLine(), L2 = turf.length(line, { units: 'meters' }); const a = turf.along(line, Math.max(0, s - 3), { units: 'meters' }), b = turf.along(line, Math.min(L2, s + 3), { units: 'meters' }); const br = turf.bearing(a, b); return (br + 360) % 360; }catch(e){ return null; }
 }
@@ -5388,12 +5458,12 @@ function rvGo(i, gesture){
   if(rvMapFollow()) rvPanTo(p); else if(!map.getBounds().pad(-.15).contains([p.lat, p.lng])) map.panTo([p.lat, p.lng]);
   if(rvF.embed && rvExtOn){
     const sg = rvF.single ? null : segList()[p.k];
-    rvLastShow = { type: 'show', lat: p.lat, lng: p.lng, pan: rvF.single ? null : routeBearingAt(p.s), nav: !rvF.single, playing: !!rvF.play, sec: rvF.sec, step: rvF.step, prog: rvF.single ? null : Math.round(rvF.i / Math.max(1, rvF.list.length - 1) * 100),
+    rvLastShow = { type: 'show', lat: p.lat, lng: p.lng, pan: rvF.single ? routeBearingNear(p.lat, p.lng) : routeBearingAt(p.s), nav: !rvF.single, playing: !!rvF.play, sec: rvF.sec, step: rvF.step, prog: rvF.single ? null : Math.round(rvF.i / Math.max(1, rvF.list.length - 1) * 100),
       follow: rvMapFollow(), title: rvF.single ? '🎥 로드뷰' : `🎥 ${(activeRoute() || {}).name || '노선'} · 지점 ${rvF.i + 1}/${rvF.list.length}`,
       sub: rvF.single ? '' : `시점에서 ${fmtLen(p.s)} · 구간 ${p.k + 1} (${vName(sg.a)}→${vName(sg.b)})${pipeText(segPipe[p.k]) ? ' · ' + pipeText(segPipe[p.k]) : ''} · ← → 로 넘기기` };
     rvBC.postMessage(rvLastShow);
   } else if(rvF.embed){
-    kShowAt(byId('rvView'), p.lat, p.lng, rvF.single ? null : routeBearingAt(p.s));
+    kShowAt(byId('rvView'), p.lat, p.lng, rvF.single ? routeBearingNear(p.lat, p.lng) : routeBearingAt(p.s));
   } else {
     const url = rvUrl(p, rvF.prov);
     let ok = false;
@@ -6744,7 +6814,8 @@ function drawParcels(){
   if(selected){ const s = results.find(x => x.pnu === selected); if(s && s.layer) s.layer.setStyle(styleFor(s, true)); }
 }
 function styleFor(r, sel){
-  const c = COLORS[r.ownerClass];
+  let c = COLORS[r.ownerClass];
+  if(LS.get('mapColor', 'vd') === 'vd' && isLine() && !r.single){ try{ const v = vdOf(r); if(v && VD[v.k]) c = VD[v.k].c; }catch(e){} }
   if(chipFilter && !chipPass(r) && !sel) return { color: c, weight: .5, opacity: .25, fillColor: c, fillOpacity: .04 };
   return { color: c, weight: 1, fillColor: c, fillOpacity: .28 };
 }
@@ -6876,7 +6947,7 @@ function renderTable(){
     });
     if(hid || allC){ const c = document.createElement('span'); c.className = 'chip click more'; c.textContent = allC ? '▴ 접기' : `▾ 더보기 ${hid}`; c.title = allC ? '핵심 항목만 보기' : '소유 구분·허가·건물·계획도로 길이 등 나머지 집계 보기'; c.onclick = () => { LS.set('chipsAll', allC ? '0' : '1'); renderTable(); }; s.appendChild(c); }
   }
-  renderVdCard(); vdDraw();
+  renderVdCard(); vdDraw(); try{ renderRouteHead(); }catch(e){}
 }
 function tierBadge(r){ return isLine() && r.tier ? `<span class="tier t-${r.tier}">${TIER_LBL[r.tier]}</span>` : ''; }
 function viaTag(r){ return r.via && r.via.length && !(r.via.length === 1 && r.via[0] === '본선') ? `<div class="small via-tag">${esc(r.via.join(' · '))}</div>` : ''; }
@@ -6924,7 +6995,9 @@ async function kgOpenParcel(it){
     if(kgOf(r) && !r.feature){ const g = kgGeoOf(kgOf(r)); if(g){ r.feature = g.f; r.parcelArea = g.area; r.center = r.rv = g.cen; highlightParcel(g.f); } }
     if(kgOf(r) || Date.now() - t0 > 60000){ r.loading = false; kgSync([r]); showDetail(r); status(`${it.main} — ${kgOf(r) ? 'KGEOP 정보 반영' : 'KGEOP 정보를 못 받음'}`); return; } setTimeout(wait, 1000); }; wait();
 }
+function detailRenewNow(){ try{ if(LS.get('detailFront', '1') !== '0' && winIn('detail')) winRenew('detail'); }catch(e){} }
 async function showSingleParcel(ll){
+  detailRenewNow();
   if(!vwProbeP) vwDataProbe();
   if(!baseFallback && vwDown) { /* 데이터 장애 확인됨 → 브이월드 안 기다림 */ }
   let f = null, vwErr = ''; try{ if(baseFallback || vwDown){ const pt = turf.point([ll.lng, ll.lat]); f = results.map(r => r.feature).concat([...cadCache.values()]).find(x => x && pip(pt, x)) || null; } else f = await parcelAt(ll); }catch(e){ vwErr = e.message || String(e); }
@@ -6983,6 +7056,7 @@ function setZoomLock(v){ zoomLock = v; LS.set('zoomLock', v ? '1' : '0'); const 
   map.on('zoomend', () => { if(zoomLock){ const b = byId('zlockBtn'); if(b) b.innerHTML = `🔒 줌 ${map.getZoom()}`; } });
   document.addEventListener('keydown', e => { if((e.key === 'z' || e.key === 'Z' || e.key === 'ㅋ') && !e.ctrlKey && !e.altKey && !e.metaKey && !drawing){ const t = e.target; if(t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return; setZoomLock(!zoomLock); status(zoomLock ? '🔒 줌 유지 켬' : '🔍 자동 줌으로 바꿈'); } }); }
 function select(r, fly){
+  if(r && r.pnu !== selected) detailRenewNow();
   singlePnu = null;
   if(selected){ const p = results.find(x => x.pnu === selected); if(p && p.layer) p.layer.setStyle(styleFor(p, false)); }
   selected = r.pnu;
@@ -7768,7 +7842,8 @@ async function exportExcel(){
     { const it = activeRoute(); if(it) put('검토 상태', it.done ? '완료 (' + new Date(it.done).toLocaleDateString('ko-KR') + ')' : '수정 중'); }
     put('조회 영역', ({ line: '선(노선)', rect: '사각형', circle: '원', poly: '다각형' })[shapeKind]);
     if(line){
-      put('노선 연장(m)', Math.round(totalLength() * 10) / 10, brOk().length ? `본선 ${Math.round(routeLength() * 10) / 10}m + ` + brOk().map(b => `${brName(brs.indexOf(b))} ${Math.round(brLen(b) * 10) / 10}m`).join(' + ') + ' (가지 구간은 노선 위 한 점에서 갈라지므로 겹치는 거리 없음)' : null, { num: '#,##0.0' });
+      { const L0 = lenSplit(); if(L0.nBr || L0.nSvc){ put('공급관 연장(m)', Math.round(L0.supply * 10) / 10, `본선 ${Math.round(L0.main * 10) / 10}m` + (L0.nBr ? ` + 분기 ${L0.nBr}개 ${Math.round(L0.br * 10) / 10}m` : ''), { num: '#,##0.0' }); if(L0.nSvc) put('인입관 연장(m)', Math.round(L0.svc * 10) / 10, `${L0.nSvc}곳 (PE 63A 집계)`, { num: '#,##0.0' }); } }
+      put('노선 연장(m)', Math.round(totalLength() * 10) / 10, brOk().length ? `본선 ${Math.round(routeLength() * 10) / 10}m + ` + brOk().map(b => `${brName(brs.indexOf(b))} ${Math.round(brLen(b) * 10) / 10}m`).join(' + ') + ' (분기는 노선 위 한 점에서 갈라지므로 겹치는 거리 없음)' : null, { num: '#,##0.0' });
       syncVW();
       if(hasCorridor()){
         const uniq = [...new Set(vW)];
@@ -8467,7 +8542,7 @@ function openKindPanel(){
   const el = fpanel('kindPanel', '🎨 선 모양 · 노선 용도', 420, [Math.max(20, window.innerWidth - 510), 110]);
   const draw = () => {
     const cnt = id => routes.filter(it => it.kind === id).length;
-    const roles = [['main', '본선 (공급관)'], ['br', '가지 (공급관)'], ['svc', '인입관'], ['ghost', '다른 노선']];
+    const roles = [['main', '본선 (공급관)'], ['br', '분기 (공급관)'], ['svc', '인입관'], ['ghost', '다른 노선']];
     el.querySelector('.fb').innerHTML = `<div class="ls-h"><b>선 종류별 모양</b> <span class="small">지도·캡처·로드뷰에 같이 적용</span></div>
       <table class="rk-t ls-t"><tr><th></th><th>색</th><th>모양</th><th>굵기</th><th>보기</th></tr>${roles.map(([r, t]) => { const st = lineStyles[r], lk = r === 'ghost' ? { color: st.color || LS.get('ghostColor', '#ffd43b'), dash: st.dash, w: st.w || 4 } : roleLook(r); return `<tr><td>${t}</td><td><input type="color" data-ls="${r}" data-lf="color" value="${esc(lk.color)}"><label class="small" title="${r === 'main' ? '노선 용도 색(없으면 도구줄 기본 색)을 따름' : r === 'br' ? '본선과 같은 색' : '기본 색'}"><input type="checkbox" data-ls="${r}" data-lf="auto"${st.color ? '' : ' checked'}>자동</label></td><td><select data-ls="${r}" data-lf="dash">${Object.entries(DASH_NAMES).map(([k, n]) => `<option value="${k}"${(st.dash || 'solid') === k ? ' selected' : ''}>${n}</option>`).join('')}</select></td><td><select data-ls="${r}" data-lf="w"><option value="0"${!st.w ? ' selected' : ''}>자동</option>${[2, 3, 4, 5, 6, 8].map(w => `<option value="${w}"${st.w === w ? ' selected' : ''}>${w}</option>`).join('')}</select></td><td><svg width="60" height="12"><line x1="2" y1="6" x2="58" y2="6" stroke="${esc(lk.color)}" stroke-width="${Math.min(6, lk.w)}" ${dashArr(lk.dash, Math.min(6, lk.w)) ? `stroke-dasharray="${dashArr(lk.dash, Math.min(6, lk.w))}"` : ''} stroke-linecap="${lk.dash === 'dot' ? 'round' : 'butt'}"/></svg></td></tr>`; }).join('')}</table>
       <div style="margin:4px 0 10px"><button data-lsreset="1" class="small">선 모양 기본값으로</button></div>
@@ -8488,7 +8563,7 @@ function openKindPanel(){
   draw();
 }
 function setTab(t){
-  curTab = t; const a = qs('aside'); if(!a) return;
+  curTab = t; const a = qs('aside'); if(!a) return; try{ if(t === 'parcel') renderRouteHead(); }catch(e){}
   a.classList.toggle('tab-route', t === 'route');
   qsa('#asideTabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
   if(t === 'route') renderRoutes();
@@ -8503,6 +8578,7 @@ function ptrWatch(doc){
 }
 ptrWatch(document); window.addEventListener('blur', () => { if(ptrDown){ ptrDown = false; setTimeout(() => { if(rrPending){ rrPending = false; renderRoutes(); } if(rtPending){ rtPending = false; renderTable(); } }, 0); } });
 function renderRoutes(){
+  try{ renderRouteHead(); }catch(e){}
   if(ptrDown){ rrPending = true; return; }
   const tn = byId('tabRouteN'); if(tn) tn.textContent = routes.length ? `(${routes.length})` : '';
   { const cb = byId('rpCmp'); if(cb) cb.style.display = routes.filter(x => x.gj && x.gj.properties && x.gj.properties.kind === 'line').length >= 2 ? '' : 'none'; if(cmpOpen) renderCmp(); }
@@ -8524,7 +8600,7 @@ function renderRoutes(){
   })();
   box.innerHTML = folderListHtml(cardOf); bindFolderList(box); storeInfo();
   box.querySelectorAll('[data-eye]').forEach(b => b.onclick = e => { e.stopPropagation(); const id = b.dataset.eye; if(id === activeId){ setRouteShow(LS.get('routeShow', '1') !== '1'); renderRoutes(); return; } tmpHideSet(id, !tmpHide.has(id)); });
-  box.querySelectorAll('.rcard[data-id]:not(.on)').forEach(c => c.onclick = e => { if(e.target.closest('.rc-del') || e.target.closest('.rc-eye')) return; activateRoute(c.dataset.id); });
+  box.querySelectorAll('.rcard[data-id]:not(.on)').forEach(c => c.onclick = e => { if(e.target.closest('.rc-del') || e.target.closest('.rc-eye')) return; activateRoute(c.dataset.id); if(LS.get('openToParcel', '1') === '1') setTab('parcel'); try{ renderRouteHead(); }catch(x){} });
   box.querySelectorAll('.rc-del').forEach(b => b.onclick = e => {
     e.stopPropagation(); const id = b.dataset.del;
     if(delArm === id){ delArm = null; deleteRoute(id); return; }
@@ -8548,7 +8624,7 @@ function renderRoutes(){
     else if(a === 'near') nearRangeMenu(b);
     else if(a === 'rmemo') openRmemo();
     else if(a === 'status'){ const was = it.done || null; it.done = was ? null : Date.now(); it.updated = Date.now(); saveRoutes(); buildEditHandles(); renderRoutes();
-      toast(it.done ? `✅ '${it.name}' 완료 — 선이 잠겼습니다 (점 끌기·가지 추가 안 됨).` : `✏ '${it.name}' 다시 수정 중으로 바꿨습니다.`, 6000, { label: '되돌리기', fn: () => { it.done = was; saveRoutes(); buildEditHandles(); renderRoutes(); } }); }
+      toast(it.done ? `✅ '${it.name}' 완료 — 선이 잠겼습니다 (점 끌기·분기 추가 안 됨).` : `✏ '${it.name}' 다시 수정 중으로 바꿨습니다.`, 6000, { label: '되돌리기', fn: () => { it.done = was; saveRoutes(); buildEditHandles(); renderRoutes(); } }); }
     else if(a === 'gquery') queryGroup();
     else if(a === 'gexcel') groupExcel();
   });
@@ -8572,7 +8648,7 @@ function activeCard(it){
   { const k = kindOf(it); rows.push(['용도', `<span class="rk-dot" style="background:${k ? k.color : routeColorBase}${k && k.dash ? ';background-image:repeating-linear-gradient(90deg,transparent 0 3px,#fff 3px 5px)' : ''}"></span><select class="rk-sel" title="노선 용도 — 용도마다 지도 색이 정해짐">${['<option value="">없음 (기본 색)</option>'].concat(routeKinds.map(q => `<option value="${q.id}"${it.kind === q.id ? ' selected' : ''}>${esc(q.name)}</option>`)).join('')}<option value="__edit">⚙ 용도·색 편집…</option></select>`]); }
   { const ov = actOverlaps.filter(x => routes.includes(x.it)); if(ov.length) rows.push(['겹치는 노선', ov.map(x => `<a href="javascript:void 0" class="ov-lnk" data-open="${x.it.id}" title="눌러서 이 노선 열기"><span class="rk-dot" style="background:${routeColorOf(x.it) || LS.get('ghostColor', '#ffd43b')}"></span>${esc(x.it.name)}</a> <span class="small">${fmtLen(x.len)}</span>`).join('<br>') + '<div class="small" style="color:var(--muted)">지도에서는 옆으로 조금 띄워 그립니다(실제 위치는 같음)</div>']); }
   if(line){ const q = qsVal(); rows.push(['조회 범위', `<span class="qs-row" title="필지를 찾는 범위를 한쪽만 더 넓게 — 시점→종점 방향으로 걸을 때의 왼쪽·오른쪽. 선에서 그쪽으로 몇 m까지 볼지 적습니다(비우면 도로 폭대로). 판정은 배관 선이 지나는 필지로만 하고, 넓힌 쪽 필지는 '양옆 폭 안'으로 목록에 나옵니다.">왼쪽 <input class="qsIn" data-q="L" type="number" min="0" max="200" step="1" placeholder="—" value="${q.L || ''}">m · 오른쪽 <input class="qsIn" data-q="R" type="number" min="0" max="200" step="1" placeholder="—" value="${q.R || ''}">m <button class="qsSwap" title="왼쪽·오른쪽 바꾸기">⇄</button></span><div class="small" style="color:var(--muted)">시점→종점 방향 기준 · 비우면 도로 폭대로</div>`]); }
-  if(line){ const st = sm.start || (it.sum && it.sum.start), en = sm.end || (it.sum && it.sum.end); rows.push(['연장', `<b>${fmtLen(sm.len)}</b> · 꼭짓점 ${sm.nV}개` + (brOk().length ? `<div class="small">본선 ${fmtLen(routeLength())} + ${brOk().map(b => `${brName(brs.indexOf(b))} ${fmtLen(brLen(b))}`).join(' + ')}</div>` : '')]); rows.push(['시점 → 종점', st || en ? `${esc(st || '-')} → ${esc(en || '-')}` : '<span class="small">필지 조회 후 표시</span>']); }
+  if(line){ const st = sm.start || (it.sum && it.sum.start), en = sm.end || (it.sum && it.sum.end); rows.push(['연장', lenSplitHtml() + ` <span class="small">· 꼭짓점 ${sm.nV}개</span>`]); rows.push(['시점 → 종점', st || en ? `${esc(st || '-')} → ${esc(en || '-')}` : '<span class="small">필지 조회 후 표시</span>']); }
   else rows.push(['영역', esc(targetLabel())]);
   if(lastQueryMeta){
     rows.push(['조회 필지', `<b>${sm.n}개</b>` + (line ? ` <span class="small">(배관 통과 ${sm.pass}${sm.near ? ' · 경계 근접 ' + sm.near : ''})</span>` : '')]);
@@ -8616,7 +8692,7 @@ function activeCard(it){
     ${moreHtml}
     <div class="rc-acts2">
       ${G('필지', [`<button data-a="query" class="primary">🔍 ${lastQueryMeta ? '다시 조회' : '필지 조회'}</button>`, lastQueryMeta ? '<button data-a="list">📋 목록 보기</button>' : '', lastQueryMeta ? '<button data-a="excel">📊 엑셀</button>' : ''])}
-      ${G('노선', [line ? '<button data-a="edit" title="도로 폭 점검 · 도로 폭 · 배관 정보">✏ 노선 편집</button>' : '', line ? '<button data-a="branch" title="공급관이 갈라져 나가는 가지 — 같은 노선에 추가 (거리 겹치지 않음)">➕ 가지(공급관)</button><button data-a="svc" title="공급관에서 수요가 필지로 들어가는 인입관 — PE 63으로 집계, 끝점 필지는 수요가로 봄">🏠 인입관</button><button data-a="near" title="노선 양옆 N m 안의 필지와 건물(용도·세대수·무허가 의심)을 한 번에">🏘 주변 건물</button>' : '', '<button data-a="fit">📍 지도에서 보기</button>'])}
+      ${G('노선', [line ? '<button data-a="edit" title="도로 폭 점검 · 도로 폭 · 배관 정보">✏ 노선 편집</button>' : '', line ? '<button data-a="branch" title="공급관이 갈라지는 분기 — 공급관에 포함, 같은 노선에 추가">➕ 공급관 분기</button><button data-a="svc" title="공급관에서 수요가 필지로 들어가는 인입관 — PE 63으로 집계, 끝점 필지는 수요가로 봄">🏠 인입관</button><button data-a="near" title="노선 양옆 N m 안의 필지와 건물(용도·세대수·무허가 의심)을 한 번에">🏘 주변 건물</button>' : '', '<button data-a="fit">📍 지도에서 보기</button>'])}
       ${G('현장·파일', ['<button data-a="rmemo" title="노선 전체 검토 의견 + 사진 · 필지 메모 모아보기">📝 노선 메모</button>', line ? '<button data-a="rv">🎥 로드뷰 따라가기</button>' : '', '<button data-a="save">💾 파일 저장</button>'])}
     </div></div>`;
 }
@@ -10030,7 +10106,7 @@ $('#dlgHelp').addEventListener('close', () => { LS.set('helpSeen', '1'); if(!cfg
 document.addEventListener('keydown', e => { if(e.key === 'F1'){ e.preventDefault(); openHelp(); } });
 if(LS.get('helpSeen', '') !== '1') setTimeout(openHelp, 300);
 else if(!cfg.key) setTimeout(openSettings, 300);
-window.__app = { openKgPanel, bldUse, gasCopyTsv, grNorm, gasJudge, gasTsv, gasExcel, kgFlrFill, flrCache, nearRouteQuery, get dqList(){ return dqList; }, get brs(){ return brs; }, startBranchDraw, rvPipeLines, rvPipeDots, roleLook, get lineStyles(){ return lineStyles; }, kgScript, get kgWaitClip(){ return kgWaitClip; }, bldNorm, kgRelayScript, get kgLink(){ return kgLink; }, get kgQ(){ return kgQ; }, kgEnqueue, get offOk(){ return offOk; }, offSummary, atchCache, get routeKinds(){ return routeKinds; }, sideStripsAll, get actOverlaps(){ return actOverlaps; }, drawGhosts, vdAll, shiftRisk, kgApply, KG, crossIv, kgScript, vdOvSet, shiftOkSet, get routes(){ return routes; }, renderRoutes, get stations(){ return stations; }, get manual(){ return manualEdits; }, setTileCors(v){ tileCors = v; }, cfg, get results(){ return results; }, map, runQuery, resetAll, get allResults(){ return allResults; }, winFit, get issues(){ return issues; }, get segPipe(){ return segPipe; }, get undoN(){ return undoStack.length; }, get freeMemos(){ return freeMemos; }, WINS, get pts(){ return pts.map(p => [p.lat, p.lng]); }, get state(){ return { drawing, drawMode, shapeKind, pts: pts.length, hasShape: !!shapeGeom }; } };
+window.__app = { routeBearingNear, routeVerdict, lenSplit, tsvToHtml, copyText, openKgPanel, bldUse, gasCopyTsv, grNorm, gasJudge, gasTsv, gasExcel, kgFlrFill, flrCache, nearRouteQuery, get dqList(){ return dqList; }, get brs(){ return brs; }, startBranchDraw, rvPipeLines, rvPipeDots, roleLook, get lineStyles(){ return lineStyles; }, kgScript, get kgWaitClip(){ return kgWaitClip; }, bldNorm, kgRelayScript, get kgLink(){ return kgLink; }, get kgQ(){ return kgQ; }, kgEnqueue, get offOk(){ return offOk; }, offSummary, atchCache, get routeKinds(){ return routeKinds; }, sideStripsAll, get actOverlaps(){ return actOverlaps; }, drawGhosts, vdAll, shiftRisk, kgApply, KG, crossIv, kgScript, vdOvSet, shiftOkSet, get routes(){ return routes; }, renderRoutes, get stations(){ return stations; }, get manual(){ return manualEdits; }, setTileCors(v){ tileCors = v; }, cfg, get results(){ return results; }, map, runQuery, resetAll, get allResults(){ return allResults; }, winFit, get issues(){ return issues; }, get segPipe(){ return segPipe; }, get undoN(){ return undoStack.length; }, get freeMemos(){ return freeMemos; }, WINS, get pts(){ return pts.map(p => [p.lat, p.lng]); }, get state(){ return { drawing, drawMode, shapeKind, pts: pts.length, hasShape: !!shapeGeom }; } };
 })();
 </script>
 </body>
