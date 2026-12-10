@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>노선 필지 조회기 v79</title>
+<title>노선 필지 조회기 v80</title>
 <meta http-equiv="Cache-Control" content="no-cache">
 <style>/* required styles */
 
@@ -727,6 +727,18 @@ aside.tab-demand #routeHead .rh-acts,aside.tab-inv #routeHead .rh-acts,aside.tab
 #demCard select{font-size:12px} #demCard .dc-why{color:#868e96;margin-left:6px} #demCard .dc-src{color:#495057;margin:4px 0 8px}
 #demCard .dc-b{display:flex;gap:6px;align-items:center} #demCard .dc-off{background:#f1f3f5;color:#495057;border-radius:4px;padding:3px 6px;font-size:12px;margin-bottom:4px}
 #demCard .dc-rule{margin-top:8px;border-top:1px dashed #dee2e6;padding-top:6px;line-height:2}
+/* v80 */
+.pv-lb.pv-occ{background:#e8590c} .pv-lb.pv-in{background:#f59f00;color:#212529}
+#routeHead .rh-sum{display:inline-flex;align-items:center;gap:6px;min-width:0} .rh-pill{font-size:12px;font-weight:700;padding:1px 8px;border-radius:10px;cursor:pointer;white-space:nowrap}
+.rh-pill.no{background:#ffe3e3;color:#c92a2a} .rh-pill.hold{background:#f3f0ff;color:#6741d9} .rh-pill.permit{background:#fff4e6;color:#d9480f} .rh-pill.ok{background:#ebfbee;color:#2b8a3e}
+.rh-tg{font-size:11px;padding:0 6px;border:1px solid #dee2e6;background:#fff;border-radius:4px;color:#495057}
+#routeHead.rh-compact .rh-vd,#routeHead.rh-compact .rh-iss,#routeHead.rh-compact .rh-len,#routeHead.rh-compact .rh-cmp{display:none}
+#routeHead:not(.rh-compact) .rh-sum .rh-pill,#routeHead:not(.rh-compact) .rh-meta{display:none}
+#routeHead.rh-compact{padding-top:6px;padding-bottom:6px} #routeHead.rh-compact .rh-top{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}
+#routeHead.rh-compact .rh-qty{flex-wrap:nowrap;overflow-x:auto;margin-top:4px;scrollbar-width:thin} #routeHead.rh-compact .rh-qty .rq-q{font-size:11.5px;padding:1px 7px;white-space:nowrap}
+#routeHead.rh-compact .rh-flow{margin-top:4px} #routeHead.rh-compact .rh-flow button{padding:2px 8px;font-size:12px}
+#routeHead.rh-compact .rh-acts{margin-top:4px;gap:3px} #routeHead.rh-compact .rh-acts button{font-size:12px;padding:2px 7px}
+.xp-pass tr{cursor:pointer} .xp-pass tr.hot td{background:#fff8f0} .xp-pass tr:hover td{background:#e7f5ff}
 </style>
 <style>
 :root{
@@ -1489,7 +1501,7 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
 <div id="app">
 <header>
   <div class="hrow">
-    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v79</small></h1>
+    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v80</small></h1>
     <div class="grp">
       <span class="srch-wrap"><input id="search" type="text" placeholder="지번·주소·장소 검색 (예: 하계리 17-29, 17-29)" autocomplete="off"><div id="sugg"></div></span>
       <button id="btnSearch">검색</button><button id="btnJbList" title="지번 여러 개를 붙여 넣어 한꺼번에 조회 (엑셀에서 복사해 붙여넣기 가능)">📋 여러 지번</button>
@@ -10936,7 +10948,8 @@ function demSvcDraw(todo){
   if(n){ onBranchEdited(); toast(`인입관 ${n}곳을 그렸습니다 — ✏ 편집에서 고칠 수 있습니다.`, 5000); } else toast('그릴 수 있는 곳이 없었습니다 (필지 위치를 몰라서) — 주변 건물을 다시 조회해 주세요.', 6000);
   renderDemand(); renderRouteHead();
 }
-/* ④ 투자 기초자료 */
+/* ④ 투자 기초자료 — 선(공급관·분기·인입관) 안의 정보만 */
+function invPassRows(){ return results.filter(r => !r.single && vdOf(r) && (r.cross || 0) > 0.01).sort((a, b) => a.no - b.no); }
 function invData(){
   const it = activeRoute(); if(!it || !isLine()) return null;
   const Ls = lenSplit(), rv = results.length ? routeVerdict() : null, V = results.length ? vdAll() : null, c = demCalc(it), q = it.qty ? qtyOf(it) : { items: [] };
@@ -10977,6 +10990,8 @@ async function invExcel(){
   const s3 = wb.addWorksheet('세대 (용도·등급)'); s3.columns = [{ header: '용도 · 등급', width: 36 }, { header: '세대', width: 10 }]; Object.entries(D.c.by).sort((a, b) => b[1] - a[1]).forEach(([k, n]) => s3.addRow([k, n])); s3.addRow(['합계', D.c.hh]); head(s3);
   const s4 = wb.addWorksheet('부대공사 요소'); s4.columns = [{ header: '항목', width: 18 }, { header: '번호', width: 6 }, { header: '방식', width: 10 }, { header: '길이(m)', width: 10 }, { header: '폭(m)', width: 8 }, { header: '면적(㎡)', width: 10 }];
   D.q.items.forEach(x => (x.geo || []).forEach((g, i) => s4.addRow([x.name, i + 1, QTY_KIND[x.kind] ? QTY_KIND[x.kind][0] : x.kind, g.t === 'lw' ? Math.round((g.l || 0) * 10) / 10 : g.t === 'ln' ? Math.round(g.v * 10) / 10 : '', g.t === 'lw' ? g.w : '', g.t === 'lw' || g.t === 'pg' ? Math.round(g.v * 10) / 10 : '']))); head(s4);
+  { const s5 = wb.addWorksheet('선이 지나는 필지'); s5.columns = [{ header: '순번', width: 6 }, { header: '지번', width: 14 }, { header: '소재지', width: 16 }, { header: '지목', width: 8 }, { header: '소유구분', width: 12 }, { header: '배관 통과(m)', width: 12 }, { header: '판정', width: 12 }, { header: '사유', width: 50 }, { header: 'PNU', width: 22 }];
+    invPassRows().forEach(r => { const v = vdOf(r); s5.addRow([r.no, jibunNo(r.jibun), areaLabel(r.addr), jimokName(r), ownerText(r), Math.round((r.cross || 0) * 10) / 10, v ? VD[v.k].t : '', v ? (v.why || []).join(' / ') : '', r.pnu]); }); head(s5); s5.getColumn(2).numFmt = '@'; s5.getColumn(9).numFmt = '@'; }
   const buf = await wb.xlsx.writeBuffer();
   await offerSave(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), '투자 기초자료 엑셀', safeName(D.it.name) + '_투자기초자료', '.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
 }
@@ -11239,112 +11254,9 @@ document.addEventListener('keydown', e => {
 });
 { const tb = byId('asideTabs'); if(tb) tb.querySelectorAll('button[data-tab]').forEach((b, i) => { b.title = (b.title || '') + ` (키 ${i + 1})`; }); }
 
-/* ---------- v78: 🟧 이 화면 사유지 (누를 때만, 그 범위만) ----------
-   [🟧 이 화면 사유지] → 범위 고정 → 필지 경계·도시계획도로·지도 건물을 그 범위에 한 번씩 → 필지 수 보여 주고 [받기]
-   → 소유구분만 필지마다(기억해 둔 건 건너뜀, 필지 조회 중엔 쉼) → 종류별 색칠, 결과는 [지우기] 전까지 남음.
-   종류: 사유지·계획도로 밖(빨강) / 안(주황) / 사유 도로=지목 도로인데 사유(빨강 점선) / 건물 있음(검은 테) / 국공유(연한 파랑 선) / 미확인(회색 선)
-   기억: LS pvCache1 { pnu: [소유구분, 받은 날(일)] } 30일 · 최대 20000 — 소유구분만, 이름 없음. 새 키라 기존 자료 안 건드림 */
-const PV_CELL = 0.003, PV_MAX = 400, PV_TTL = 30, PV_CAP = 20000;
-const PV = { ents: new Map(), seq: 0, busy: false, show: { out: true, in: true, sado: true, pub: true, unk: true }, cache: null };
-const PV_STY = { out: { c: '#e03131', f: .45 }, in: { c: '#f76707', f: .45 }, sado: { c: '#c92a2a', f: .2, d: '6 4', w: 2.5 }, pub: { c: '#1c7ed6', f: 0, w: 1 }, unk: { c: '#868e96', f: 0, w: 1, d: '3 3' } };
-const PV_T = { out: '사유지 · 계획도로 밖', in: '사유지 · 계획도로 안', sado: '사유 도로(사도)', pub: '국·공유지', unk: '소유 미확인' };
-map.createPane('pvPane'); map.getPane('pvPane').style.zIndex = 380; map.getPane('pvPane').style.pointerEvents = 'none';
-const pvRenderer = L.canvas({ padding: 0.3, pane: 'pvPane' }); const pvGroup = L.layerGroup().addTo(map);
-const pvDay = () => Math.floor(Date.now() / 864e5);
-function pvCache(){ if(!PV.cache){ try{ PV.cache = JSON.parse(LS.get('pvCache1', '') || '{}') || {}; }catch(e){ PV.cache = {}; } } return PV.cache; }
-function pvCacheGet(p){ const v = pvCache()[p]; return v && pvDay() - v[1] <= PV_TTL ? v[0] : null; }
-function pvCacheSave(){ try{ const c = pvCache(), ks = Object.keys(c); if(ks.length > PV_CAP){ ks.sort((a, b) => c[a][1] - c[b][1]).slice(0, ks.length - PV_CAP).forEach(k => delete c[k]); } LS.set('pvCache1', JSON.stringify(c)); }catch(e){} }
-function pvKnown(p){ const r = results.find(x => x.pnu === p); if(r && r.ownerClass && r.ownerClass !== 'unknown') return r.ownerClass; const k = kgOf({ pnu: p }); if(k && k.ownType) return ownerClass(k.ownType); return pvCacheGet(p); }
-function pvKind(e){ if(!e.cls || e.cls === 'unknown') return 'unk'; if(e.cls === 'public') return 'pub'; if(/^도/.test(e.jm || '') || e.jm === '도로') return 'sado'; return e.road ? 'in' : 'out'; }
-const pvBbox = f => { if(!f.__bb){ try{ f.__bb = turf.bbox(f); }catch(e){ f.__bb = [0, 0, 0, 0]; } } return f.__bb; };
-const bbHit = (a, b) => !(a[2] < b[0] || a[0] > b[2] || a[3] < b[1] || a[1] > b[3]);
-function pvAddLayer(list){
-  const fs = list.filter(e => e.k && PV.show[e.k]).map(e => { const f = e.f; f.properties.__k = e.k; f.properties.__b = e.bld ? 1 : 0; return f; });
-  const lay = L.geoJSON(turf.featureCollection(fs), { renderer: pvRenderer, pane: 'pvPane', interactive: false,
-    style: f => { const s = PV_STY[f.properties.__k], b = f.properties.__b && f.properties.__k !== 'pub' && f.properties.__k !== 'unk'; const zw = map.getZoom() >= 19 ? 1.8 : map.getZoom() >= 18 ? 1.4 : 1; return { color: b ? '#212529' : s.c, weight: (b ? 3 : (s.w || 1.4)) * zw, dashArray: s.d || null, fillColor: s.c, fillOpacity: s.f, opacity: .95 }; } });
-  lay.addTo(pvGroup); return lay;
-}
-function pvRedraw(){ pvGroup.clearLayers(); if(LS.get('pvShow', '1') === '1') pvAddLayer([...PV.ents.values()]); pvSumDraw(); }
-function pvSumDraw(){
-  let el = byId('pvSum'); const L0 = [...PV.ents.values()].filter(e => e.k);
-  if(!L0.length && !PV.busy){ if(el) el.remove(); return; }
-  if(!el){ el = document.createElement('div'); el.id = 'pvSum'; byId('mapWrap').appendChild(el); L.DomEvent.disableClickPropagation(el); L.DomEvent.disableScrollPropagation(el); }
-  const n = k => L0.filter(e => e.k === k).length, priv = L0.filter(e => /out|in|sado/.test(e.k)), nb = priv.filter(e => e.bld).length;
-  const chip = (k, t) => `<button data-pk="${k}" class="pv-c ${PV.show[k] ? 'on' : ''}" style="--pc:${PV_STY[k].c}" title="${PV_T[k]} — 눌러서 보이기/숨기기">${t} <b>${n(k)}</b></button>`;
-  el.innerHTML = `${PV.busy ? `<div class="pv-prog"><span id="pvProgT">${esc(PV.busy.t || '')}</span><i><b id="pvProgB" style="width:${PV.busy.p || 0}%"></b></i>${PV.busy.ask ? '<button data-pv="go" class="primary">받기</button>' : ''}<button data-pv="stop">${PV.busy.ask ? '취소' : '중지'}</button></div>` : ''}
-    ${L0.length ? `<div class="pv-h"><b>사유지 ${priv.length}</b> <span class="small">🏠 건물 있음 ${nb}</span><span style="flex:1"></span><button data-pv="clr" title="색칠한 사유지 지우기">지우기</button></div>
-    <div class="pv-cs">${chip('out', '계획도로 밖')}${chip('in', '계획도로 안')}${chip('sado', '사유 도로')}${chip('pub', '국공유')}${n('unk') ? chip('unk', '미확인') : ''}</div>` : ''}`;
-  el.querySelectorAll('[data-pk]').forEach(b => b.onclick = () => { PV.show[b.dataset.pk] = !PV.show[b.dataset.pk]; pvRedraw(); });
-  el.querySelectorAll('[data-pv]').forEach(b => b.onclick = () => { const a = b.dataset.pv;
-    if(a === 'clr'){ PV.ents.clear(); pvRedraw(); } else if(a === 'stop'){ PV.seq++; PV.busy = false; pvSumDraw(); pvBtnTxt(); } else if(a === 'go' && PV.busy && PV.busy.go) PV.busy.go(); });
-}
-function pvProg(t, p){ if(!PV.busy) return; PV.busy.t = t; if(p != null) PV.busy.p = p; const a = byId('pvProgT'), b = byId('pvProgB'); if(a) a.textContent = t; else pvSumDraw(); if(b && p != null) b.style.width = p + '%'; }
-function pvBtnTxt(){ const b = byId('pvBtn'); if(!b) return; b.classList.toggle('on', !!PV.busy); b.innerHTML = PV.busy ? '🟧 받는 중…' : '🟧 이 화면 사유지'; }
-const pvWait = ms => new Promise(r => setTimeout(r, ms));
-async function pvStart(){
-  if(PV.busy){ PV.seq++; PV.busy = false; pvSumDraw(); pvBtnTxt(); return; }
-  if(!cfg.key){ toast('브이월드 키가 있어야 합니다 — ⚙ 설정', 6000); return; }
-  if(map.getZoom() < CAD_MINZOOM){ toast(`${CAD_MINZOOM}레벨 이상 확대한 뒤 눌러 주세요 (한 번에 약 0.6㎢까지).`, 5000); return; }
-  const B = map.getBounds(); let bb = [B.getWest(), B.getSouth(), B.getEast(), B.getNorth()];
-  /* 많이 확대해 화면이 좁으면 둘레 300m × 300m까지 넓혀 받음 — 확대한 채로도 주변 사유지가 보이게 */
-  { const c = B.getCenter(), hx = 150 / (111320 * Math.cos(c.lat * Math.PI / 180)), hy = 150 / 110540; bb = [Math.min(bb[0], c.lng - hx), Math.min(bb[1], c.lat - hy), Math.max(bb[2], c.lng + hx), Math.max(bb[3], c.lat + hy)]; }
-  const areaM = turf.area(turf.bboxPolygon(bb)); if(areaM > 600000){ toast(`화면이 너무 넓습니다 (${fmtM2(areaM / 1e6)}㎢) — 조금 더 확대해 주세요.`, 6000); return; }
-  const seq = ++PV.seq; PV.busy = { t: '이 화면 필지 경계·도시계획도로·건물 확인 중…', p: 5 }; pvBtnTxt(); pvSumDraw();
-  const live = () => seq === PV.seq;
-  let parcels = [], roads = [], blds = [];
-  try{
-    const cells = []; for(let i = Math.floor(bb[0] / PV_CELL); i <= Math.floor(bb[2] / PV_CELL); i++) for(let j = Math.floor(bb[1] / PV_CELL); j <= Math.floor(bb[3] / PV_CELL); j++) cells.push([i * PV_CELL, j * PV_CELL, (i + 1) * PV_CELL, (j + 1) * PV_CELL]);
-    await Promise.all([
-      pool(cells, 2, async c => { const fs = await getFeatures('LP_PA_CBND_BUBUN', c, 10); addCadFeatures(fs); }),
-      (async () => { try{ addRoadFeatures(await getFeatures('LT_C_UPISUQ151', bb, 5)); }catch(e){} })(),
-      (async () => { try{ blds = (await getFeatures('LT_C_SPBD', bb, 5)).filter(f => f.geometry && /Polygon/.test(f.geometry.type)); }catch(e){ blds = []; } })()
-    ]);
-  }catch(e){ if(live()){ PV.busy = false; pvBtnTxt(); pvSumDraw(); toast('필지 경계를 못 받았습니다: ' + e.message, 6000); } return; }
-  if(!live()) return;
-  cadCache.forEach((f, p) => { if(parcels.length >= PV_MAX * 2) return; try{ const c = labelPoint(f); if(c[0] >= bb[0] && c[0] <= bb[2] && c[1] >= bb[1] && c[1] <= bb[3]) parcels.push(f); }catch(e){} });
-  if(parcels.length > PV_MAX){ PV.busy = false; pvBtnTxt(); pvSumDraw(); toast(`이 화면에 필지가 ${parcels.length}개로 많습니다 (최대 ${PV_MAX}) — 조금 더 확대해 주세요.`, 6000); return; }
-  roads = [...roadCache.values()].filter(f => bbHit(pvBbox(f), bb));
-  const todo = parcels.filter(f => !pvKnown(f.properties.pnu));
-  /* 양 먼저 보여 주고 [받기] */
-  const est = Math.max(1, Math.round(todo.length * 0.15));
-  await new Promise(res => { PV.busy.ask = true; PV.busy.go = () => { PV.busy.ask = false; res(); pvSumDraw(); }; pvProg(`이 화면 ${parcels.length}필지 · 새로 받을 ${todo.length}필지 · 약 ${todo.length ? est + '초' : '바로'}`, 10); pvSumDraw(); if(!todo.length) setTimeout(() => PV.busy && PV.busy.go && PV.busy.go(), 0); });
-  if(!live()) return;
-  let d = 0;
-  await pool(todo, 4, async f => { if(!live()) return; while(qRun && live()) await pvWait(800); if(!live()) return;
-    const p = f.properties.pnu; let cls = 'unknown';
-    try{ const res = await vworld('/ned/data/getPossessionAttr', { pnu: p, format: 'json', numOfRows: '50', pageNo: '1' }); const rows = nedField(res, 'possessions'); const order = ['private', 'corp', 'public', 'unknown'];
-      cls = rows.length ? (rows.map(x => ownerClass(x.posesnSeCodeNm || '')).sort((a, c) => order.indexOf(a) - order.indexOf(c))[0] || 'unknown') : 'unknown';
-      if(cls !== 'unknown') pvCache()[p] = [cls, pvDay()]; }catch(e){}
-    d++; if(d % 10 === 0 || d === todo.length){ pvProg(`소유구분 받는 중 ${d}/${todo.length}${qRun ? ' (필지 조회 중이라 쉬는 중)' : ''}`, 10 + Math.round(d / todo.length * 85)); if(d % 40 === 0) pvCacheSave(); } });
-  if(!live()) return; pvCacheSave();
-  /* 종류 나누기 */
-  parcels.forEach(f => { const p = f.properties.pnu, cls = pvKnown(p) || 'unknown', jm = parseJimok(f.properties.jibun || '') || '';
-    const e = { pnu: p, f, cls, jm, road: false, bld: false };
-    if(cls === 'private' || cls === 'corp'){ const fb = pvBbox(f);
-      for(const r of roads){ if(!bbHit(pvBbox(r), fb)) continue; try{ const g = turf.intersect(turf.featureCollection([f, r])); if(g && turf.area(g) >= 0.3 * turf.area(f)){ e.road = true; break; } }catch(x){} }
-      for(const b of blds){ const b2 = pvBbox(b); if(!bbHit(b2, fb)) continue; try{ if(turf.booleanPointInPolygon(turf.point(labelPoint(b)), f)){ e.bld = true; break; } }catch(x){} } }
-    e.k = pvKind(e); PV.ents.set(p, e); });
-  PV.busy = false; pvBtnTxt(); pvRedraw();
-  const L0 = parcels.map(f => PV.ents.get(f.properties.pnu)); const nP = L0.filter(e => /out|in|sado/.test(e.k)).length;
-  status(`🟧 이 화면 사유지 ${nP}곳 — 계획도로 밖 ${L0.filter(e => e.k === 'out').length} · 안 ${L0.filter(e => e.k === 'in').length} · 사유 도로 ${L0.filter(e => e.k === 'sado').length} · 건물 있음 ${L0.filter(e => e.bld && /out|in|sado/.test(e.k)).length}`);
-}
-
-/* 확대했을 때(18레벨 이상) 사유지마다 글자 꼬리표 — 화면 가득 한 필지만 보여도 사유지인지 바로 알게 */
-const pvLab = L.layerGroup().addTo(map); const PV_LT = { out: '사유 · 계획도로 밖', in: '사유 · 계획도로 안', sado: '사유 도로' };
-function pvLabels(){ pvLab.clearLayers(); if(map.getZoom() < 18 || LS.get('pvShow', '1') !== '1') return; const b = map.getBounds(); let n = 0;
-  PV.ents.forEach(e => { if(n > 120 || !PV_LT[e.k] || !PV.show[e.k]) return; let c; try{ c = labelPoint(e.f); }catch(x){ return; } if(!b.contains([c[1], c[0]])) return; n++;
-    L.marker([c[1], c[0]], { icon: L.divIcon({ className: '', html: `<div class="pv-lb pv-${e.k}">${PV_LT[e.k]}${e.bld ? ' · 🏠' : ''}</div>`, iconSize: [0, 0] }), interactive: false, keyboard: false, pane: 'pvPane' }).addTo(pvLab); }); }
-map.on('moveend zoomend', pvLabels);
-pvRedraw = (o => function(){ const out = o.apply(this, arguments); pvLabels(); return out; })(pvRedraw);
-/* 확대할수록 테두리를 굵게 */
-map.on('zoomend', () => { if(PV.ents.size) pvRedraw(); });
-{ const C = L.Control.extend({ onAdd(){ const b = L.DomUtil.create('div', 'zlock pv-btn'); b.id = 'pvBtn'; b.title = '지금 보이는 화면만 사유지를 불러와 색칠 (누를 때만 · 키 P) — 받는 중에 누르면 중지'; L.DomEvent.disableClickPropagation(b); b.onclick = () => pvStart(); return b; } });
-  new C({ position: 'topleft' }).addTo(map); setTimeout(pvBtnTxt, 0); }
-{ const g = byId('chkRoad'); const grp = g && g.closest('.grp'); if(grp){ const lab = document.createElement('label'); lab.title = '[🟧 이 화면 사유지]로 받은 색칠 보이기'; lab.innerHTML = `<input type="checkbox" id="chkPv"${LS.get('pvShow', '1') === '1' ? ' checked' : ''}> 사유지 색칠`; grp.appendChild(lab); lab.querySelector('input').onchange = e => { LS.set('pvShow', e.target.checked ? '1' : '0'); pvRedraw(); }; } }
-document.addEventListener('keydown', e => { if(e.ctrlKey || e.altKey || e.metaKey || v76InInput(e.target) || drawing || measuring || qs('dialog[open]')) return; if(e.key === 'p' || e.key === 'P' || e.key === 'ㅔ'){ e.preventDefault(); if(PV.busy && PV.busy.ask) PV.busy.go(); else pvStart(); } });
 
 try{ renderRouteHead(); }catch(e){}
-Object.assign(window.__app, { qtyPresets, qtyQuick, pvStart, pvEnts: () => [...PV.ents.values()].map(e => ({ pnu: e.pnu, k: e.k, bld: e.bld })), pvBusy: () => !!PV.busy });
+Object.assign(window.__app, { qtyPresets, qtyQuick });
 /* ===================== v79: 수요 입력 카드 — 지도에서 건물 누르고 숫자만 =====================
    ③ 수요 탭에서 지도의 필지(건물)를 누르거나 표의 줄을 누르면 작은 카드:
      🏠 주택 [n] (대장 세대로 미리 채움) · 난방 방식 칩 · 등급 자동
@@ -11443,6 +11355,138 @@ renderDemand = (o => function(){ const out = o.apply(this, arguments);
   }catch(e){}
   return out; })(renderDemand);
 Object.assign(window.__app, { v79Open, v79Init, v79Rule });
+/* ===================== v80: 🟧 도로에 걸린 사유지 (누를 때만, 그 범위만) =====================
+   목적 = 배관이 지나갈 도로에 걸린 사유지 찾기. 건물 있는 대지 등 도로와 상관없는 사유지는 기본으로 안 보임.
+   [🟧 도로 사유지] → 범위 고정(많이 확대했으면 둘레 300m까지) → 필지 경계·도시계획도로·도로명주소 도로(폭)를 한 번씩
+   → '도로에 걸린 필지'만 골라(지목 도로 / 실제 도로 면과 겹침 / 계획도로 안) 소유구분 확인 → 색칠.
+   종류: 사유 도로(지목 도로인데 사유, 빨강) · 도로 점유 사유지(지목은 도로 아닌데 실제 도로 면에 걸림, 진주황) · 계획도로 안 사유지(주황)
+         · 국공유 도로(통과 가능, 초록 선) · 미확인(회색) · 그 밖 사유지(도로와 조금만 겹침, 기본 숨김)
+   실제 도로 면 = 도로명주소 도로 중심선(LT_L_SPRD)을 도로폭/2(없으면 3m)만큼 넓힌 면 — 대략값.
+   기억: LS pvCache1 { pnu: [소유구분, 일] } 30일·최대 20000 (소유구분만). 필지 조회 중엔 쉼. */
+const PV_CELL = 0.003, PV_MAX = 500, PV_TTL = 30, PV_CAP = 20000;
+const PV = { ents: new Map(), seq: 0, busy: false, show: { sado: true, occ: true, in: true, pub: true, unk: true, etc: false }, cache: null };
+const PV_STY = { sado: { c: '#c92a2a', f: .5 }, occ: { c: '#e8590c', f: .5 }, in: { c: '#f59f00', f: .45 }, pub: { c: '#2f9e44', f: .08, w: 1.2 }, unk: { c: '#868e96', f: 0, w: 1, d: '3 3' }, etc: { c: '#e03131', f: .15, w: 1, d: '4 3' } };
+const PV_T = { sado: '사유 도로 — 지목이 도로인데 개인·법인 소유', occ: '도로 점유 사유지 — 지목은 도로가 아닌데 실제 도로 면에 걸림', in: '계획도로 안 사유지 — 시 허가 대상', pub: '국·공유 도로 — 통과 가능', unk: '소유 미확인', etc: '그 밖 사유지 — 도로와 조금만 겹침(대지·건물 등)' };
+const PV_SHORT = { sado: '사유 도로', occ: '도로 점유', in: '계획도로 안', pub: '국공유 도로', unk: '미확인', etc: '그 밖 사유지' };
+map.createPane('pvPane'); map.getPane('pvPane').style.zIndex = 380; map.getPane('pvPane').style.pointerEvents = 'none';
+const pvRenderer = L.canvas({ padding: 0.3, pane: 'pvPane' }); const pvGroup = L.layerGroup().addTo(map), pvLab = L.layerGroup().addTo(map);
+const pvDay = () => Math.floor(Date.now() / 864e5);
+function pvCache(){ if(!PV.cache){ try{ PV.cache = JSON.parse(LS.get('pvCache1', '') || '{}') || {}; }catch(e){ PV.cache = {}; } } return PV.cache; }
+function pvCacheGet(p){ const v = pvCache()[p]; return v && pvDay() - v[1] <= PV_TTL ? v[0] : null; }
+function pvCacheSave(){ try{ const c = pvCache(), ks = Object.keys(c); if(ks.length > PV_CAP) ks.sort((a, b) => c[a][1] - c[b][1]).slice(0, ks.length - PV_CAP).forEach(k => delete c[k]); LS.set('pvCache1', JSON.stringify(c)); }catch(e){} }
+function pvKnown(p){ const r = results.find(x => x.pnu === p); if(r && r.ownerClass && r.ownerClass !== 'unknown') return r.ownerClass; const k = kgOf({ pnu: p }); if(k && k.ownType) return ownerClass(k.ownType); return pvCacheGet(p); }
+const pvBbox = f => { if(!f.__bb){ try{ f.__bb = turf.bbox(f); }catch(e){ f.__bb = [0, 0, 0, 0]; } } return f.__bb; };
+const bbHit = (a, b) => !(a[2] < b[0] || a[0] > b[2] || a[3] < b[1] || a[1] > b[3]);
+const pvIsPriv = k => k === 'sado' || k === 'occ' || k === 'in' || k === 'etc';
+function pvStyle(f){ const k = f.properties.__k, s = PV_STY[k], zw = map.getZoom() >= 19 ? 1.8 : map.getZoom() >= 18 ? 1.4 : 1; return { color: s.c, weight: (s.w || 1.6) * zw, dashArray: s.d || null, fillColor: s.c, fillOpacity: s.f, opacity: .95 }; }
+function pvRedraw(){
+  pvGroup.clearLayers();
+  if(LS.get('pvShow', '1') === '1'){ const fs = [...PV.ents.values()].filter(e => e.k && PV.show[e.k]).map(e => { e.f.properties.__k = e.k; return e.f; });
+    L.geoJSON(turf.featureCollection(fs), { renderer: pvRenderer, pane: 'pvPane', interactive: false, style: pvStyle }).addTo(pvGroup); }
+  pvLabels(); pvSumDraw();
+}
+/* 19레벨 이상: 도로에 걸린 사유지마다 꼬리표 */
+function pvLabels(){ pvLab.clearLayers(); if(map.getZoom() < 19 || LS.get('pvShow', '1') !== '1') return; const b = map.getBounds(); let n = 0;
+  PV.ents.forEach(e => { if(n > 120 || !/^(sado|occ|in)$/.test(e.k) || !PV.show[e.k]) return; let c; try{ c = labelPoint(e.f); }catch(x){ return; } if(!b.contains([c[1], c[0]])) return; n++;
+    L.marker([c[1], c[0]], { icon: L.divIcon({ className: '', html: `<div class="pv-lb pv-${e.k}">${PV_SHORT[e.k]}${e.occA ? ' ' + Math.round(e.occA) + '㎡' : ''}</div>`, iconSize: [0, 0] }), interactive: false, keyboard: false, pane: 'pvPane' }).addTo(pvLab); }); }
+map.on('moveend', pvLabels); map.on('zoomend', () => { if(PV.ents.size) pvRedraw(); });
+function pvSumDraw(){
+  let el = byId('pvSum'); const L0 = [...PV.ents.values()].filter(e => e.k);
+  if(!L0.length && !PV.busy){ if(el) el.remove(); return; }
+  if(!el){ el = document.createElement('div'); el.id = 'pvSum'; byId('mapWrap').appendChild(el); L.DomEvent.disableClickPropagation(el); L.DomEvent.disableScrollPropagation(el); }
+  const n = k => L0.filter(e => e.k === k).length, key = n('sado') + n('occ') + n('in');
+  const chip = k => `<button data-pk="${k}" class="pv-c ${PV.show[k] ? 'on' : ''}" style="--pc:${PV_STY[k].c}" title="${PV_T[k]} — 눌러서 보이기/숨기기">${PV_SHORT[k]} <b>${n(k)}</b></button>`;
+  el.innerHTML = `${PV.busy ? `<div class="pv-prog"><span id="pvProgT">${esc(PV.busy.t || '')}</span><i><b id="pvProgB" style="width:${PV.busy.p || 0}%"></b></i>${PV.busy.ask ? '<button data-pv="go" class="primary">받기</button>' : ''}<button data-pv="stop">${PV.busy.ask ? '취소' : '중지'}</button></div>` : ''}
+    ${L0.length ? `<div class="pv-h"><b>도로에 걸린 사유지 ${key}</b><span style="flex:1"></span><button data-pv="clr" title="색칠 지우기">지우기</button></div>
+    <div class="pv-cs">${chip('sado')}${chip('occ')}${chip('in')}${chip('pub')}${n('unk') ? chip('unk') : ''}${n('etc') ? chip('etc') : ''}</div>` : ''}`;
+  el.querySelectorAll('[data-pk]').forEach(b => b.onclick = () => { PV.show[b.dataset.pk] = !PV.show[b.dataset.pk]; pvRedraw(); });
+  el.querySelectorAll('[data-pv]').forEach(b => b.onclick = () => { const a = b.dataset.pv;
+    if(a === 'clr'){ PV.ents.clear(); pvRedraw(); } else if(a === 'stop'){ PV.seq++; PV.busy = false; pvSumDraw(); pvBtnTxt(); } else if(a === 'go' && PV.busy && PV.busy.go) PV.busy.go(); });
+}
+function pvProg(t, p){ if(!PV.busy) return; PV.busy.t = t; if(p != null) PV.busy.p = p; const a = byId('pvProgT'), b = byId('pvProgB'); if(a) a.textContent = t; else pvSumDraw(); if(b && p != null) b.style.width = p + '%'; }
+function pvBtnTxt(){ const b = byId('pvBtn'); if(!b) return; b.classList.toggle('on', !!PV.busy); b.innerHTML = PV.busy ? '🟧 받는 중…' : '🟧 도로 사유지'; }
+const pvWait = ms => new Promise(r => setTimeout(r, ms));
+async function pvStart(){
+  if(PV.busy){ PV.seq++; PV.busy = false; pvSumDraw(); pvBtnTxt(); return; }
+  if(!cfg.key){ toast('브이월드 키가 있어야 합니다 — ⚙ 설정', 6000); return; }
+  if(map.getZoom() < CAD_MINZOOM){ toast(`${CAD_MINZOOM}레벨 이상 확대한 뒤 눌러 주세요 (한 번에 약 0.6㎢까지).`, 5000); return; }
+  const B = map.getBounds(); let bb = [B.getWest(), B.getSouth(), B.getEast(), B.getNorth()];
+  { const c = B.getCenter(), hx = 150 / (111320 * Math.cos(c.lat * Math.PI / 180)), hy = 150 / 110540; bb = [Math.min(bb[0], c.lng - hx), Math.min(bb[1], c.lat - hy), Math.max(bb[2], c.lng + hx), Math.max(bb[3], c.lat + hy)]; }
+  const areaM = turf.area(turf.bboxPolygon(bb)); if(areaM > 600000){ toast(`화면이 너무 넓습니다 (${fmtM2(areaM / 1e6)}㎢) — 조금 더 확대해 주세요.`, 6000); return; }
+  const seq = ++PV.seq, live = () => seq === PV.seq; PV.busy = { t: '필지 경계·도시계획도로·도로 확인 중…', p: 5 }; pvBtnTxt(); pvSumDraw();
+  let sprd = [];
+  try{
+    const cells = []; for(let i = Math.floor(bb[0] / PV_CELL); i <= Math.floor(bb[2] / PV_CELL); i++) for(let j = Math.floor(bb[1] / PV_CELL); j <= Math.floor(bb[3] / PV_CELL); j++) cells.push([i * PV_CELL, j * PV_CELL, (i + 1) * PV_CELL, (j + 1) * PV_CELL]);
+    await Promise.all([
+      pool(cells, 2, async c => addCadFeatures(await getFeatures('LP_PA_CBND_BUBUN', c, 10))),
+      (async () => { try{ addRoadFeatures(await getFeatures('LT_C_UPISUQ151', bb, 5)); }catch(e){} })(),
+      (async () => { try{ sprd = await getFeatures('LT_L_SPRD', bb, 5); }catch(e){ sprd = []; } })()
+    ]);
+  }catch(e){ if(live()){ PV.busy = false; pvBtnTxt(); pvSumDraw(); toast('필지 경계를 못 받았습니다: ' + e.message, 6000); } return; }
+  if(!live()) return;
+  /* 실제 도로 면(대략) */
+  const surf = []; sprd.forEach(f => { try{ const w = attrWidth(f.properties) || 6; const g = turf.buffer(f, Math.max(1.5, w / 2), { units: 'meters', steps: 4 }); if(g){ g.__w = w; surf.push(g); } }catch(e){} });
+  const plan = [...roadCache.values()].filter(f => bbHit(pvBbox(f), bb));
+  const parcels = []; cadCache.forEach(f => { try{ const c = labelPoint(f); if(c[0] >= bb[0] && c[0] <= bb[2] && c[1] >= bb[1] && c[1] <= bb[3]) parcels.push(f); }catch(e){} });
+  const ovA = (f, list) => { const fb = pvBbox(f); let a = 0; for(const r of list){ if(!bbHit(pvBbox(r), fb)) continue; try{ const g = turf.intersect(turf.featureCollection([f, r])); if(g) a += turf.area(g); }catch(x){} } return a; };
+  const cand = [];
+  parcels.forEach(f => { const jm = parseJimok(f.properties.jibun || '') || '', jmRoad = /^도/.test(jm), A = turf.area(f) || 1;
+    const occA = jmRoad ? 0 : Math.min(A, ovA(f, surf)), planA = Math.min(A, ovA(f, plan));
+    const occ = !jmRoad && occA >= Math.max(5, 0.1 * A), pin = planA >= 0.3 * A, touch = occA >= 1 || planA >= 1;
+    if(jmRoad || occ || pin || touch) cand.push({ f, p: f.properties.pnu, jm, jmRoad, occ, occA: occ ? occA : 0, pin, touch: !(jmRoad || occ || pin) }); });
+  const todo = cand.filter(x => !pvKnown(x.p));
+  await new Promise(res => { PV.busy.ask = true; PV.busy.go = () => { PV.busy.ask = false; res(); pvSumDraw(); };
+    pvProg(`도로에 걸린 필지 ${cand.length} / 범위 안 ${parcels.length} · 새로 확인 ${todo.length} · 약 ${todo.length ? Math.max(1, Math.round(todo.length * 0.15)) + '초' : '바로'}`, 10); pvSumDraw();
+    if(!todo.length) setTimeout(() => PV.busy && PV.busy.go && PV.busy.go(), 0); });
+  if(!live()) return;
+  if(todo.length > PV_MAX){ todo.length = PV_MAX; toast(`필지가 많아 앞 ${PV_MAX}개만 확인합니다 — 더 보려면 확대해서 다시.`, 5000); }
+  let d = 0;
+  await pool(todo, 4, async x => { if(!live()) return; while(qRun && live()) await pvWait(800); if(!live()) return;
+    try{ const res = await vworld('/ned/data/getPossessionAttr', { pnu: x.p, format: 'json', numOfRows: '50', pageNo: '1' }); const rows = nedField(res, 'possessions'); const order = ['private', 'corp', 'public', 'unknown'];
+      const cls = rows.length ? (rows.map(y => ownerClass(y.posesnSeCodeNm || '')).sort((a, c) => order.indexOf(a) - order.indexOf(c))[0] || 'unknown') : 'unknown'; if(cls !== 'unknown') pvCache()[x.p] = [cls, pvDay()]; }catch(e){}
+    d++; if(d % 10 === 0 || d === todo.length){ pvProg(`소유구분 확인 중 ${d}/${todo.length}${qRun ? ' (필지 조회 중이라 쉬는 중)' : ''}`, 10 + Math.round(d / todo.length * 85)); if(d % 40 === 0) pvCacheSave(); } });
+  if(!live()) return; pvCacheSave();
+  cand.forEach(x => { const cls = pvKnown(x.p) || 'unknown', priv = cls === 'private' || cls === 'corp';
+    const k = cls === 'unknown' ? 'unk' : !priv ? 'pub' : x.jmRoad ? 'sado' : x.occ ? 'occ' : x.pin ? 'in' : 'etc';
+    PV.ents.set(x.p, { pnu: x.p, f: x.f, cls, jm: x.jm, k, occA: x.occA }); });
+  PV.busy = false; pvBtnTxt(); pvRedraw();
+  const n = k => cand.filter(x => (PV.ents.get(x.p) || {}).k === k).length;
+  status(`🟧 도로에 걸린 사유지 ${n('sado') + n('occ') + n('in')}곳 — 사유 도로 ${n('sado')} · 도로 점유 ${n('occ')} · 계획도로 안 ${n('in')}${sprd.length ? '' : ' (도로명주소 도로 자료 없음 — 도로 점유는 못 찾음)'}`);
+}
+{ const C = L.Control.extend({ onAdd(){ const b = L.DomUtil.create('div', 'zlock pv-btn'); b.id = 'pvBtn'; b.title = '지금 화면에서 배관이 지나갈 도로에 걸린 사유지만 불러와 색칠 (누를 때만 · 키 P) — 받는 중에 누르면 중지'; L.DomEvent.disableClickPropagation(b); b.onclick = () => pvStart(); return b; } });
+  new C({ position: 'topleft' }).addTo(map); setTimeout(pvBtnTxt, 0); }
+{ const g = byId('chkRoad'); const grp = g && g.closest('.grp'); if(grp){ const lab = document.createElement('label'); lab.title = '[🟧 도로 사유지]로 받은 색칠 보이기'; lab.innerHTML = `<input type="checkbox" id="chkPv"${LS.get('pvShow', '1') === '1' ? ' checked' : ''}> 도로 사유지`; grp.appendChild(lab); lab.querySelector('input').onchange = e => { LS.set('pvShow', e.target.checked ? '1' : '0'); pvRedraw(); }; } }
+document.addEventListener('keydown', e => { if(e.ctrlKey || e.altKey || e.metaKey || v76InInput(e.target) || drawing || measuring || qs('dialog[open]')) return; if(e.key === 'p' || e.key === 'P' || e.key === 'ㅔ'){ e.preventDefault(); if(PV.busy && PV.busy.ask) PV.busy.go(); else pvStart(); } });
+Object.assign(window.__app, { pvStart, pvEnts: () => [...PV.ents.values()].map(e => ({ pnu: e.pnu, k: e.k })), pvBusy: () => !!PV.busy });
+/* ===================== v80: 노선 머리 접기(필지 표가 위로) · ④ = 선 안의 정보 =====================
+   - ② 필지 표가 노선 머리 아래로 밀려 보기 힘들던 것: 노선 머리를 기본 '접힘'(LS rhCompact2, 기본 1)
+     접힘 = 한 줄 요약(노선 · 투자 판단 · 연장 · 필지 수 · K) + 투자 요소 한 줄 + 버튼 한 줄. [▾ 자세히]로 투자 판단 문장·확인할 곳 칩까지.
+     목록은 그대로 옆 칸(지도와 같이 보며 누르기) — 필지 상세만 새 창. 목록도 ↗ 새 창으로 뺄 수 있음.
+   - ④ 투자 기초자료 = 선(공급관·분기·인입관) 안의 정보: '선이 지나는 필지' 표(판정·통과 m) 추가, 엑셀 시트도 */
+const rhCompact = () => LS.get('rhCompact2', '1') === '1';
+function v80Head(){
+  const el = byId('routeHead'); if(!el) return; el.classList.toggle('rh-compact', rhCompact());
+  const top = el.querySelector('.rh-top'); if(!top || top.querySelector('.rh-sum')) return;
+  const rv = results.length && isLine() ? routeVerdict() : null, it = activeRoute();
+  const s = document.createElement('span'); s.className = 'rh-sum';
+  s.innerHTML = `${rv ? `<span class="rh-pill ${rv.k}" title="${esc(rv.t)}">${VD[rv.k] ? VD[rv.k].i + ' ' : ''}${esc(rv.short)}</span>` : ''}<span class="small rh-meta">${isLine() && pts.length >= 2 ? '공급관 ' + fmtLen(lenSplit().supply) : ''}${results.length ? ` · 필지 ${results.length}` : ''}</span>`;
+  const nm = top.querySelector('.rh-step') || top.querySelector('.rh-name'); if(nm) nm.after(s); else top.prepend(s);
+  if(it || hasTarget()){ const b = document.createElement('button'); b.className = 'rh-tg'; b.textContent = rhCompact() ? '▾ 자세히' : '▴ 접기'; b.title = rhCompact() ? '투자 판단 문장 · 확인할 곳 · 연장 자세히 보기' : '노선 머리를 한 줄로 접어 필지 표를 위로'; b.onclick = () => { LS.set('rhCompact2', rhCompact() ? '0' : '1'); renderRouteHead(); }; top.appendChild(b); }
+  const pill = s.querySelector('.rh-pill'); if(pill) pill.onclick = () => { LS.set('rhCompact2', '0'); renderRouteHead(); };
+}
+renderRouteHead = (o => function(){ const out = o.apply(this, arguments); try{ v80Head(); }catch(e){} return out; })(renderRouteHead);
+renderInv = (o => function(){ const out = o.apply(this, arguments);
+  try{ const el = byId('invPane'); const R = invPassRows(); if(!el || !el.querySelector('.xp-inv') || !R.length) return out;
+    const priv = R.filter(r => { const v = vdOf(r); return v && v.k !== 'ok'; });
+    const box = document.createElement('div');
+    box.innerHTML = `<div class="xp-sub">선이 지나는 필지 <span class="small">${R.length}필지 · 그중 확인할 곳(시 허가·불가·보류) ${priv.length} — 누르면 그 필지로</span></div>
+      <table class="xp-t xp-pass"><thead><tr><th>#</th><th>지번</th><th>소유</th><th class="n">통과</th><th>판정</th></tr></thead><tbody>${R.map(r => { const v = vdOf(r); return `<tr data-pnu="${r.pnu}" class="${v && v.k !== 'ok' ? 'hot' : ''}"><td class="small">${r.no}</td><td><b>${esc(jibunNo(r.jibun))}</b> <span class="small">${esc(jimokName(r))}</span></td><td class="small">${esc(ownerText(r) || '')}</td><td class="n">${(r.cross || 0).toFixed(1)}m</td><td>${v ? `<span class="vd ${v.k}" title="${esc((v.why || []).join(' / '))}">${VD[v.k].i} ${VD_SHORT[v.k]}</span>` : ''}</td></tr>`; }).join('')}</tbody></table>`;
+    const tbl = el.querySelector('.xp-inv'); tbl.after(box);
+    box.querySelectorAll('tr[data-pnu]').forEach(tr => tr.onclick = () => { const r = results.find(x => x.pnu === tr.dataset.pnu); if(r) select(r, true); });
+    const h = el.querySelector('.xp-h .small'); if(h) h.textContent = `${activeRoute() ? activeRoute().name : ''} — 선(공급관·분기·인입관) 안의 정보 · 투자비 산정 기초 수량 (단가·금액 없음)`;
+  }catch(e){ log('v80 ④: ' + e.message); }
+  return out; })(renderInv);
+try{ renderRouteHead(); }catch(e){}
 })();
 </script>
 </body>
