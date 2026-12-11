@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>노선 필지 조회기 v88</title>
+<title>노선 필지 조회기 v90</title>
 <meta http-equiv="Cache-Control" content="no-cache">
 <style>/* required styles */
 
@@ -793,6 +793,22 @@ body.ppt-pick #map{cursor:crosshair}
 .df-box .df-tip,.df-box .df-x0{margin-top:3px;color:#495057} .df-box .df-warn{margin-top:3px;color:#e8590c} .df-box .df-add{margin-top:5px;color:#495057}
 .dq-q.v86 tr.pot td{background:#f8f5ff} .dq-q .q-pot.on{background:#e5dbff;color:#5f3dc4} .dq-q .q-src{color:#e8590c;margin-top:1px} .dq-q .q-src.bad{color:#c92a2a}
 .dq-q .q-src .xs{font-size:10.5px;padding:0 4px}
+/* v89: ③ 필지 줄 보기/수정 */
+.dq-q.v86 .q-vl{white-space:nowrap;font-size:12.5px;line-height:1.5} .dq-q.v86 .q-vl b{color:#1864ab} .dq-q.v86 .q-vl.gh{color:#868e96} .dq-q.v86 .q-vl.gh b{color:#868e96}
+.dq-q.v86 .q-ls{cursor:default} .dq-q.v86 tr:not(.edit) .q-ls:hover{background:#f1f3f5}
+.dq-q.v86 tr.edit td{background:#fff9db} .dq-q.v86 .q-edb{display:flex;gap:4px;align-items:center;margin-top:3px}
+.dq-q .q-ed{color:#1864ab} .dq-q .q-ok{color:#2b8a3e}
+/* v89: 지도 위 투자 요소·할증 막대 · ④ 요약 */
+#v89Bar{position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:800;display:flex;flex-wrap:wrap;gap:4px;align-items:center;max-width:calc(100% - 140px);background:rgba(255,255,255,.96);border:1px solid #ced4da;border-radius:8px;padding:4px 8px;box-shadow:0 2px 8px rgba(0,0,0,.18);font-size:12px}
+#v89Bar .vb-l{font-weight:700;color:#495057;margin-right:2px} #v89Bar .vb-sep{width:1px;height:18px;background:#ced4da;margin:0 4px}
+#v89Bar button{font-size:12px;padding:2px 7px} #v89Bar .vb-s.on{background:#fff4e6;border-color:#f76707;font-weight:700}
+.iv-all .iv-sec{margin:6px 0 10px;padding:6px 8px;border:1px solid #e9ecef;border-radius:8px;background:#fff} .iv-all .iv-h{display:flex;align-items:center;margin-bottom:4px;font-size:13px}
+.iv-all .iv-kv th{width:150px;text-align:left;font-weight:500;color:#495057} .iv-all .iv-hot,.iv-all .iv-sur{margin-top:4px;font-size:12px} .iv-all .iv-hot tr[data-pnu]{cursor:pointer}
+.iv-all tr.tot td{border-top:2px solid #dee2e6;font-weight:600} .dq-cache{margin:2px 0;color:#495057;background:#f1f3f5;border-radius:4px;padding:2px 6px}
+.dq-q.v86 td.q-act{width:150px} .dq-q.v86 .q-actw{display:flex;flex-wrap:wrap;gap:2px;justify-content:flex-end} .dq-q.v86 .q-actw .xs{padding:1px 5px}
+/* v90 */
+.q-apt{margin-top:2px;color:#1864ab} .q-apt .q-fa,.q-fa{color:#495057;font-size:11px;line-height:1.35;white-space:normal} .ge-apt{margin-top:3px;padding:3px 6px;background:#e7f5ff;border-radius:4px}
+.dq-info td{vertical-align:top}
 </style>
 <style>
 :root{
@@ -1562,7 +1578,7 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
 <div id="app">
 <header>
   <div class="hrow">
-    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v88</small></h1>
+    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v90</small></h1>
     <div class="grp">
       <span class="srch-wrap"><input id="search" type="text" placeholder="지번·주소·장소 검색 (예: 하계리 17-29, 17-29)" autocomplete="off"><div id="sugg"></div></span>
       <button id="btnSearch">검색</button><button id="btnJbList" title="지번 여러 개를 붙여 넣어 한꺼번에 조회 (엑셀에서 복사해 붙여넣기 가능)">📋 여러 지번</button>
@@ -3676,7 +3692,7 @@ let kgExtPause = 0;
 /* v56: 확장으로 KGEOP 읽기 요청 하나 (브이월드가 안 될 때 지번 검색 등) */
 const kgxWait = new Map(); let kgxN = 0;
 function kgxAsk(kind, extra, ms = 30000){ return new Promise(res => { if(!kgExt){ res({ err: '확장 연결 안 됨' }); return; } const id = 'x' + (++kgxN); const t = setTimeout(() => { kgxWait.delete(id); res({ err: '응답 시간 초과' }); }, ms); kgxWait.set(id, v => { clearTimeout(t); res(v); }); kgExtPost(Object.assign({ kind, id }, extra || {})); }); }
-window.addEventListener('message', e => { if(e.source !== window) return; const m = e.data || {}; if((m.kind === 'kgx-call-res' || m.kind === 'kgx-discover-res' || m.kind === 'kgx-res') && kgxWait.has(m.id)){ const f = kgxWait.get(m.id); kgxWait.delete(m.id); f(m); } });
+window.addEventListener('message', e => { if(e.source !== window) return; const m = e.data || {}; if((m.kind === 'kgx-call-res' || m.kind === 'kgx-discover-res' || m.kind === 'kgx-rec-res' || m.kind === 'kgx-res') && kgxWait.has(m.id)){ const f = kgxWait.get(m.id); kgxWait.delete(m.id); f(m); } });
 function kgCall(path, params){ return kgxAsk('kgx-call', { path, params }); }
 /* KGEOP 좌표·도형 → 위경도 (좌표계를 모를 때 한국 범위에 들어오는 것을 고름) */
 function kgToLL(x, y){ x = Number(x); y = Number(y); if(!isFinite(x) || !isFinite(y)) return null; if(inKorea([x, y])) return [x, y]; if(inKorea([y, x])) return [y, x];
@@ -4383,7 +4399,7 @@ function openKgPanel(){
       <div class="kg-link" style="border-color:${kgExt ? '#8ce99a' : '#d0ebff'}">
         <b>${kgExt ? (kgLink ? '🧩 크롬 확장 연결됨' : '🧩 크롬 확장 — KGEOP 로그인 필요') : '🧩 크롬 확장 (가장 편함) — 설치 안 됨'}</b>
         <span class="small">${kgExt ? `확장 v${esc(kgExt.v || '')} · KGEOP 탭 ${kgExt.kgTab ? '열려 있음' : '없음(필요할 때 뒤에서 엶)'} — 따로 할 일 없음.` : '확장 프로그램을 한 번 설치하면 콘솔·북마크 없이 알아서 가져옵니다. 설치 방법은 확장 폴더의 README.txt 참고.'}</span>
-        ${kgExt ? '<div class="kg-row small" style="margin-top:4px"><button data-kg="extopen">KGEOP 탭 보기 (로그인 확인)</button><button data-kg="test" class="primary" title="확장 → KGEOP 탭 → 주소 검색·필지 정보가 실제로 되는지 한 필지로 시험">🧪 연결 시험</button><button data-kg="disc" title="KGEOP 탭이 지금까지 부른 요청 주소(경로·인자 이름만)를 모아 복사 — 브이월드 없이 지도에서 필지를 찾는 기능을 만들 때 씀">🔎 KGEOP 요청 주소 모으기</button></div>' : ''}
+        ${kgExt ? '<div class="kg-row small" style="margin-top:4px"><button data-kg="extopen">KGEOP 탭 보기 (로그인 확인)</button><button data-kg="test" class="primary" title="확장 → KGEOP 탭 → 주소 검색·필지 정보가 실제로 되는지 한 필지로 시험">🧪 연결 시험</button><button data-kg="disc" title="KGEOP 탭이 지금까지 부른 요청 주소(경로·인자 이름만)를 모아 복사 — 브이월드 없이 지도에서 필지를 찾는 기능을 만들 때 씀">🔎 KGEOP 요청 주소 모으기</button><button data-kg="recon" title="이 버튼을 누른 뒤 KGEOP 탭에서 필지 → 건물 탭 → 상세보기(기본정보·층별현황)를 눌러 보면, KGEOP 화면이 받은 응답의 칸 이름·숫자를 기록 (소유자·주소·연락처 칸은 뺌)">⏺ KGEOP 화면 기록 시작</button><button data-kg="recget" title="기록한 내용을 글로 복사 — 채팅에 붙여 주면 그 칸을 그대로 읽게 맞춤">📋 기록 복사</button></div>' : ''}
       </div>
       <div class="kg-link"${kgExt ? ' style="display:none"' : ''}>
         <b>${kgLink ? '✅ 연결됨' : '⚪ 북마크 연결'}</b> <span class="small">한 번 연결해 두면 필지를 조회하거나 누를 때 KGEOP 정보를 알아서 가져옵니다.</span>
@@ -4432,6 +4448,8 @@ function openKgPanel(){
     { const dc = q('disc'); if(dc) dc.onclick = async () => { msg('KGEOP 탭에서 모으는 중…'); const r = await kgxAsk('kgx-discover', {}); if(r.err){ msg(r.err); return; }
       const t = (r.list || []).map(o => `${o.host}${o.path}  (${o.type}, ${o.n}회)  인자: ${o.keys.join(', ')}${o.layers.length ? '  ' + o.layers.join(' ') : ''}`).join('\n');
       const ok = await copyText(`KGEOP 요청 주소 ${r.list.length}개 — ${r.url}\n` + t); msg(ok ? `요청 주소 ${r.list.length}개를 복사했습니다 (값은 빼고 경로·인자 이름만). 채팅에 붙여 보내 주세요.` : '복사하지 못했습니다.'); }; }
+    { const ro = q('recon'); if(ro) ro.onclick = async () => { const r = await kgxAsk('kgx-rec', { op: 'start' }); if(r.err){ msg(r.err === 'unknown' ? '확장이 예전 버전입니다 — 1.1.4로 바꿔 주세요.' : r.err); return; } msg('⏺ 기록 중 — KGEOP 탭에서 필지를 누르고 건물 탭 → 상세보기 → 기본정보·층별현황을 차례로 열어 본 뒤, 여기서 [📋 기록 복사].'); try{ kgExtPost({ kind: 'kgx-open' }); }catch(e){} }; }
+    { const rg = q('recget'); if(rg) rg.onclick = async () => { const r = await kgxAsk('kgx-rec', { op: 'get' }); if(r.err){ msg(r.err === 'unknown' ? '확장이 예전 버전입니다 — 1.1.4로 바꿔 주세요.' : r.err); return; } const t = v90RecText(r); if(!t){ msg('아직 기록된 응답이 없습니다 — [⏺ 기록 시작]을 누른 뒤 KGEOP 탭에서 상세보기를 열어 주세요.'); return; } const ok = await copyText(t); msg(ok ? `KGEOP 화면 응답 ${r.list.length}건을 복사했습니다 (소유자·주소·연락처 칸은 뺌). 채팅에 붙여 보내 주세요.` : '복사하지 못했습니다.'); }; }
     q('relaycopy').onclick = async () => { const ok = await copyText(kgRelayScript()); msg(ok ? '연결 스크립트를 복사했습니다 — [KGEOP 열고 연결]로 연 KGEOP 탭의 Console에 붙여넣고 Enter.' : '복사하지 못했습니다.'); };
     q('req').onchange = e => { LS.set('kgReq', e.target.checked ? '1' : '0'); vdV++; renderTable(); };
     q('extra').onchange = e => { LS.set('kgExtra', e.target.value); draw(); };
@@ -7477,7 +7495,7 @@ async function showSingleParcel(ll){
 let edgeHintT = 0;
 map.on('click', e => {
   if(edgeEdit && !drawing && !measuring && Date.now() - edgeHintT > 4000){ edgeHintT = Date.now(); toast('✋ 가장자리 편집 중이라 필지가 눌리지 않습니다.', 6000, { label: '가장자리 편집 끄기', fn: () => { toggleEdgeEdit(false); if(edOpen) renderEditor(); } }); }
-  if(qtyDraw || recPick || drawing || brDraw || measuring || fm || edgeEdit || Date.now() - measureClickT < 600 || Date.now() - dqLastT < 500) return;
+  if(window.__surDraw || qtyDraw || recPick || drawing || brDraw || measuring || fm || edgeEdit || Date.now() - measureClickT < 600 || Date.now() - dqLastT < 500) return;
   if(e.originalEvent && e.originalEvent.target && e.originalEvent.target.closest && e.originalEvent.target.closest('.leaflet-marker-icon, .leaflet-popup, #review, #stepPanel, #ctxMenu')) return;
   showSingleParcel(e.latlng);
 });
@@ -11155,7 +11173,7 @@ function repDemHtml(it){ const c = it && it.id === activeId ? demCalc(it) : null
    지도: 범례 한 줄로 접기, 부대공사 요소는 점선 + 네모 이름표로 다른 표시와 구분
    자주 하는 일: 노선 이름 눌러 빠른 전환([ ] 키), R = 고른 필지 로드뷰, KGEOP 받은 수 표시 + 한 번에 받기
    ※ 저장된 값은 사용자가 입력·조작할 때만 바꿈 (불러올 때 건드리지 않음) */
-const V76 = { auto: new Set(), quiet: false, demSig: '' };
+const V76 = { auto: new Set(), quiet: false, demSig: '', edit: new Set(), draft: {} };
 const v76InInput = t => !!(t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable));
 const v76Prov = () => LS.get('rvProv', 'kakao') === 'naver' ? 'naver' : 'kakao';
 
@@ -11212,7 +11230,11 @@ const V86_SL = { '주택용(취사+개별난방)': '주택 취사+난방', '주�
 function pnuEnts(pnu){ const p = pnu + '|'; return Object.entries(gasEnt).filter(([k]) => k.startsWith(p)); }
 function pnuHasHh(pnu){ return pnuEnts(pnu).some(([, e]) => e.lv !== 'x' && gasLines(e).some(L1 => (Number(L1.hh) || 0) > 0)); }
 function v86Saved(r){ const out = []; pnuEnts(r.pnu).forEach(([, e]) => { if(!e || e.lv === 'x') return; gasLines(e).forEach(L1 => { if(L1 && (Number(L1.hh) || 0) > 0) out.push({ sup: L1.sup || '', gr: grNorm(L1.gr) || '', hh: Number(L1.hh) }); }); }); return out; }
-function v86Ghost(r, v){ v = v || v79Init(r); const g = [];
+/* v89: 흐린 제안은 늘 '대장 기준'(이미 넣은 값과 상관없이) */
+function v86Ghost(r){ const j = gasJudge(r), fr = j.fr, bizFl = fr.filter(x => /일반용|업무/.test(x.sup || '') && x.lv !== 'lo');
+  let resSup = (fr.find(x => /^주택용/.test(x.sup || '')) || {}).sup || V79_RES[0][0]; if(!V79_RES.some(z => z[0] === resSup)) resSup = V79_RES[0][0];
+  const biz = new Set(bizFl.map(x => x.bi + '|' + x.rank)).size; let ar = bizFl.reduce((a2, x) => a2 + (Number(x.ar) || 0), 0); if(biz && !ar){ try{ ar = v81KgArea(r); }catch(e){} }
+  const v = { res: j.units || 0, biz, resSup, resGr: v79Rule().res[resSup] || '2.5등급', bizGr: v79BizGr(biz ? ar / biz : ar) }; const g = [];
   if(v.res > 0) g.push({ sup: v.resSup, gr: v.resGr, ph: v.res }); if(v.biz > 0) g.push({ sup: V79_BIZ, gr: v.bizGr, ph: v.biz });
   if(!g.length) g.push({ sup: v.resSup, gr: v.resGr, ph: 0 }); return g; }
 function v86AutoGr(r, sup){ const v = v79Init(r); if(/^주택용/.test(sup)) return grNorm(v79Rule().res[sup] || gasGrLast[sup] || '2.5등급'); if(/^일반용|업무/.test(sup)) return v79BizGr(v.unit || v.bizAr); return grNorm(gasGrLast[sup] || '2.5등급'); }
@@ -11227,11 +11249,14 @@ function v76QuickHtml(it){
     const j = gasJudge(r), v = v79Init(r), off = !!d.x[r.pnu], pot = !!(d.pot && d.pot[r.pnu]), sv = v86Saved(r), ls = sv.length ? sv : v86Ghost(r, v), src = v88SrcInfo(r);
     const reg = j.units ? `${j.hh ? j.hh + '세대' : j.fm ? j.fm + '가구' : '1가구'}` : '';
     const regTxt = [(j.fr.map(x => x.short).filter((x2, i2, a2) => x2 && a2.indexOf(x2) === i2).slice(0, 3).join('·')), reg ? `<b>${reg}</b>` : '', v.bizAr ? `영업 ${Math.round(v.bizAr)}㎡` : ''].filter(Boolean).join(' · ');
-    return `<tr data-pnu="${r.pnu}" class="${off ? 'off' : ''}${pot ? ' pot' : ''}${sv.length ? ' in' : ''}"><td class="small">${r.no || ''}</td>
+    const ed = V76.edit && V76.edit.has(r.pnu);
+    return `<tr data-pnu="${r.pnu}" class="${off ? 'off' : ''}${pot ? ' pot' : ''}${sv.length ? ' in' : ''}${ed ? ' edit' : ''}"><td class="small">${r.no || ''}</td>
       <td class="q-pc"><button class="q-jb" data-jb="${r.pnu}" title="필지 창 열기 (건물·토지 정보)">${esc(jibunNo(r.jibun))}</button> <span class="small">${esc(jimokName(r))}</span>${v.multi ? ' <span title="층마다 나눠 넣은 값이 있음 — 여기서 고치면 한 층에 모아 저장 · 층별로 두려면 [층별]에서" style="color:#e67700">⚠</span>' : ''}<div class="small q-reg" title="${esc(j.fr.map(x => x.use || x.short).filter(Boolean).join(' / '))}">${regTxt}</div>${src.html}</td>
-      <td class="q-ls">${ls.map(v86LineHtml).join('')}<button class="xs q-add" title="줄 더하기 (예: 주택 + 영업)">＋ 줄</button></td>
+      <td class="q-ls">${ed ? (V76.draft[r.pnu] || (sv.length ? sv : ls)).map(v86LineHtml).join('') + `<div class="q-edb"><button class="xs q-add" title="줄 더하기 (예: 주택 + 영업)">＋ 줄</button><span style="flex:1"></span><button class="xs primary" data-done="${r.pnu}" title="저장하고 반영 (마지막 칸에서 Enter)">✔ 완료</button><button class="xs" data-cancel="${r.pnu}" title="고친 것 버리기 (Esc)">취소</button></div>`
+        : sv.length ? sv.map(L1 => `<div class="q-vl"><span>${esc(V86_SL[L1.sup] || L1.sup || '용도?')}</span> <span class="small">${esc(L1.gr || '등급?')}</span> <b>× ${L1.hh}</b></div>`).join('')
+        : `<div class="q-gh">${ls.filter(L1 => L1.ph > 0).map(L1 => `<div class="q-vl gh"><span>${esc(V86_SL[L1.sup] || L1.sup)}</span> <span class="small">${esc(L1.gr)}</span> <b>× ${L1.ph}</b></div>`).join('') || '<span class="small">대장 제안 없음</span>'}</div>`}</td>
       <td class="n q-gs">${v86GrSum(sv)}</td>
-      <td style="white-space:nowrap"><button class="xs" data-flr="${r.pnu}" title="층마다 용도·등급·세대 나눠 입력">층별</button><button class="xs q-pot${pot ? ' on' : ''}" data-pot="${r.pnu}" title="${pot ? '잠재수요 → 실수요로' : '잠재수요로 (앞으로 연결 예상 — 수요가 단가 결정에만 넣고 부과·인입관 수에서 뺌)'}">${pot ? '◌ 잠재' : '잠재'}</button><button class="xs q-x${off ? ' on' : ''}" data-off="${r.pnu}" title="${off ? '다시 수요로' : '수요에서 빼기'}">${off ? '↺ 되돌리기' : '⊘ 제외'}</button></td></tr>`; }).join('')}</tbody></table>`;
+      <td class="q-act"><div class="q-actw">${ed ? '' : `<button class="xs q-ed" data-edit="${r.pnu}" title="이 필지 용도·등급·세대수 고치기 (줄을 두 번 눌러도 됨)">✏ 수정</button>${!sv.length && ls.some(L1 => L1.ph > 0) ? `<button class="xs q-ok" data-acc="${r.pnu}" title="흐린 대장 제안 그대로 저장">✓ 제안</button>` : ''}`}<button class="xs" data-flr="${r.pnu}" title="층마다 용도·등급·세대 나눠 입력">층별</button><button class="xs q-pot${pot ? ' on' : ''}" data-pot="${r.pnu}" title="${pot ? '잠재수요 → 실수요로' : '잠재수요로 (앞으로 연결 예상 — 수요가 단가 결정에만 넣고 부과·인입관 수에서 뺌)'}">${pot ? '◌ 잠재' : '잠재'}</button><button class="xs q-x${off ? ' on' : ''}" data-off="${r.pnu}" title="${off ? '다시 수요로' : '수요에서 빼기'}">${off ? '↺ 되돌리기' : '⊘ 제외'}</button></div></td></tr>`; }).join('')}</tbody></table>`;
 }
 function v86GrSum(ls){ const g = (ls || []).reduce((a, L1) => a + (parseFloat(L1.gr) || 0) * (Number(L1.hh) || 0), 0); return g ? `<b>${Math.round(g * 10) / 10}</b>` : '<span class="small" style="color:#adb5bd">-</span>'; }
 /* 필지 한 곳의 줄들을 한 층(주택 층 우선)에 모아 저장 — 다른 층의 세대수는 비움 */
@@ -11256,7 +11281,7 @@ renderDemand = (o => function(){
     const d = demOf(it), cur = d.near || nearRangeM();
     const act = el.querySelector('.xp-act');
     if(act){ const nb = act.querySelector('[data-a=near]'); if(nb) nb.outerHTML = `<span class="q-near">🏘 주변 건물 불러오기 양옆 ${[5, 10, 20, 30].map(v => `<button data-qn="${v}" class="${v === cur ? 'on' : ''}">${v}m</button>`).join('')}<input data-qm type="number" min="1" max="150" step="1" value="${[5, 10, 20, 30].includes(cur) ? '' : cur}" placeholder="직접" title="양옆 몇 m — 숫자 넣고 Enter (1~150)">m<button data-qgo>불러오기</button></span>`;
-      const ob = act.querySelector('[data-a=open]'); if(ob) ob.textContent = '✏ 층별 입력 창'; }
+      const ob = act.querySelector('[data-a=open]'); if(ob){ ob.textContent = '✏ 층별 입력 창'; ob.onclick = () => { V76.forceDq = true; if(dqOpt) dqOpt.quiet = 0; try{ openDq(); renderDq(); }finally{ V76.forceDq = false; } }; } }
     if(v76DqReady()){
       const tbl = el.querySelector('.xp-rows'), hid = tbl && tbl.nextElementSibling && /숨김/.test(tbl.nextElementSibling.textContent) ? tbl.nextElementSibling : null;
       const box = document.createElement('div'); box.innerHTML = `<div class="small q-help">필지마다 <b>용도 · 등급 · 세대수</b> — 세대수를 넣어야 저장(흐린 줄 = 대장 제안) · <b>Enter</b> 아래 칸 · <b>Ctrl+Enter</b> 흐린 값 넣기 · 용도를 바꾸면 등급 자동 · <b>＋ 줄</b>로 주택+영업 · 지번 = 필지 창</div>` + v76QuickHtml(it);
@@ -11272,34 +11297,43 @@ renderDemand = (o => function(){
     el.querySelectorAll('[data-flr]').forEach(b => b.onclick = () => v76OpenFlr(b.dataset.flr));
     el.querySelectorAll('[data-pot]').forEach(b => b.onclick = () => { const p = b.dataset.pot; d.pot = d.pot || {}; if(d.pot[p]) delete d.pot[p]; else { d.pot[p] = 1; if(d.x[p]) delete d.x[p]; } saveRoutes(); renderDemand(); renderRouteHead(); });
     el.querySelectorAll('[data-src]').forEach(b => b.onclick = e => { e.stopPropagation(); const [p, v] = b.dataset.src.split(':'); bldSrcSet(p, v); renderDemand(); try{ renderTable(); }catch(x){} renderRouteHead(); });
-    const rowLines = tr => [...tr.querySelectorAll('.q-ln')].map(dv => ({ sup: dv.querySelector('.q-sup').value, gr: dv.querySelector('.q-g').value, hh: Math.max(0, Number(String(dv.querySelector('.q-hh').value).replace(/[^\d]/g, '')) || 0) })).filter(L1 => L1.hh > 0);
-    const rowSave = tr => { const r = dqList.find(x => x.pnu === tr.dataset.pnu); if(!r) return; const ls = rowLines(tr);
-      v86Save(r, ls); tr.classList.toggle('in', ls.length > 0); tr.querySelectorAll('.q-ln').forEach(dv => dv.classList.toggle('gh', !(Number(dv.querySelector('.q-hh').value) > 0)));
-      const gs = tr.querySelector('.q-gs'); if(gs) gs.innerHTML = v86GrSum(ls);
-      v86After(r.pnu); };
-    const allHh = () => [...el.querySelectorAll('.dq-q .q-hh')];
-    const bindLn = dv => { const tr = dv.closest('tr'), inp = dv.querySelector('.q-hh'), sp = dv.querySelector('.q-sup'), gs = dv.querySelector('.q-g');
-      inp.addEventListener('focus', () => { setTimeout(() => { try{ if(inp.ownerDocument.activeElement === inp) inp.select(); }catch(e){} }, 0); V76.focus = tr.dataset.pnu; });
-      inp.addEventListener('change', () => rowSave(tr));
-      inp.addEventListener('keydown', e => { e.stopPropagation(); const L0 = allHh(), i = L0.indexOf(inp);
-        if(e.key === 'Enter'){ e.preventDefault(); if(e.ctrlKey || e.metaKey) tr.querySelectorAll('.q-hh').forEach(x => { if(!x.value && Number(x.placeholder) > 0) x.value = x.placeholder; }); rowSave(tr); const nx = L0[i + (e.shiftKey ? -1 : 1)]; if(nx) nx.focus(); else inp.blur(); }
-        else if(e.key === 'ArrowUp' || e.key === 'ArrowDown'){ e.preventDefault(); inp.value = Math.max(0, (Number(inp.value || inp.placeholder) || 0) + (e.key === 'ArrowUp' ? 1 : -1)); rowSave(tr); }
-        else if(e.key === 'Escape') inp.blur(); });
-      sp.addEventListener('keydown', e => e.stopPropagation()); gs.addEventListener('keydown', e => e.stopPropagation());
-      sp.onchange = () => { const r = dqList.find(x => x.pnu === tr.dataset.pnu); if(r && !gs.dataset.man){ const g = v86AutoGr(r, sp.value); if(![...gs.options].some(o => o.value === g)) gs.insertAdjacentHTML('afterbegin', `<option>${esc(g)}</option>`); gs.value = g; } rowSave(tr); };
-      gs.onchange = () => { gs.dataset.man = '1'; rowSave(tr); };
-      dv.querySelector('.q-del').onclick = e => { e.stopPropagation(); const box = dv.parentNode; dv.remove(); rowSave(tr); if(!box.querySelector('.q-ln')){ const r = dqList.find(x => x.pnu === tr.dataset.pnu); const gl = r ? v86Ghost(r) : [{ sup: V86_SUPS[0], gr: '2.5등급' }]; box.insertAdjacentHTML('afterbegin', gl.map(v86LineHtml).join('')); box.querySelectorAll('.q-ln').forEach(bindLn); } };
+    /* v89: 필지 줄 [✏ 수정] → 칸 열림 → [✔ 완료]일 때만 저장·반영, [취소]는 되돌림. 고치는 중 값은 V76.draft에 두어 화면이 다시 그려져도 남음 */
+    const rowLines = (tr, all) => [...tr.querySelectorAll('.q-ln')].map(dv => ({ sup: dv.querySelector('.q-sup').value, gr: dv.querySelector('.q-g').value, hh: Math.max(0, Number(String(dv.querySelector('.q-hh').value).replace(/[^\d]/g, '')) || 0), ph: Number(dv.querySelector('.q-hh').placeholder) || 0 })).filter(L1 => all || L1.hh > 0);
+    const rOf = p => dqList.find(x => x.pnu === p);
+    const keep = tr => { V76.draft[tr.dataset.pnu] = rowLines(tr, true); };
+    const blurIn = () => { const ae = document.activeElement; if(ae && el.contains(ae) && ae.blur) ae.blur(); };
+    const done = p => { const tr = el.querySelector(`.dq-q tr[data-pnu="${p}"]`), r = rOf(p); if(tr && r){ v86Save(r, rowLines(tr)); } V76.edit.delete(p); delete V76.draft[p]; v86After(p); blurIn(); renderDemand(); renderRouteHead(); };
+    const cancel = p => { V76.edit.delete(p); delete V76.draft[p]; blurIn(); renderDemand(); };
+    const openEd = p => { [...V76.edit].filter(q => q !== p).forEach(q => { const tr = el.querySelector(`.dq-q tr[data-pnu="${q}"]`), r = rOf(q); if(tr && r) v86Save(r, rowLines(tr)); V76.edit.delete(q); delete V76.draft[q]; });
+      V76.edit.add(p); V76.focus = p; blurIn(); renderDemand(); setTimeout(() => { const f = el.querySelector(`.dq-q tr[data-pnu="${p}"] .q-hh`); if(f) f.focus(); }, 0); v86After(); };
+    el.querySelectorAll('.dq-q [data-edit]').forEach(b => b.onclick = e => { e.stopPropagation(); openEd(b.dataset.edit); });
+    el.querySelectorAll('.dq-q tr[data-pnu]:not(.edit) .q-ls').forEach(td => td.ondblclick = e => { e.stopPropagation(); openEd(td.closest('tr').dataset.pnu); });
+    el.querySelectorAll('.dq-q [data-done]').forEach(b => b.onclick = e => { e.stopPropagation(); done(b.dataset.done); });
+    el.querySelectorAll('.dq-q [data-cancel]').forEach(b => b.onclick = e => { e.stopPropagation(); cancel(b.dataset.cancel); });
+    el.querySelectorAll('.dq-q [data-acc]').forEach(b => b.onclick = e => { e.stopPropagation(); const r = rOf(b.dataset.acc); if(!r) return; const ls = v86Ghost(r).filter(L1 => L1.ph > 0).map(L1 => ({ sup: L1.sup, gr: L1.gr, hh: L1.ph })); if(ls.length){ v86Save(r, ls); v86After(r.pnu); renderDemand(); renderRouteHead(); } });
+    const bindLn = dv => { const tr = dv.closest('tr'), inp = dv.querySelector('.q-hh'), sp = dv.querySelector('.q-sup'), gs = dv.querySelector('.q-g'), p = tr.dataset.pnu;
+      inp.addEventListener('focus', () => { setTimeout(() => { try{ if(inp.ownerDocument.activeElement === inp) inp.select(); }catch(e){} }, 0); V76.focus = p; });
+      inp.addEventListener('input', () => keep(tr));
+      inp.addEventListener('keydown', e => { e.stopPropagation(); const L0 = [...tr.querySelectorAll('.q-hh')], i = L0.indexOf(inp);
+        if(e.key === 'Enter'){ e.preventDefault(); if(e.ctrlKey || e.metaKey){ L0.forEach(x => { if(!x.value && Number(x.placeholder) > 0) x.value = x.placeholder; }); keep(tr); done(p); return; }
+          const nx = L0[i + (e.shiftKey ? -1 : 1)]; if(nx) nx.focus(); else { keep(tr); done(p); } }
+        else if(e.key === 'ArrowUp' || e.key === 'ArrowDown'){ e.preventDefault(); inp.value = Math.max(0, (Number(inp.value || inp.placeholder) || 0) + (e.key === 'ArrowUp' ? 1 : -1)); keep(tr); }
+        else if(e.key === 'Escape'){ e.preventDefault(); cancel(p); } });
+      [sp, gs].forEach(x => x.addEventListener('keydown', e => { e.stopPropagation(); if(e.key === 'Escape') cancel(p); }));
+      sp.onchange = () => { const r = rOf(p); if(r && !gs.dataset.man){ const g = v86AutoGr(r, sp.value); if(![...gs.options].some(o => o.value === g)) gs.insertAdjacentHTML('afterbegin', `<option>${esc(g)}</option>`); gs.value = g; } keep(tr); };
+      gs.onchange = () => { gs.dataset.man = '1'; keep(tr); };
+      dv.querySelector('.q-del').onclick = e => { e.stopPropagation(); dv.remove(); if(!tr.querySelector('.q-ln')){ const r = rOf(p); const box = tr.querySelector('.q-ls'); box.insertAdjacentHTML('afterbegin', (r ? v86Ghost(r) : [{ sup: V86_SUPS[0], gr: '2.5등급' }]).map(v86LineHtml).join('')); box.querySelectorAll('.q-ln').forEach(bindLn); } keep(tr); };
     };
-    el.querySelectorAll('.dq-q .q-ln').forEach(bindLn);
-    el.querySelectorAll('.dq-q .q-add').forEach(b => b.onclick = e => { e.stopPropagation(); const tr = b.closest('tr'), r = dqList.find(x => x.pnu === tr.dataset.pnu); if(!r) return;
-      const have = [...tr.querySelectorAll('.q-ln:not(.gh) .q-sup')].map(s2 => s2.value), v = v79Init(r), nx = have.some(x => /^주택용/.test(x)) && !have.includes(V79_BIZ) ? { sup: V79_BIZ, gr: v.bizGr } : { sup: v.resSup, gr: v.resGr };
-      b.insertAdjacentHTML('beforebegin', v86LineHtml(nx)); const dv = b.previousElementSibling; bindLn(dv); dv.querySelector('.q-hh').focus(); });
+    el.querySelectorAll('.dq-q tr.edit .q-ln').forEach(bindLn);
+    el.querySelectorAll('.dq-q tr.edit .q-add').forEach(b => b.onclick = e => { e.stopPropagation(); const tr = b.closest('tr'), r = rOf(tr.dataset.pnu); if(!r) return;
+      const have = [...tr.querySelectorAll('.q-ln .q-sup')].map(s2 => s2.value), v = v79Init(r), nx = have.some(x => /^주택용/.test(x)) && !have.includes(V79_BIZ) ? { sup: V79_BIZ, gr: v.bizGr } : { sup: v.resSup, gr: v.resGr };
+      b.closest('.q-edb').insertAdjacentHTML('beforebegin', v86LineHtml(nx)); const dv = b.closest('.q-edb').previousElementSibling; bindLn(dv); keep(tr); dv.querySelector('.q-hh').focus(); });
     const openJb = pnu => { const r = results.find(x => x.pnu === pnu) || dqList.find(x => x.pnu === pnu); if(!r) return; if(results.includes(r)) select(r, true); else dqPick(r); };
     el.querySelectorAll('[data-jb]').forEach(b => b.onclick = e => { e.stopPropagation(); openJb(b.dataset.jb); });
-    el.querySelectorAll('.dq-q tr[data-pnu]').forEach(tr => tr.onclick = e => { if(e.target.closest('input,select,button')) return; openJb(tr.dataset.pnu); });
+    el.querySelectorAll('.dq-q tr[data-pnu]').forEach(tr => tr.onclick = e => { if(e.target.closest('input,select,button') || tr.classList.contains('edit')) return; openJb(tr.dataset.pnu); });
     { const act = el.querySelector('.xp-act'); if(act && !act.querySelector('[data-a=fillreg]')){ const b = document.createElement('button'); b.dataset.a = 'fillreg'; b.textContent = '↓ 빈 칸 대장대로 채우기'; b.title = '아직 안 넣은 필지(수요 아님 제외)에 대장 세대·영업 수를 한 번에 넣음 — 다른 곳만 고치면 됨'; act.appendChild(b);
       b.onclick = () => { const dd = demOf(it); let n = 0; v76QuickRows().forEach(r => { if(dd.x[r.pnu] || (dd.pot && dd.pot[r.pnu]) || pnuHasHh(r.pnu)) return; const ls = v86Ghost(r).filter(L1 => L1.ph > 0).map(L1 => ({ sup: L1.sup, gr: L1.gr, hh: L1.ph })); if(!ls.length) return; v86Save(r, ls); n++; }); toast(n ? `${n}필지에 대장대로 넣었습니다 — 다른 곳만 고치세요.` : '채울 빈 필지가 없습니다.', 3500); renderDemand(); renderRouteHead(); try{ renderDq(); }catch(e){} }; } }
-    if(V76.focus){ const f = el.querySelector(`tr[data-pnu="${V76.focus}"] .q-hh`); if(f && V76.refocus){ V76.refocus = false; f.focus(); } }
+    if(V76.focus && V76.refocus){ V76.refocus = false; if(!V76.edit.has(V76.focus)){ const tr = el.querySelector(`tr[data-pnu="${V76.focus}"]`); if(tr) tr.scrollIntoView({ block: 'nearest' }); } else { const f = el.querySelector(`tr[data-pnu="${V76.focus}"] .q-hh`); if(f) f.focus(); } }
   }catch(e){ log('v76 ③: ' + e.message); }
   v76DemDraw();
   return out;
@@ -11950,8 +11984,7 @@ async function pptCompose(sp){
     ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.fillRect(lx, ly, lw, lh); ctx.strokeStyle = '#495057'; ctx.lineWidth = 1.5; ctx.strokeRect(lx + .5, ly + .5, lw, lh);
     legend.forEach((L1, i) => { const y = ly + 23 + i * 30, w = Math.min(10, Number(L1.st.w) || 6), da = dashArr(L1.st.dash, w); ctx.save(); ctx.strokeStyle = L1.st.color === '#ffffff' ? '#adb5bd' : L1.st.color; ctx.lineWidth = w; ctx.setLineDash(da ? da.split(' ').map(Number) : []); ctx.beginPath(); ctx.moveTo(lx + 14, y); ctx.lineTo(lx + 64, y); ctx.stroke(); ctx.restore(); ctx.fillStyle = '#212529'; ctx.textBaseline = 'middle'; ctx.fillText(rows[i], lx + 76, y); }); }
   if(o.scale){ const mpp = 156543.03392 * Math.cos(((a[1] + a[3]) / 2) * Math.PI / 180) / Math.pow(2, z) / s; const nice = [5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000].find(m => m / mpp >= 120) || 2000, bw = nice / mpp;
-    ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.fillRect(18, PPT_H - 64, bw + 120, 46); ctx.fillStyle = '#212529'; ctx.fillRect(30, PPT_H - 34, bw, 6); ctx.font = 'bold 17px "Malgun Gothic", sans-serif'; ctx.textBaseline = 'alphabetic'; ctx.fillText(nice >= 1000 ? nice / 1000 + 'km' : nice + 'm', 38 + bw, PPT_H - 28);
-    ctx.font = 'bold 22px sans-serif'; ctx.fillText('N ↑', 30, PPT_H - 42); }
+    ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.fillRect(18, PPT_H - 50, bw + 120, 32); ctx.fillStyle = '#212529'; ctx.fillRect(30, PPT_H - 34, bw, 6); ctx.font = 'bold 17px "Malgun Gothic", sans-serif'; ctx.textBaseline = 'alphabetic'; ctx.fillText(nice >= 1000 ? nice / 1000 + 'km' : nice + 'm', 38 + bw, PPT_H - 28); }
   ctx.font = '13px sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.textAlign = 'right'; ctx.fillText('배경: 브이월드(국토교통부)', PPT_W - 10, 14); ctx.restore();
   return cv;
 }
@@ -12167,6 +12200,197 @@ function v88SrcInfo(r){
   return { html: `<div class="small q-src" title="${esc(why.join(' / '))}">${esc(why[0] || 'KGEOP 기준')} <button class="xs" data-src="${r.pnu}:reg" title="이 필지는 건축물대장 기준으로 판단·입력">대장 기준으로</button></div>` };
 }
 Object.assign(window.__app, { gfCalc, dfCalc, dfCombo, dfAll, dfParties, kgBldsFor: r => kgBlds(typeof r === "string" ? geFindR(r) : (geFindR(r.pnu) || r)), bldSrcSet, pnuEnts });
+/* ===================== v89: 노선 단계에서 투자 요소·할증 구간 · ④ 한 장 요약 · 주변 건물 노선마다 유지 · 이 화면 슬라이드 =====================
+   - 지도 위 막대(#v89Bar): 노선을 그리거나 열어 두면 늘 보임 — 투자 요소(부대공사) 칩 + [🏘 주거지 할증][🚗 차도 할증]. 노선을 그리는 중에 누르면 노선을 끝내고 바로 그리기.
+   - 할증 구간: 선(본선·분기·인입관) 위 두 점 → it.sur = [{k:'res'|'road', lk, a:[lat,lng], b:[lat,lng]}]. 계산할 때마다 지금 선에 다시 맞춰
+     (선을 고쳐도 따라감) 꼭짓점 구간별 배관 정보(segPipe·분기 pipe)로 관경별 연장을 나눔.
+   - ④ = 연장 / 사유지 / 수요 / 분담금 / 부대공사 요소 / 할증(종류 × 관경) 한 장. 투자 요소 그리기 단추는 ④에서 빼고 지도 막대로.
+   - 주변 건물: 노선(구간)마다 불러온 결과를 IndexedDB 'kgeopDq'에 두고, 그 노선을 다시 열거나 새로고침해도 다시 안 불러옴(③ 머리에 언제 불러왔는지).
+   - 위 줄 [📸 이 화면 슬라이드로]: 지금 지도 화면 + 열린 노선(저장한 선 스타일)으로 바로 한 장 추가 → 노선을 바꿔 가며 여러 장 → [📊 PPT] 한 번에. */
+const SUR_K = { res: ['🏘', '주거지 할증', '#f76707'], road: ['🚗', '차도 할증', '#7048e8'] };
+let surDraw = null; const surLayer = L.layerGroup().addTo(map), surTmp = L.layerGroup().addTo(map);
+function surList(it){ it = it || activeRoute(); return it && Array.isArray(it.sur) ? it.sur : []; }
+function surSnap(ll){ const pt = turf.point([ll.lng, ll.lat]); let best = null;
+  allLines().forEach(o => { try{ const np = turf.nearestPointOnLine(o.line, pt, { units: 'meters' }); const d = np.properties.dist; if(!best || d < best.dist) best = { lk: o.k, s: np.properties.location, dist: d, ll: L.latLng(np.geometry.coordinates[1], np.geometry.coordinates[0]), name: o.name }; }catch(e){} });
+  return best; }
+function surLineOf(lk){ return allLines().find(o => o.k === lk) || null; }
+/* 저장한 두 점을 지금 선에 다시 맞춤 → [s1, s2] */
+function surSpan(x){ const o = surLineOf(x.lk); if(!o) return null; try{ const f = ll => turf.nearestPointOnLine(o.line, turf.point([ll[1], ll[0]]), { units: 'meters' }).properties.location; const a = f(x.a), b = f(x.b); return { o, s1: Math.min(a, b), s2: Math.max(a, b) }; }catch(e){ return null; } }
+/* 구간을 꼭짓점 구간별 배관 정보로 나눔 → [{pipe, len}] */
+function surParts(x){ const sp = surSpan(x); if(!sp) return []; const { o, s1, s2 } = sp;
+  if(o.k > 0){ const b = brs[o.k - 1]; return [{ pipe: (b && b.pipe) || (b && brKind(b) === 'svc' ? SVC_PIPE : {}), len: s2 - s1 }]; }
+  const out = []; let c = 0; for(let k = 0; k < pts.length - 1; k++){ const l = turf.length(turf.lineString([[pts[k].lng, pts[k].lat], [pts[k + 1].lng, pts[k + 1].lat]]), { units: 'meters' }), a = Math.max(c, s1), z = Math.min(c + l, s2); if(z > a) out.push({ pipe: segPipe[k] || {}, len: z - a }); c += l; }
+  return out; }
+function surSummary(it){ const m = new Map(); let n = 0; surList(it).forEach(x => { const P = surParts(x); if(!P.length) return; n++; P.forEach(q => { const t = pipeText(q.pipe) || '관경 미입력', key = x.k + '|' + t; const e = m.get(key) || { k: x.k, pipe: t, len: 0, cnt: new Set() }; e.len += q.len; e.cnt.add(x); m.set(key, e); }); });
+  const rows = [...m.values()].map(e => ({ k: e.k, pipe: e.pipe, len: e.len, n: e.cnt.size })).sort((a, b) => (a.k > b.k ? 1 : a.k < b.k ? -1 : 0) || b.len - a.len);
+  return { rows, n, tot: { res: rows.filter(r => r.k === 'res').reduce((a, r) => a + r.len, 0), road: rows.filter(r => r.k === 'road').reduce((a, r) => a + r.len, 0) } }; }
+function surMapDraw(){ surLayer.clearLayers(); const it = activeRoute(); if(!it || !isLine() || pts.length < 2) return;
+  surList(it).forEach((x, i) => { const sp = surSpan(x); if(!sp || sp.s2 - sp.s1 < 0.3) return; let g; try{ g = turf.lineSliceAlong(sp.o.line, sp.s1, sp.s2, { units: 'meters' }); }catch(e){ return; } const K = SUR_K[x.k] || SUR_K.res;
+    const ln = L.polyline(g.geometry.coordinates.map(c => [c[1], c[0]]), { color: K[2], weight: 14, opacity: .35, lineCap: 'butt' }).addTo(surLayer);
+    ln.bindTooltip(`${K[0]} ${K[1]} ${fmtM(sp.s2 - sp.s1)} · ${esc((surParts(x).map(q => pipeText(q.pipe)).filter(Boolean)[0]) || '관경 미입력')}`, { sticky: true });
+    ln.on('click', e => { L.DomEvent.stop(e); const pop = L.popup().setLatLng(e.latlng).setContent(`<b>${K[0]} ${K[1]}</b> ${fmtM(sp.s2 - sp.s1)}<br><button data-surx="${i}">✕ 이 구간 지우기</button>`).openOn(map);
+      setTimeout(() => { const b = document.querySelector(`[data-surx="${i}"]`); if(b) b.onclick = () => { surDel(i); map.closePopup(pop); }; }, 0); }); }); }
+function surDel(i){ const it = activeRoute(); if(!it || !it.sur) return; const x = it.sur.splice(i, 1)[0]; it.updated = Date.now(); saveRoutes(); surMapDraw(); v89BarRender(true); v87Sync();
+  toast(`${(SUR_K[x.k] || SUR_K.res)[1]} 구간을 지웠습니다.`, 6000, { label: '되돌리기', fn: () => { it.sur.splice(i, 0, x); saveRoutes(); surMapDraw(); v89BarRender(true); v87Sync(); } }); }
+function surStart(k){
+  if(surDraw && surDraw.k === k){ surStop(); return; }
+  if(drawing && pts.length >= 2) endDraw(false);
+  if(!isLine() || pts.length < 2 || !activeRoute()){ toast('노선을 먼저 그리거나 열어 주세요.', 4000); return; }
+  if(qtyDraw) qtyDrawEnd(false);
+  surDraw = { k, a: null }; window.__surDraw = true; document.body.classList.add('qtydraw'); surTmp.clearLayers();
+  status(`${SUR_K[k][0]} ${SUR_K[k][1]} — 선 위 시작점을 누르세요 (같은 선 위 끝점까지 · Esc 끝)`); v89BarRender(true); }
+function surStop(){ surDraw = null; window.__surDraw = false; if(!qtyDraw) document.body.classList.remove('qtydraw'); surTmp.clearLayers(); v89BarRender(true); }
+map.on('click', e => { if(!surDraw) return; const h = surSnap(e.latlng);
+  if(!h || h.dist > 25){ toast('공급관·분기·인입관 선 가까이(25m 안)를 눌러 주세요.', 3000); return; }
+  if(!surDraw.a){ surDraw.a = h; surTmp.clearLayers(); L.circleMarker(h.ll, { radius: 7, color: SUR_K[surDraw.k][2], weight: 3, fillOpacity: .9 }).addTo(surTmp); status(`${SUR_K[surDraw.k][1]} — 끝점을 누르세요 (${h.name} 위)`); return; }
+  if(h.lk !== surDraw.a.lk){ toast(`시작점과 같은 선(${surDraw.a.name}) 위에서 끝점을 골라 주세요.`, 4000); return; }
+  if(Math.abs(h.s - surDraw.a.s) < 0.5){ toast('시작점과 너무 가깝습니다.', 2500); return; }
+  const it = activeRoute(); it.sur = it.sur || []; it.sur.push({ k: surDraw.k, lk: h.lk, a: [surDraw.a.ll.lat, surDraw.a.ll.lng], b: [h.ll.lat, h.ll.lng] }); it.updated = Date.now(); saveRoutes();
+  surDraw.a = null; surTmp.clearLayers(); surMapDraw(); v89BarRender(true); v87Sync();
+  { const sp = surSpan(it.sur[it.sur.length - 1]); if(sp) status(`${SUR_K[surDraw.k][1]} ${fmtM(sp.s2 - sp.s1)} 저장 — 이어서 다음 구간 시작점 · Esc 끝`); } });
+map.on('mousemove', e => { if(!surDraw || !surDraw.a) return; const h = surSnap(e.latlng); surTmp.eachLayer(l => { if(l._surMv) surTmp.removeLayer(l); }); if(!h || h.lk !== surDraw.a.lk) return;
+  const o = surLineOf(h.lk); try{ const g = turf.lineSliceAlong(o.line, Math.min(h.s, surDraw.a.s), Math.max(h.s, surDraw.a.s), { units: 'meters' }); const pl = L.polyline(g.geometry.coordinates.map(c => [c[1], c[0]]), { color: SUR_K[surDraw.k][2], weight: 12, opacity: .5, interactive: false }); pl._surMv = 1; pl.addTo(surTmp); }catch(x){} });
+document.addEventListener('keydown', e => { if(!surDraw) return; const t = e.target; if(t && /^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)) return; if(e.key === 'Escape' || e.key === 'Enter'){ e.preventDefault(); surStop(); status('할증 구간 지정을 마쳤습니다.'); } });
+
+/* ---------- 지도 위 막대 ---------- */
+function v89BarHtml(){ const it = activeRoute(), S = it ? surSummary(it) : { n: 0, tot: { res: 0, road: 0 } };
+  const sb = k => `<button class="vb-s${surDraw && surDraw.k === k ? ' on' : ''}" data-sur="${k}" title="${SUR_K[k][1]} 구간 — 선 위 시작점·끝점을 차례로 누름 (Esc 끝)">${SUR_K[k][0]} ${SUR_K[k][1]}${S.tot[k] ? ` <b>${fmtM(S.tot[k])}</b>` : ''}</button>`;
+  return `<span class="vb-l" title="노선을 그리면서 바로 — 누르고 지도에 그리기">투자 요소</span>${qtyQuickHtml()}<span class="vb-sep"></span>${sb('res')}${sb('road')}`; }
+function v89BarRender(force){ const mw = byId('mapWrap') || (byId('map') && byId('map').parentNode); if(!mw) return; let b = byId('v89Bar');
+  const show = (drawing && pts.length >= 2) || (isLine() && pts.length >= 2 && !!activeRoute());
+  if(!show){ if(b) b.style.display = 'none'; return; }
+  if(!b){ b = document.createElement('div'); b.id = 'v89Bar'; mw.appendChild(b); L.DomEvent.disableClickPropagation(b); L.DomEvent.disableScrollPropagation(b); }
+  const sig = [activeId, drawing ? 1 : 0, qtyDraw ? qtyDraw.id : '', surDraw ? surDraw.k : '', JSON.stringify(surList()), (activeRoute() && activeRoute().qty) ? JSON.stringify(qtyOf(activeRoute()).items.map(x => [x.id, (x.geo || []).length])) : ''].join('|');
+  b.style.display = ''; if(!force && b._sig === sig) return; b._sig = sig; b.innerHTML = v89BarHtml();
+  b.querySelectorAll('[data-qq]').forEach(x => x.onclick = () => { const i = Number(x.dataset.qq); if(surDraw) surStop(); if(drawing && pts.length >= 2){ endDraw(false); setTimeout(() => { qtyQuick(i); v89BarRender(true); }, 80); } else { qtyQuick(i); v89BarRender(true); } });
+  b.querySelectorAll('[data-sur]').forEach(x => x.onclick = () => surStart(x.dataset.sur)); }
+setInterval(() => { try{ v89BarRender(false); }catch(e){} }, 600);
+activateRoute = (o => function(){ if(surDraw) surStop(); const out = o.apply(this, arguments); try{ surMapDraw(); v89BarRender(true); }catch(e){} return out; })(activateRoute);
+onShapeEdited = (o => function(){ const out = o.apply(this, arguments); try{ surMapDraw(); }catch(e){} return out; })(onShapeEdited);
+setTimeout(() => { try{ surMapDraw(); }catch(e){} }, 300);
+
+/* ---------- ④ 한 장 요약 ---------- */
+invRows = (o => function(D){ const R = o.apply(this, arguments); try{
+    const i0 = R.findIndex(r => /^공급관 연장/.test(r[0])); R.splice(i0 + 1, 0, ['인입관 연장', fmtLen(D.Ls.svc || 0), D.Ls.nSvc ? `${D.Ls.nSvc}개` : '인입관 미작도']);
+    const pot = D.c.rows.filter(r => r.pot && r.hh > 0); if(pot.length){ const i = R.findIndex(r => /^세대 합/.test(r[0])); R.splice(i + 1, 0, ['잠재수요 (부과 안 함)', pot.length + '필지', pot.map(r => `${r.jb} ${r.hh}`).join(' / ')]); }
+    const S = surSummary(D.it); S.rows.forEach(r => R.push([`할증 · ${SUR_K[r.k][1]} · ${r.pipe}`, fmtM(r.len), `${r.n}구간`]));
+  }catch(e){} return R; })(invRows);
+renderInv = (o => function(){ const out = o.apply(this, arguments);
+  try{ const el = byId('invPane'), D = invData(); if(!el || !D) return out; const tbl = el.querySelector('.xp-inv'); if(!tbl) return out;
+    const rv = D.rv, Ls = D.Ls, c = D.c, G = gfCalc(D.it), A = dfAll(D.it), S = surSummary(D.it), pass = invPassRows(), hot = pass.filter(r => { const v = vdOf(r); return v && v.k !== 'ok'; });
+    const sec = (ic, t, body, act) => `<div class="iv-sec"><div class="iv-h"><b>${ic} ${t}</b>${act ? `<span style="flex:1"></span>${act}` : ''}</div>${body}</div>`;
+    const kv = L0 => `<table class="xp-t iv-kv"><tbody>${L0.filter(Boolean).map(([k, v, s2]) => `<tr><th>${esc(k)}</th><td><b>${v}</b>${s2 ? ` <span class="small">${s2}</span>` : ''}</td></tr>`).join('')}</tbody></table>`;
+    const pot = c.rows.filter(r => r.pot && r.hh > 0);
+    const html = [
+      sec('📏', '연장', kv([['공급관', fmtLen(Ls.supply), Ls.nBr ? esc(`본선 ${fmtLen(Ls.main)} + 분기 ${Ls.nBr}개 ${fmtLen(Ls.br)}`) : ''], ['인입관', fmtLen(Ls.svc || 0), Ls.nSvc ? `${Ls.nSvc}개` : '미작도']])),
+      sec('⚠', '사유지', kv([['투자 판단', esc(rv ? rv.t : '필지 조회 전'), ''], ['사유지 통과 (계획도로 밖)', rv ? fmtLen(rv.no || 0) : '-', '공급관 · 노선 조정·사용 승낙 대상'], ['시 허가 (계획도로 안 사유지)', rv ? fmtLen(rv.permit || 0) : '-', '공급관'], ['판정 보류', rv ? fmtLen(rv.hold || 0) : '-', '공급관']])
+        + (hot.length ? `<table class="xp-t iv-hot"><thead><tr><th>주요 사유지</th><th>소유</th><th class="n">통과</th><th>판정</th></tr></thead><tbody>${hot.slice(0, 12).map(r => { const v = vdOf(r); return `<tr data-pnu="${r.pnu}"><td><b>${esc(jibunNo(r.jibun))}</b> <span class="small">${esc(jimokName(r))}</span></td><td class="small">${esc(ownerText(r) || '')}</td><td class="n">${(r.cross || 0).toFixed(1)}m</td><td><span class="vd ${v.k}">${VD[v.k].i} ${VD_SHORT[v.k]}</span></td></tr>`; }).join('')}${hot.length > 12 ? `<tr><td colspan="4" class="small">외 ${hot.length - 12}필지 — 아래 '선이 지나는 필지'</td></tr>` : ''}</tbody></table>` : '<div class="small" style="color:#868e96">선이 지나는 사유지(확인할 곳) 없음</div>')),
+      sec('🏠', '수요', kv([['필지', `${c.surveyed}필지 조사 · 수요 ${c.dem.length}필지 (= 인입관 ${c.dem.length}개)`, c.svcDrawn ? `인입관 그림 ${c.svcDrawn}/${c.dem.length}` : ''], pot.length ? ['잠재수요', `${pot.length}필지`, '부과 안 함 · 수요가 단가 결정에만'] : null, ['세대 합', c.hh + '세대', esc(Object.entries(c.by).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join(' / '))]])),
+      sec('💰', '시설분담금', kv([['일반 시설분담금', G && G.amt ? dfWon(G.amt) + '원' : '-', G && G.amt ? `VAT 포함 ${dfWon(G.vat)}원` : ''], ['수요가 시설분담금', A && A.X.ok ? (A.X.none ? '미발생 (0원)' : dfWon(A.X.sub.d[0]) + '원') : '-', A && A.X.ok ? esc(`VAT 포함 ${dfWon(A.X.sub.d[2])}원 · L ${fmtM(A.X.L)} · 100m당 ${(Math.round(A.X.dens * 100) / 100).toFixed(2)} → ${A.X.key}세대 · 세대당 ${dfWon(A.X.unit)}원`) : '']])),
+      sec('⚒', '부대공사 요소', D.q.items.filter(x => qtyN(x)).length ? kv(D.q.items.filter(x => qtyN(x)).map(x => [x.name, esc(qtyTxt(x)), ''])) : '<div class="small" style="color:#868e96">없음 — 지도 위 막대의 투자 요소를 눌러 노선 위에 그립니다.</div>', '<button class="xs" data-a="qty" title="목록 · 폭 · 지우기 · 항목 추가">⋯ 목록</button>'),
+      sec('🚧', '할증 구간', S.rows.length ? `<table class="xp-t iv-sur"><thead><tr><th>할증</th><th>관경</th><th class="n">연장</th><th class="n">구간</th></tr></thead><tbody>${S.rows.map(r => `<tr><td>${SUR_K[r.k][0]} ${SUR_K[r.k][1]}</td><td>${esc(r.pipe)}</td><td class="n"><b>${fmtM(r.len)}</b></td><td class="n">${r.n}</td></tr>`).join('')}${['res', 'road'].filter(k => S.tot[k]).map(k => `<tr class="tot"><td>${SUR_K[k][1]} 합계</td><td></td><td class="n"><b>${fmtM(S.tot[k])}</b></td><td></td></tr>`).join('')}</tbody></table>${S.rows.some(r => r.pipe === '관경 미입력') ? '<div class="small" style="color:#e8590c">관경 미입력 구간이 있습니다 — ✏ 편집의 배관 정보에서 관경을 넣으면 나뉩니다.</div>' : ''}` : '<div class="small" style="color:#868e96">없음 — 지도 위 막대 [🏘 주거지 할증][🚗 차도 할증]을 누르고 선 위 두 점으로 지정합니다.</div>')
+    ].join('');
+    const box = document.createElement('div'); box.className = 'xp-inv iv-all'; box.innerHTML = html; tbl.replaceWith(box);
+    box.querySelectorAll('.iv-hot tr[data-pnu]').forEach(tr => tr.onclick = () => { const r = results.find(x => x.pnu === tr.dataset.pnu); if(r) select(r, true); });
+    { const q = box.querySelector('[data-a=qty]'); if(q) q.onclick = () => openQty(); }
+    /* 투자 요소 그리기 단추는 지도 막대로 옮김 */
+    el.querySelectorAll('.xp-act').forEach(a => { if(a.querySelector('[data-qq]')){ const sb = a.previousElementSibling; if(sb && sb.classList.contains('xp-sub')) sb.remove(); a.remove(); } });
+  }catch(e){ log('v89 ④: ' + e.message); }
+  return out; })(renderInv);
+
+/* ---------- 주변 건물: 노선마다 유지 ---------- */
+const DQC = new Map();
+const DQDB = (() => { let dbp = null; const open = () => dbp || (dbp = new Promise((res, rej) => { try{ const rq = indexedDB.open('kgeopDq', 1); rq.onupgradeneeded = () => rq.result.createObjectStore('dq'); rq.onsuccess = () => res(rq.result); rq.onerror = () => rej(rq.error); }catch(e){ rej(e); } }));
+  const tx = (m, fn) => open().then(db => new Promise((res, rej) => { const t = db.transaction('dq', m), r = fn(t.objectStore('dq')); t.oncomplete = () => res(r && r.result); t.onerror = () => rej(t.error); }));
+  return { put: (k, v) => tx('readwrite', s2 => s2.put(v, k)), del: k => tx('readwrite', s2 => s2.delete(k)), all: () => open().then(db => new Promise((res, rej) => { const out = []; const t = db.transaction('dq', 'readonly'), cur = t.objectStore('dq').openCursor(); cur.onsuccess = () => { const c2 = cur.result; if(c2){ out.push([c2.key, c2.value]); c2.continue(); } else res(out); }; cur.onerror = () => rej(cur.error); })) }; })();
+DQDB.all().then(a => (a || []).forEach(([k, v]) => { if(!DQC.has(k)) DQC.set(k, v); })).catch(() => {});
+function dqSnap(rid){ const it = routeById(rid); if(!it || !dqList.length) return;
+  const clean = JSON.parse(JSON.stringify(dqList, (k, v) => (k && k[0] === '_') || typeof v === 'function' ? undefined : v));
+  const ps = new Set(dqList.map(r => r.pnu)); dqList.forEach(r => (r.bldAtch || []).forEach(x => x.main && ps.add(x.main)));
+  const flr = [...ps].filter(p => flrCache.has(p)).map(p => [p, flrCache.get(p)]);
+  const v = { rid, at: Date.now(), sig: routeSigOf(it), opt: { near: dqOpt.near, title: dqOpt.title, bld: dqOpt.bld, rid }, list: clean, flr };
+  DQC.set(rid, v); DQDB.put(rid, v).catch(() => {}); }
+function dqRestore(it){ it = it || activeRoute(); if(!it || !isLine()) return false; if(v76DqReady()) return true; const v = DQC.get(it.id); if(!v || !v.list || !v.list.length) return false;
+  dqSeq++; dqList = v.list.map(x => Object.assign({}, x)); dqOpt = Object.assign({}, v.opt, { quiet: 1, rid: it.id, cached: v.at, stale: v.sig !== routeSigOf(it) });
+  (v.flr || []).forEach(([p, rows]) => { if(!flrCache.has(p)) flrCache.set(p, rows); }); V76.auto.add(it.id); KGV++;
+  try{ drawDq(); renderDq(); }catch(e){} return true; }
+dragQuery = (o => function(b, opt){ const s0 = dqSeq, out = o.apply(this, arguments);
+  Promise.resolve(out).then(() => { try{ if(opt && opt.near && opt.rid && dqSeq === s0 + 1 && dqList.length){ dqSnap(opt.rid); dqOpt.cached = Date.now(); dqOpt.stale = false; if(curTab === 'demand') renderDemand(); } }catch(e){} }).catch(() => {});
+  return out; })(dragQuery);
+setTab = (o => function(t){ try{ if(t === 'demand') dqRestore(); }catch(e){} return o.apply(this, arguments); })(setTab);
+activateRoute = (o => function(){ const out = o.apply(this, arguments); try{ if(curTab === 'demand' && dqRestore()) renderDemand(); }catch(e){} return out; })(activateRoute);
+renderDemand = (o => function(){ const out = o.apply(this, arguments);
+  try{ const el = byId('demandPane'); if(el && dqOpt && dqOpt.cached && v76DqReady() && !el.querySelector('.dq-cache')){ const h = el.querySelector('.q-help'); if(h) h.insertAdjacentHTML('beforebegin', `<div class="small dq-cache">🗂 이 노선 주변 건물 — ${new Date(dqOpt.cached).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })}에 양옆 ${dqOpt.near}m로 불러온 것${dqOpt.stale ? ' · <b style="color:#e8590c">그 뒤 노선이 바뀜 — 위 [불러오기]로 다시</b>' : ''}</div>`); } }catch(e){}
+  return out; })(renderDemand);
+
+/* ---------- 이 화면 슬라이드로 ---------- */
+function v89SnapSlide(){ const it = activeRoute(); const b = map.getBounds(), area = pptFix169([b.getWest(), b.getSouth(), b.getEast(), b.getNorth()]);
+  const ids = it ? [it.id] : [], styles = {}; ids.forEach(id => styles[id] = pptStyleOf(id));
+  const L0 = pptSlides(); L0.push({ area, opt: pptOpt(), routes: ids, styles, title: it ? it.name : '지도', note: '' }); pptSave(); v89PptBtn();
+  toast(`📸 슬라이드 ${L0.length}장째 추가${it ? ` — ${it.name}` : ''}. 다른 노선을 열고 또 누르면 이어서 쌓입니다.`, 6000, { label: '📊 PPT로 내보내기', fn: () => pptExport() });
+  try{ if(byId('pptPanel') && byId('pptPanel').style.display !== 'none'){ PPT.tmp = null; pptRender(); } }catch(e){} }
+function v89PptBtn(){ const pb = byId('sbPpt'); if(!pb) return; const n = pptSlides().length; pb.textContent = n ? `📑 보고 슬라이드 (${n})` : '📑 보고 슬라이드';
+  if(!byId('sbSnap')){ const s2 = document.createElement('button'); s2.id = 'sbSnap'; s2.textContent = '📸 슬라이드+'; s2.title = '지금 보이는 지도 화면 + 열린 노선을 보고 슬라이드 한 장으로 바로 추가 (노선을 바꿔 가며 여러 장 → 📑에서 PPT)'; s2.onclick = v89SnapSlide; pb.before(s2); try{ v82Fit(); }catch(e){} } }
+uiSimple = (o => function(){ const out = o.apply(this, arguments); try{ setTimeout(v89PptBtn, 60); }catch(e){} return out; })(uiSimple);
+setTimeout(v89PptBtn, 120);
+pptSave = (o => function(){ const out = o.apply(this, arguments); try{ v89PptBtn(); }catch(e){} return out; })(pptSave);
+Object.assign(window.__app, { v89BarRender, surStart, surStop, surSummary, surList, v89SnapSlide, dqRestore, dqCacheHas: id => DQC.has(id), surSnap });
+redrawRoute = (o => function(){ const out = o.apply(this, arguments); try{ v89BarRender(false); }catch(e){} return out; })(redrawRoute);
+/* ===================== v90: 영역 필지 = 필지 정보 · 공동주택 총 세대 + 층별 면적 · 필지 창 앞으로 · KGEOP 화면 기록 =====================
+   - ⬚ 영역 필지(노선 주변이 아닌 영역 조회)는 수요 판단·입력 없이 '필지 정보'만: 지번·지목·소유·면적·건물(용도·층)·세대.
+   - 공동주택(연립·다세대·아파트·다가구 등)이면 '연립주택 총 7세대'를 한 번에 보이고, 층별 면적은 밑에 따로 (층마다 세대로 나누지 않음).
+   - 필지 창: 다시 띄우기가 안 되면 그 창을 앞으로(focus + 이름 열기) — ③에서 두 번째부터 뒤에서 열리던 것.
+   - KGEOP 화면 기록(확장 1.1.4): [⏺ 기록 시작] → KGEOP 탭에서 필지·건물·상세보기를 눌러 봄 → [📋 기록 복사] — KGEOP 화면이 받은 응답의
+     칸 이름과 숫자·짧은 글(소유자·주소·연락처 칸은 뺌)을 글로 복사 → 채팅에 붙여 주면 그 칸을 그대로 읽게 맞춤. */
+/* ---------- 필지 창 앞으로 ---------- */
+detailRenewNow = (o => function(){ const out = o.apply(this, arguments);
+  try{ if(winIn('detail') && LS.get('detailFront', '1') !== '0'){ const W = WINS.detail; let foc = false; try{ foc = W.w.document.hasFocus(); }catch(e){}
+      if(!foc){ setTimeout(() => { try{ const W2 = WINS.detail; if(W2 && W2.w && !W2.w.closed){ W2.w.focus(); if(navigator.userActivation && navigator.userActivation.isActive) window.open('', W2.nm || 'kgeop_detail'); } }catch(e){} }, 0); } } }catch(e){}
+  return out; })(detailRenewNow);
+
+/* ---------- 공동주택: 총 세대 + 층별 면적 ---------- */
+const APT_RE = /공동주택|아파트|연립|다세대|다가구|다중주택|빌라|기숙사|도시형생활/;
+function v90Apt(r){ let L0 = []; try{ L0 = flrLines(r); }catch(e){ return null; }
+  const out = L0.filter(b => !b.atch).map(b => { const use = [b.main].concat(b.fl.map(f => f.use)).find(u => APT_RE.test(u || '')) || ''; const n = Math.max(b.hh || 0, b.ho || 0, b.fm || 0);
+    if(!use || n < 2) return null; const unit = b.hh ? '세대' : b.ho ? '호' : '가구';
+    const fa = b.fl.filter(f => f.ar > 0).map(f => `${flrNoShort(f)} ${fmtM2(f.ar)}㎡`);
+    return { name: b.name || '', use: shortUse(use) || use, n, unit, fa, tot: b.fl.reduce((a, f) => a + (Number(f.ar) || 0), 0) || b.tot || 0 }; }).filter(Boolean);
+  return out.length ? out : null; }
+function v90AptHtml(r){ const A = v90Apt(r); if(!A) return ''; return A.map(a => `<div class="small q-apt"><b>🏢 ${esc(a.use)}${a.name ? ' ' + esc(a.name) : ''} 총 ${a.n}${a.unit}</b>${a.fa.length ? `<div class="q-fa" title="층별 면적 — 세대는 층마다 나누지 않고 총 세대로">층별 면적 ${esc(a.fa.join(' · '))}${a.tot ? ` (합 ${fmtM2(a.tot)}㎡)` : ''}</div>` : ''}</div>`).join(''); }
+/* ③ 줄: 공동주택이면 대장 칸에 총 세대·층별 면적 */
+v76QuickHtml = (o => function(it){ let h = o.apply(this, arguments);
+  try{ const box = document.createElement('div'); box.innerHTML = h; box.querySelectorAll('tr[data-pnu]').forEach(tr => { const r = dqList.find(x => x.pnu === tr.dataset.pnu); if(!r) return; const ah = v90AptHtml(r); if(!ah) return; const reg = tr.querySelector('.q-reg'); if(reg) reg.insertAdjacentHTML('afterend', ah); });
+    h = box.innerHTML; }catch(e){} return h; })(v76QuickHtml);
+/* 층별 입력 창: 공동주택 건물 머리에 총 세대·층별 면적 (첫 주거 층에만 총 세대 제안 — 층마다 나누지 않음) */
+gasEntryHtml = (o => function(rows, opt){ const out = o.apply(this, arguments);
+  try{ const box = document.createElement('div'); box.innerHTML = out.html; box.querySelectorAll('tr.ge-p[data-dq]').forEach(tr => { const r = geFindR(tr.dataset.dq); if(!r) return; const ah = v90AptHtml(r); if(!ah) return; const td = tr.querySelector('td:last-child') || tr.lastElementChild; if(td) td.insertAdjacentHTML('beforeend', `<div class="ge-apt">${ah}<div class="small" style="color:#868e96">세대는 층마다 나누지 않고 첫 주거 층에 총 세대수로 넣습니다.</div></div>`); });
+    out.html = box.innerHTML; }catch(e){} return out; })(gasEntryHtml);
+/* 필지 창 건물 카드: 한 줄 요약에 총 세대 */
+bldCardHtml = (o => function(nb, opt){ let h = o.apply(this, arguments);
+  try{ const m = (nb.metrics || []).find(x => x[0] === '세대·호·가구'); if(m){ const ns = (m[1].match(/\d+/g) || []).map(Number), n = Math.max(0, ...ns); if(n > 0){ const u = /^(\d+)세대/.test(m[1]) && ns[0] === n ? '세대' : ns[1] === n ? '호' : '가구';
+      h = h.replace(/(<div class="bc-sub">)([\s\S]*?)(<\/div>)/, (all, a, b, c) => `${a}${b} · <b>총 ${n}${u}</b>${c}`); if(!/bc-sub/.test(h)) h = h.replace(/(<div class="bc-h">[\s\S]*?<\/div>)/, `$1<div class="bc-sub"><b>총 ${n}${u}</b></div>`); } } }catch(e){}
+  return h; })(bldCardHtml);
+
+/* ---------- 영역 필지 = 필지 정보 ---------- */
+function v90AreaHtml(){ const L0 = dqList, rows = dqRows(), cnt = k => L0.filter(r => r.ownerClass === k).length, sumA = L0.reduce((a, r) => a + (Number(r.area) || r.parcelArea || 0), 0);
+  const us = dqOpt.bld ? L0.map(bldUse) : [], nb = us.filter(u => u && (u.n || u.map)).length;
+  const unitsOf = r => { try{ const A = v90Apt(r); if(A) return A.map(a => `총 ${a.n}${a.unit}`).join(' · '); const u = bldUse(r); if(!u) return ''; return [u.hh ? u.hh + '세대' : '', u.ho ? u.ho + '호' : '', u.fm ? u.fm + '가구' : ''].filter(Boolean).join(' · '); }catch(e){ return ''; } };
+  return `<div class="dq-sum"><b>필지 ${L0.length}</b> · 면적 합 ${fmtM2(sumA)}㎡ (${fmtM2(sumA / PYEONG)}평) · <span style="color:#c92a2a">사유지 ${L0.filter(isPrivate).length}</span> (개인 ${cnt('private')} · 법인 등 ${cnt('corp')}) · 국공유 ${cnt('public')}${cnt('unknown') ? ` · 확인 중 ${cnt('unknown')}` : ''}${dqOpt.bld ? ` · 건물 있는 필지 ${nb}` : ''}</div>
+    <div class="small" style="color:#868e96;margin:2px 0 4px">⬚ 영역 필지 — 필지 정보 확인용 (수요 입력은 ③ 수요에서). 줄을 누르면 필지 창.</div>
+    <table class="dq-t dq-info"><tr><th>#</th><th>지번</th><th>소유</th><th class="num">면적㎡</th>${dqOpt.bld ? '<th>건물 (용도 · 층)</th><th>세대</th>' : ''}</tr>${rows.map(r => `<tr data-dq="${r.pnu}" class="click"><td>${r.no || ''}</td><td style="white-space:nowrap"><b>${esc(jibunNo(r.jibun))}</b> <span class="small">${esc(jimokName(r))}</span>${memoHas(r.pnu) ? ' 📝' : ''}</td><td style="color:${COLORS[r.ownerClass]};white-space:nowrap">${esc(ownerText(r) || (r.ownerFail ? '실패' : '…'))}</td><td style="text-align:right">${r.area ? fmtM2(r.area) : fmtM2(r.parcelArea)}</td>${dqOpt.bld ? `<td>${flrBriefHtml(r) || '<span class="small" style="color:#ced4da">-</span>'}${v90Apt(r) ? `<div class="small q-fa">${esc(v90Apt(r).filter(a => a.fa.length).map(a => '층별 면적 ' + a.fa.join(' · ')).join(' / '))}</div>` : ''}</td><td class="small" style="white-space:nowrap">${esc(unitsOf(r))}</td>` : ''}</tr>`).join('')}</table>`; }
+renderDq = (o => function(msg){ try{ const el = byId('dqPanel'); if(!msg && el && el.style.display !== 'none' && dqOpt && !dqOpt.near && dqList.length){ const fb = el.querySelector('.fb');
+      fb.innerHTML = v90AreaHtml(); fb.querySelectorAll('tr[data-dq]').forEach(tr => tr.onclick = () => { const r = dqList.find(x => x.pnu === tr.dataset.dq); if(r) dqPick(r); });
+      const pn = fb.closest('.fpanel'); if(pn && pn._w0 != null){ pn.style.width = pn._w0 || '560px'; pn._w0 = null; }
+      const cp = el.querySelector('[data-q=copy]'); if(cp) cp.onclick = async () => toast(await copyText(dqTsv()) ? '표를 복사했습니다. 엑셀에 붙여넣으세요.' : '복사하지 못했습니다.', 4000);
+      return; } }catch(e){ log('v90 영역: ' + e.message); }
+  return o.apply(this, arguments); })(renderDq);
+
+/* ---------- KGEOP 화면 기록 ---------- */
+function v90RecText(r){ const L0 = r.list || []; if(!L0.length) return '';
+  const flat = (o, p, out) => { if(out.length > 160) return out; if(Array.isArray(o)){ out.push(`${p} [${o.length}개]`); o.slice(0, 3).forEach((x, i) => flat(x, `${p}[${i}]`, out)); return out; } if(o && typeof o === 'object'){ Object.entries(o).forEach(([k, v]) => flat(v, p ? p + '.' + k : k, out)); return out; } out.push(`${p} = ${o === null ? 'null' : String(o)}`); return out; };
+  return `KGEOP 화면 기록 ${L0.length}건 — ${r.url || ''}\n` + L0.map((x, i) => `\n### ${i + 1}. ${x.path}  (인자: ${(x.params || []).join(', ') || '-'})\n` + flat(x.body, '', []).join('\n')).join('\n'); }
+Object.assign(window.__app, { v90Apt, v90RecText, v90AreaHtml });
+Object.assign(window.__app, { dragQuery: (b, o) => dragQuery(b, o), dqListGet: () => dqList, flrCacheSet: (p, v) => flrCache.set(p, v), bumpKG: () => { KGV++; }, renderDemandAll: () => renderDemand() });
 })();
 </script>
 </body>
