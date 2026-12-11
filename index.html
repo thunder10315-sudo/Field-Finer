@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>노선 필지 조회기 v85</title>
+<title>노선 필지 조회기 v86</title>
 <meta http-equiv="Cache-Control" content="no-cache">
 <style>/* required styles */
 
@@ -777,6 +777,13 @@ body.ppt-pick #map{cursor:crosshair}
 .dq-q.v85 .q-jb{border:none;background:none;padding:0;font-weight:700;font-size:13.5px;color:#1864ab;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .dq-q.v85 .q-jb:hover{color:#0b7285} .dq-q.v85 tr[data-pnu]{cursor:pointer} .dq-q.v85 .q-hh{width:48px;font-size:14px}
 .dq-q.v85 .q-rs{font-size:11.5px;max-width:84px} .dq-q.v85 .q-reg{max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .dq-q.v85 .q-gr{white-space:nowrap;color:#495057}
+/* v86: ③ 필지별 용도 · 등급 · 세대수 줄 */
+.dq-q.v86 .q-ls{min-width:250px} .dq-q.v86 .q-ln{display:flex;gap:3px;align-items:center;margin:2px 0;flex-wrap:nowrap}
+.dq-q.v86 .q-sup{font-size:11.5px;width:112px} .dq-q.v86 .q-g{font-size:11.5px;width:78px} .dq-q.v86 .q-hh{width:44px;font-size:14px}
+.dq-q.v86 .q-ln.gh .q-sup,.dq-q.v86 .q-ln.gh .q-g{color:#868e96;border-style:dashed}
+.dq-q.v86 .q-del{border:none;background:none;color:#adb5bd;cursor:pointer;padding:0 2px;font-size:14px} .dq-q.v86 .q-del:hover{color:#e03131}
+.dq-q.v86 .q-add{font-size:11px;padding:0 6px;margin-top:1px;color:#1864ab} .dq-q.v86 .q-reg{max-width:200px;white-space:normal;line-height:1.25;margin-top:1px}
+.dq-q.v86 td.q-gs{white-space:nowrap}
 </style>
 <style>
 :root{
@@ -1546,7 +1553,7 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
 <div id="app">
 <header>
   <div class="hrow">
-    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v85</small></h1>
+    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v86</small></h1>
     <div class="grp">
       <span class="srch-wrap"><input id="search" type="text" placeholder="지번·주소·장소 검색 (예: 하계리 17-29, 17-29)" autocomplete="off"><div id="sugg"></div></span>
       <button id="btnSearch">검색</button><button id="btnJbList" title="지번 여러 개를 붙여 넣어 한꺼번에 조회 (엑셀에서 복사해 붙여넣기 가능)">📋 여러 지번</button>
@@ -3006,8 +3013,8 @@ function bldNorm(b, src){
   const o = Object.assign({}, b.raw || {}, b), g = k => bkPick(o, BK[k]), g0 = k => { for(const x of BK[k]) if(o[x] != null && o[x] !== '') return o[x]; return null; };
   let pkng = g('pk'); if(pkng == null && b.raw){ const ks = ['indrMechUtcnt', 'indrAutoUtcnt', 'oudrMechUtcnt', 'oudrAutoUtcnt'].filter(k => b.raw[k] != null); if(ks.length) pkng = ks.reduce((a, k) => a + (Number(b.raw[k]) || 0), 0); }
   const n = v => v == null || v === '' || isNaN(+v) ? null : +v;
-  const plat = n(g('plat') ?? bkFuzzy(b.raw, /^(plat|plot|land).*Ar/i)), arch = n(g('arch')), tot = n(g('tot')), vl = n(g('vl') ?? bkFuzzy(b.raw, /vlr.*Ar|far.*Ar/i)), bc = n(g('bc') ?? bkFuzzy(b.raw, /^bc|cvrg/i)), fr = n(g('fr') ?? bkFuzzy(b.raw, /^vl.*(Rat|Rt)$|farRat/i));
-  const hh = n(g0('hh')), ho = n(g0('ho')), fm = n(g0('fm')); if(pkng == null && g0('pk') != null) pkng = n(g0('pk'));
+  const plat = n(g('plat') ?? bkFuzzy(b.raw, /^(plat|plot|land).*Ar/i)), arch = n(g('arch')), tot = n(g('tot') ?? kgNumKey(b.raw, KG_TOT_RE)), vl = n(g('vl') ?? bkFuzzy(b.raw, /vlr.*Ar|far.*Ar/i)), bc = n(g('bc') ?? bkFuzzy(b.raw, /^bc|cvrg/i)), fr = n(g('fr') ?? bkFuzzy(b.raw, /^vl.*(Rat|Rt)$|farRat/i));
+  const hh = n(g0('hh') ?? kgNumKey(b.raw, KG_HH_RE)), ho = n(g0('ho') ?? kgNumKey(b.raw, KG_HO_RE)), fm = n(g0('fm') ?? kgNumKey(b.raw, KG_FM_RE)); if(pkng == null && g0('pk') != null) pkng = n(g0('pk'));
   const uf = g('uf'), bf = g('bf'), apr = String(g('apr') || '').replace(/\D/g, '');
   const m2 = v => v ? Number(v).toLocaleString('ko-KR', { maximumFractionDigits: 2 }) + '㎡' : '', pc = v => v ? (Math.round(v * 100) / 100) + '%' : '';
   const metrics = [['대지면적', m2(plat)], ['건축면적', m2(arch)], ['연면적', m2(tot)], ['용적률 산정 연면적', m2(vl)], ['건폐율', pc(bc)], ['용적률', pc(fr)],
@@ -3051,7 +3058,7 @@ function kgFlrFill(r, b, i, n){
   const ord = x => { const g = String(x.flrGbCdNm || ''), c = String(x.flrGbCd || ''), no = Number(x.flrNo) || 0; return /지하/.test(g) || c === '10' ? -no : /옥탑/.test(g) || c === '30' ? 1000 + no : no; };
   const srt = a => a.slice().sort((p, q) => ord(p) - ord(q));
   if(groups.size === 1) return n === 1 ? { flr: srt(v), src: 'reg' } : null;
-  const regs = r.bld || [], ga = Number(b.garea) || 0, nm = String([b.name, b.dong].filter(Boolean).join(' ')).trim();
+  const regs = r.bld || [], ga = Number(b.garea) || kgNumKey(b.raw, KG_TOT_RE) || 0, nm = String([b.name, b.dong].filter(Boolean).join(' ')).trim();
   let hit = regs.find(x => x.pk && nm && x.name && x.name.replace(/\s/g, '') === nm.replace(/\s/g, ''))
     || (ga ? regs.filter(x => x.pk && x.totArea).sort((p, q) => Math.abs(p.totArea - ga) - Math.abs(q.totArea - ga)).find(x => Math.abs(x.totArea - ga) <= Math.max(1, ga * 0.02)) : null);
   if(!hit && n === regs.filter(x => x.pk).length) hit = regs.filter(x => x.pk)[i];
@@ -3092,7 +3099,7 @@ function bldUse(r){
   const kb = kgBlds(r), list = [];
   const put = (b, src, flr) => { const rows = flrNorm(flr || b.flr), uses = rows.length ? rows.map(f => f.use) : [b.use || b.purps || ''], raw = b.raw || {};
     list.push({ src, name: b.name || '', main: b.main || b.kind || '', use: b.use || b.purps || '', uses, hh: Number(b.hhld ?? raw.hhldCnt) || 0, fm: Number(b.fmly ?? raw.fmlyCnt) || 0, ho: Number(b.ho ?? raw.hoCnt) || 0, arch: Number(b.archArea || b.barea) || 0, apr: String(b.useApr || '').trim(), atch: /부속/.test(b.main || b.kind || '') }); };
-  if(kb && kb.length) kb.forEach((b, i) => { const f = kgFlrFill(r, b, i, kb.length); put(b, 'kg', f ? f.flr : null); });
+  if(kb && kb.length) kb.forEach((b, i) => { const f = kgFlrFill(r, b, i, kb.length); put(b, 'kg', f ? f.flr : null); const u = kgHhOf(r, b, i, kb.length), L1 = list[list.length - 1]; L1.hh = u.hh; L1.fm = u.fm; L1.ho = u.ho; if(!L1.arch) L1.arch = Number(b.barea) || 0; });
   else { (r.bld || []).forEach(b => put(b, 'reg', flrFor(r.pnu, b, r.bld.length))); (r.bldAtch || []).forEach(x => (x.blds || []).forEach(b => put(b, 'atch', flrFor(x.main, b, (x.blds || []).length)))); }
   const cats = new Map(); list.forEach(b => b.uses.forEach(u => { const c = useCatOf(u); if(c) cats.set(c[0], c); }));
   const hh = list.reduce((a, b) => a + b.hh, 0), fm = list.reduce((a, b) => a + b.fm, 0), ho = list.reduce((a, b) => a + b.ho, 0);
@@ -3138,9 +3145,33 @@ function shortUse(t){ t = String(t || '');
 }
 function flrNoShort(f){ const g = String(f.gb || ''), n = String(f.no || ''); const d = (n.match(/\d+/) || [''])[0];
   if(/옥탑/.test(g + n)) return '옥탑' + (d && d !== '1' ? d : ''); if(/지하/.test(g + n)) return 'B' + (d || ''); return (d || n) + 'F'; }
+/* ===== v86: KGEOP 건물 세대·가구·호 · 연면적 — 키 이름이 달라도 찾고, 없으면 건축물대장 표제부·층별 합으로 ===== */
+const KG_HH_RE = /^(hhld|hshld|hsehld|sedae)/i, KG_FM_RE = /^(fmly|gagu)/i, KG_HO_RE = /^ho(Cnt|Co|Num|Su)?$/i, KG_TOT_RE = /^(garea|tot_?ar(ea)?|totarea|bld_?tot_?ar(ea)?|bldg_?tot_?ar(ea)?|total_?ar(ea)?)$/i;
+function kgNumKey(o, re){ if(!o) return null; for(const [k, v] of Object.entries(o)){ if(!re.test(k) || v == null || v === '') continue; const n = Number(String(v).replace(/[,\s]|㎡/g, '')); if(isFinite(n) && n > 0) return n; } return null; }
+function kgRegOf(r, b, i, n){
+  const regs = (r && r.bld || []).filter(x => !/부속/.test(x.main || '')), all = r && r.bld || []; if(!all.length) return null;
+  const nm = String([b.name, b.dong].filter(Boolean).join(' ')).replace(/\s/g, ''), ga = Number(b.garea) || kgNumKey(b.raw, KG_TOT_RE) || 0;
+  let hit = nm ? all.find(x => x.name && x.name.replace(/\s/g, '') === nm) : null;
+  if(!hit && ga) hit = all.filter(x => x.totArea).sort((p, q) => Math.abs(p.totArea - ga) - Math.abs(q.totArea - ga)).find(x => Math.abs(x.totArea - ga) <= Math.max(1, ga * 0.03));
+  if(!hit && n === all.length) hit = all[i];
+  if(!hit && regs.length === 1 && !/부속/.test(b.kind || '')){ const kb = kgBlds(r) || [], first = kb.findIndex(x => !/부속/.test(x.kind || '')); if(first === i) hit = regs[0]; }
+  return hit || null;
+}
+function kgHhOf(r, b, i, n){
+  const rw = b.raw || {}, g = (v, re) => { const x = Number(v); return x > 0 ? x : (kgNumKey(rw, re) || 0); };
+  let hh = g(b.hhld ?? rw.hhldCnt, KG_HH_RE), fm = g(b.fmly ?? rw.fmlyCnt, KG_FM_RE), ho = g(b.ho ?? rw.hoCnt, KG_HO_RE), src = 'kg';
+  if(!hh && !fm && !ho){ const g2 = kgRegOf(r, b, i, n); if(g2 && (g2.hhld || g2.fmly || g2.ho)){ hh = g2.hhld || 0; fm = g2.fmly || 0; ho = g2.ho || 0; src = 'reg'; } }
+  return { hh, fm, ho, src };
+}
+function kgTotOf(r, b, i, n, fl){
+  const a = Number(b.garea) || kgNumKey(b.raw, KG_TOT_RE); if(a > 0) return a;
+  const fs = (fl || flrNorm(b.flr)).filter(f => !/옥탑/.test(f.gb + f.no)).reduce((s, f) => s + (Number(f.ar) || 0), 0); if(fs > 0) return fs;
+  const g2 = kgRegOf(r, b, i, n); if(g2 && g2.totArea) return Number(g2.totArea);
+  return Number(b.barea) || 0;
+}
 function flrLines(r){
   const kb = kgBlds(r), out = [];
-  if(kb && kb.length) kb.forEach((b, i) => { const f = kgFlrFill(r, b, i, kb.length); const rw = b.raw || {}; out.push({ name: [b.name, b.dong].filter(Boolean).join(' '), main: b.use || '', uf: b.uflr, bf: b.bflr, atch: /부속/.test(b.kind || ''), fl: flrNorm(f ? f.flr : b.flr), src: 'kg', hh: Number(b.hhld ?? rw.hhldCnt) || 0, fm: Number(b.fmly ?? rw.fmlyCnt) || 0, ho: Number(b.ho ?? rw.hoCnt) || 0, tot: Number(b.garea) || 0 }); });
+  if(kb && kb.length) kb.forEach((b, i) => { const f = kgFlrFill(r, b, i, kb.length), fl = flrNorm(f ? f.flr : b.flr), u = kgHhOf(r, b, i, kb.length); out.push({ name: [b.name, b.dong].filter(Boolean).join(' '), main: b.use || '', uf: b.uflr, bf: b.bflr, atch: /부속/.test(b.kind || ''), fl, src: 'kg', hh: u.hh, fm: u.fm, ho: u.ho, hhSrc: u.src, tot: kgTotOf(r, b, i, kb.length, fl) }); });
   else {
     (r.bld || []).forEach(b => out.push({ name: b.name, main: b.purps, uf: b.grnd, bf: b.ugrnd, atch: /부속/.test(b.main || ''), fl: flrNorm(flrFor(r.pnu, b, r.bld.length) || []), src: 'reg', hh: b.hhld || 0, fm: b.fmly || 0, ho: b.ho || 0, tot: b.totArea || 0, apr: b.useApr || '' }));
     (r.bldAtch || []).forEach(x => (x.blds || []).forEach(b => out.push({ name: b.name, main: b.purps, uf: b.grnd, bf: b.ugrnd, note: '대표 ' + x.jibun, fl: flrNorm(flrFor(x.main, b, (x.blds || []).length) || []), src: 'atch', hh: b.hhld || 0, fm: b.fmly || 0, ho: b.ho || 0, tot: b.totArea || 0 })));
@@ -3738,7 +3769,7 @@ function kgDiagClean(d){
   if(!d || typeof d !== 'object') return undefined;
   const sh = o => { const r = {}; if(o && typeof o === 'object') Object.entries(o).slice(0, 60).forEach(([k, v]) => { r[String(k).slice(0, 60)] = typeof v === 'number' ? v : String(v).slice(0, 10); }); return r; };
   const st = {}; Object.entries(d.st || {}).forEach(([k, v]) => { st[k] = String(v).slice(0, 80); });
-  return { st, parcel: sh(d.parcel), summary: sh(d.summary), ledger: String(d.ledger || '').slice(0, 20), bldKeys: (d.bldKeys || []).slice(0, 10).map(x => String(x).slice(0, 80)), bldSeen: (d.bldSeen || []).slice(0, 20).map(x => String(x).slice(0, 60)), landKeys: (d.landKeys || []).slice(0, 60).map(x => String(x).slice(0, 40)) };
+  return { st, parcel: sh(d.parcel), summary: sh(d.summary), ledger: String(d.ledger || '').slice(0, 20), bldKeys: (d.bldKeys || []).slice(0, 10).map(x => String(x).slice(0, 80)), bldSeen: (d.bldSeen || []).slice(0, 20).map(x => String(x).slice(0, 60)), landKeys: (d.landKeys || []).slice(0, 60).map(x => String(x).slice(0, 40)), bldResp: sh(d.bldResp), bldRawKeys: (d.bldRawKeys || []).slice(0, 120).map(x => String(x).slice(0, 40)), flr: String(d.flr || '').slice(0, 60) };
 }
 function wktToGeo(w){
   const s = String(w || '').trim(), m = /^(MULTIPOLYGON|POLYGON)\s*(\(.*\))\s*$/is.exec(s); if(!m) return null;
@@ -4184,6 +4215,12 @@ async function kgCollect(PRE, RELAY, OPT){
         try{ const r = await get(`/geopass/api/estateOne-bldg-info.do?buldKndCode=${encodeURIComponent(b.buldKndCode || '')}&pnu=${c.pnu}&buldIdno=${encodeURIComponent(id || '')}`); const v = r.resultVo || first(r) || {};
           Object.assign(bi, { barea: num(v.barea) != null ? num(v.barea) : bi.barea, garea: num(v.garea) != null ? num(v.garea) : bi.garea, use: v.mainUseNm || bi.use, stru: v.struNm || '', uflr: v.uflr || '', bflr: v.bflr || '', useApr: v.useAprvYmd || '', rep: v.repJibun || '', rel: v.relJibun || '' });
           bi.raw = prim(v);
+          /* v86: 세대·가구·호·연면적이 다른 묶음(목록 항목·다른 객체)에 있어도 담음 — 이름만 맞으면 */
+          { const add = o => { Object.entries(prim(o)).forEach(([k, x]) => { if(bi.raw[k] == null && Object.keys(bi.raw).length < 120) bi.raw[k] = x; }); };
+            add(b); if(r && typeof r === 'object') Object.values(r).forEach(o => { if(o && typeof o === 'object' && !Array.isArray(o) && o !== v) add(o); });
+            for(const k of ['hhldCnt', 'hhldCo', 'hshldCnt', 'hshldCo', 'fmlyCnt', 'fmlyCo', 'hoCnt', 'hoCo', 'totArea', 'totar', 'totAr', 'garea']) if(bi.raw[k] == null){ const x = findKey(r, k); if(x != null && typeof x !== 'object') bi.raw[k] = typeof x === 'number' ? x : String(x).slice(0, 40); } }
+          if(bi.garea == null){ for(const k of ['totArea', 'totar', 'totAr', 'totarea']){ const n = num(bi.raw[k]); if(n > 0){ bi.garea = n; break; } } }
+          diag.bldRawKeys = diag.bldRawKeys || Object.keys(bi.raw).slice(0, 120);
           const fl = r.flrList || findArr(r, x => Object.keys(x).some(k => /flr|floor/i.test(k)) && Object.keys(x).some(k => /area|ar$/i.test(k)));
           if(Array.isArray(fl)) bi.flr = fl.slice(0, 60).map(prim);
           diag.bldResp = diag.bldResp || shape(r); }
@@ -11118,22 +11155,42 @@ function v76QuickSet(r, f, val){
   gasEntSave(); return true;
 }
 function v76QuickRows(){ return dqList.filter(r => gasJudge(r).fr.length > 0); }
+/* v86: 필지별 한 줄 = 용도 · 등급 · 세대수 (줄 여러 개 — 주택 + 영업처럼). 아직 안 넣은 필지는 대장대로 흐린 제안 */
+const V86_SUPS = GAS_SUP_LIST.filter(s2 => !/해당 없음|공실|현장 확인/.test(s2));
+const V86_SL = { '주택용(취사+개별난방)': '주택 취사+난방', '주택용(취사)': '주택 취사만', '주택용(개별난방)': '주택 난방만', '주택용(중앙난방)': '주택 중앙난방', '일반용1(영업용1)': '영업1 (일반용1)', '일반용2(영업용2)': '영업2 (일반용2)' };
+function v86Saved(r){ const out = []; gasJudge(r).fr.forEach(x => { const e = gasEntOf(r, x); if(!e || e.lv === 'x') return; gasLines(e).forEach(L1 => { if(L1 && (Number(L1.hh) || 0) > 0) out.push({ sup: L1.sup || '', gr: grNorm(L1.gr) || '', hh: Number(L1.hh) }); }); }); return out; }
+function v86Ghost(r, v){ v = v || v79Init(r); const g = [];
+  if(v.res > 0) g.push({ sup: v.resSup, gr: v.resGr, ph: v.res }); if(v.biz > 0) g.push({ sup: V79_BIZ, gr: v.bizGr, ph: v.biz });
+  if(!g.length) g.push({ sup: v.resSup, gr: v.resGr, ph: 0 }); return g; }
+function v86AutoGr(r, sup){ const v = v79Init(r); if(/^주택용/.test(sup)) return grNorm(v79Rule().res[sup] || gasGrLast[sup] || '2.5등급'); if(/^일반용|업무/.test(sup)) return v79BizGr(v.unit || v.bizAr); return grNorm(gasGrLast[sup] || '2.5등급'); }
+function v86LineHtml(L1){
+  const sups = V86_SUPS.includes(L1.sup) || !L1.sup ? V86_SUPS : [L1.sup].concat(V86_SUPS), grs = GAS_GR_LIST.includes(L1.gr) || !L1.gr ? GAS_GR_LIST : [L1.gr].concat(GAS_GR_LIST);
+  return `<div class="q-ln${L1.hh ? '' : ' gh'}"><select class="q-sup" title="용도 (공급 용도)">${sups.map(s2 => `<option value="${esc(s2)}"${s2 === L1.sup ? ' selected' : ''}>${esc(V86_SL[s2] || s2)}</option>`).join('')}</select><select class="q-g" title="등급 — 용도를 바꾸면 자동, 직접 골라도 됨">${grs.map(g => `<option${g === L1.gr ? ' selected' : ''}>${g}</option>`).join('')}</select><input class="q-hh" inputmode="numeric" value="${L1.hh || ''}" placeholder="${L1.ph || ''}" title="세대수(영업은 곳 수) — Enter 아래 칸 · Ctrl+Enter 이 필지 흐린 값 넣기 · ↑↓ 1씩"><button class="q-del" title="이 줄 빼기">×</button></div>`;
+}
 function v76QuickHtml(it){
   const d = demOf(it), rows = v76QuickRows();
   if(!rows.length) return `<div class="xp-empty">${cfg.bldKey ? '양옆 범위 안에 건물 있는 필지가 없습니다.' : '건축물대장 키가 없어 층·세대를 못 불러옵니다 — ⚙ 설정에서 넣어 주세요.'}</div>`;
-  const RS = [['주택용(취사+개별난방)', '취사+난방'], ['주택용(취사)', '취사만'], ['주택용(중앙난방)', '중앙난방']];
-  return `<table class="xp-t dq-q v85"><thead><tr><th>#</th><th>지번 <span class="small">(누르면 필지 창)</span></th><th>대장</th><th class="n">🏠 주택</th><th>방식</th><th class="n">🏪 영업</th><th class="small">등급</th><th></th></tr></thead><tbody>${rows.map(r => {
-    const j = gasJudge(r), v = v79Init(r), off = !!d.x[r.pnu], es = gasEntSum(r);
+  return `<table class="xp-t dq-q v85 v86"><thead><tr><th>#</th><th>지번 · 대장 <span class="small">(지번 = 필지 창)</span></th><th>용도 · 등급 · 세대수</th><th class="n">등급 합</th><th></th></tr></thead><tbody>${rows.map(r => {
+    const j = gasJudge(r), v = v79Init(r), off = !!d.x[r.pnu], sv = v86Saved(r), ls = sv.length ? sv : v86Ghost(r, v);
     const reg = j.units ? `${j.hh ? j.hh + '세대' : j.fm ? j.fm + '가구' : '1가구'}` : '';
-    const val = n => v.fromReg ? '' : String(n), ph = n => String(n || 0);
-    return `<tr data-pnu="${r.pnu}" class="${off ? 'off' : ''}${es && es.hh > 0 ? ' in' : ''}"><td class="small">${r.no || ''}</td>
-      <td><button class="q-jb" data-jb="${r.pnu}" title="필지 창 열기 (건물·토지 정보)">${esc(jibunNo(r.jibun))}</button> <span class="small">${esc(jimokName(r))}</span>${v.multi ? ' <span title="층마다 나눠 넣은 값이 있음 — 여기서 고치면 한 줄로 합쳐짐 · 그대로 두려면 [층별]에서" style="color:#e67700">⚠</span>' : ''}</td>
-      <td class="small q-reg" title="${esc(j.fr.map(x => x.use || x.short).filter(Boolean).join(' / '))}">${esc((j.fr.map(x => x.short).filter((x2, i2, a2) => x2 && a2.indexOf(x2) === i2).slice(0, 2).join('·')))}${reg ? ` · <b>${reg}</b>` : ''}${v.bizAr ? ` · 영업 ${Math.round(v.bizAr)}㎡` : ''}</td>
-      <td class="n"><input class="q-hh q-res" data-f="res" inputmode="numeric" value="${val(v.res)}" placeholder="${ph(v.fromReg ? v.res : 0)}" title="주택 세대수 — Enter 아래 칸 · Ctrl+Enter 이 줄 대장 값 넣기 · ↑↓ 1씩"></td>
-      <td><select class="q-rs" title="주택 난방 방식 (등급 자동)">${RS.map(([s2, t]) => `<option value="${esc(s2)}"${s2 === v.resSup ? ' selected' : ''}>${t}</option>`).join('')}</select></td>
-      <td class="n"><input class="q-hh q-biz" data-f="biz" inputmode="numeric" value="${val(v.biz)}" placeholder="${ph(v.fromReg ? v.biz : 0)}" title="영업 수 (곳) — 등급은 대장 영업 면적으로 자동"></td>
-      <td class="small q-gr" title="주택 등급 / 영업 등급 (자동 — 바꾸려면 [층별])">${esc(String(v.resGr).replace('등급', ''))} / ${esc(String(v.bizGr).replace('등급', ''))}</td>
+    const regTxt = [(j.fr.map(x => x.short).filter((x2, i2, a2) => x2 && a2.indexOf(x2) === i2).slice(0, 3).join('·')), reg ? `<b>${reg}</b>` : '', v.bizAr ? `영업 ${Math.round(v.bizAr)}㎡` : ''].filter(Boolean).join(' · ');
+    return `<tr data-pnu="${r.pnu}" class="${off ? 'off' : ''}${sv.length ? ' in' : ''}"><td class="small">${r.no || ''}</td>
+      <td class="q-pc"><button class="q-jb" data-jb="${r.pnu}" title="필지 창 열기 (건물·토지 정보)">${esc(jibunNo(r.jibun))}</button> <span class="small">${esc(jimokName(r))}</span>${v.multi ? ' <span title="층마다 나눠 넣은 값이 있음 — 여기서 고치면 한 층에 모아 저장 · 층별로 두려면 [층별]에서" style="color:#e67700">⚠</span>' : ''}<div class="small q-reg" title="${esc(j.fr.map(x => x.use || x.short).filter(Boolean).join(' / '))}">${regTxt}</div></td>
+      <td class="q-ls">${ls.map(v86LineHtml).join('')}<button class="xs q-add" title="줄 더하기 (예: 주택 + 영업)">＋ 줄</button></td>
+      <td class="n q-gs">${v86GrSum(sv)}</td>
       <td style="white-space:nowrap"><button class="xs" data-flr="${r.pnu}" title="층마다 용도·등급·세대 나눠 입력">층별</button><button class="xs q-x${off ? ' on' : ''}" data-off="${r.pnu}" title="${off ? '다시 수요로' : '수요에서 빼기'}">${off ? '↺ 되돌리기' : '⊘ 제외'}</button></td></tr>`; }).join('')}</tbody></table>`;
+}
+function v86GrSum(ls){ const g = (ls || []).reduce((a, L1) => a + (parseFloat(L1.gr) || 0) * (Number(L1.hh) || 0), 0); return g ? `<b>${Math.round(g * 10) / 10}</b>` : '<span class="small" style="color:#adb5bd">-</span>'; }
+/* 필지 한 곳의 줄들을 한 층(주택 층 우선)에 모아 저장 — 다른 층의 세대수는 비움 */
+function v86Save(r, lines){
+  const fr = gasJudge(r).fr; if(!fr.length) return;
+  const tgt = fr.find(x => /^주택용/.test(x.sup || '') && (gasEntOf(r, x) || {}).lv !== 'x') || fr.find(x => (gasEntOf(r, x) || {}).lv !== 'x') || fr[0], tk = gasKey(r, tgt);
+  fr.forEach(x => { const k = gasKey(r, x); if(k === tk) return; const e = gasEnt[k]; if(!e) return; const e2 = Object.assign({}, e); e2.lines = gasLines(e).filter(L1 => L1 && (L1.sup || L1.gr)).map(L1 => Object.assign({}, L1, { hh: '' })); delete e2.sup; delete e2.hh; e2.t = Date.now(); if(gasEntFilled(e2)) gasEnt[k] = e2; else delete gasEnt[k]; });
+  const e = Object.assign({}, gasEnt[tk] || {}); e.lines = lines.map(L1 => ({ sup: L1.sup, gr: grNorm(L1.gr), hh: L1.hh })); if(e.lv === 'x') e.lv = ''; delete e.sup; delete e.hh; e.t = Date.now();
+  lines.forEach(L1 => { if(L1.sup && L1.gr) gasGrLast[L1.sup] = grNorm(L1.gr); });
+  if(gasEntFilled(e)) gasEnt[tk] = e; else delete gasEnt[tk];
+  gasEntSave();
+  const d = demOf(); if(d && d.x[r.pnu] && lines.some(L1 => L1.hh > 0)){ delete d.x[r.pnu]; saveRoutes(); }
 }
 function v76Kpi(el, it){ const c = demCalc(it), k = el.querySelector('.ge-kpi'), tn = byId('tabDemN'); if(tn) tn.textContent = c.dem.length ? `(${c.dem.length})` : '';
   if(k){ const b = k.querySelectorAll('b'); if(b[1]) b[1].textContent = c.dem.length; if(b[2]) b[2].textContent = c.hh; if(b[3]) b[3].textContent = `${c.svcDrawn}/${c.dem.length}`; } v76DemDraw(); }
@@ -11149,7 +11206,7 @@ renderDemand = (o => function(){
       const ob = act.querySelector('[data-a=open]'); if(ob) ob.textContent = '✏ 층별 입력 창'; }
     if(v76DqReady()){
       const tbl = el.querySelector('.xp-rows'), hid = tbl && tbl.nextElementSibling && /숨김/.test(tbl.nextElementSibling.textContent) ? tbl.nextElementSibling : null;
-      const box = document.createElement('div'); box.innerHTML = `<div class="small q-help">숫자 넣고 <b>Enter</b> = 아래 칸 · 흐린 숫자 = 대장 값(<b>Ctrl+Enter</b>로 넣기 · <b>[↓ 빈 칸 대장대로 채우기]</b>로 한 번에) · 등급은 방식·대장 면적으로 자동 · <b>지번을 누르면 필지 창</b></div>` + v76QuickHtml(it);
+      const box = document.createElement('div'); box.innerHTML = `<div class="small q-help">필지마다 <b>용도 · 등급 · 세대수</b> — 세대수를 넣어야 저장(흐린 줄 = 대장 제안) · <b>Enter</b> 아래 칸 · <b>Ctrl+Enter</b> 흐린 값 넣기 · 용도를 바꾸면 등급 자동 · <b>＋ 줄</b>로 주택+영업 · 지번 = 필지 창</div>` + v76QuickHtml(it);
       if(tbl){ tbl.replaceWith(box); if(hid) hid.remove(); } else { const sub = el.querySelector('.xp-sub'); if(sub) sub.after(box); }
       { const ex = el.querySelector('.xp-empty'); if(ex && /아직 조사한 필지/.test(ex.textContent)) ex.remove(); }
     } else if(dqSeq && dqOpt && dqOpt.near && dqOpt.rid === activeId && !dqList.length) {
@@ -11160,26 +11217,33 @@ renderDemand = (o => function(){
       if(qm){ qm.addEventListener('keydown', e => { e.stopPropagation(); if(e.key === 'Enter'){ e.preventDefault(); go(); } }); el.querySelector('[data-qgo]').onclick = go; } }
     el.querySelectorAll('[data-off]').forEach(b => b.onclick = () => { const p = b.dataset.off; if(d.x[p]) delete d.x[p]; else d.x[p] = 1; saveRoutes(); renderDemand(); renderRouteHead(); });
     el.querySelectorAll('[data-flr]').forEach(b => b.onclick = () => v76OpenFlr(b.dataset.flr));
-    const rowSave = tr => { const r = dqList.find(x => x.pnu === tr.dataset.pnu); if(!r) return; const v = v79Init(r), g = f => { const i = tr.querySelector(`[data-f=${f}]`); return i.value.trim() === '' ? 0 : Math.max(0, Number(i.value.replace(/[^\d]/g, '')) || 0); };
-      const rs = tr.querySelector('.q-rs').value, res = g('res'), biz = g('biz'), rgr = rs === v.resSup ? v.resGr : (v79Rule().res[rs] || v.resGr);
-      v79Save(r, { res, biz, resSup: rs, resGr: rgr, bizGr: v.bizGr });
-      const es = gasEntSum(r); tr.classList.toggle('in', !!(es && es.hh > 0)); const gq = tr.querySelector('.q-gr'); if(gq) gq.textContent = `${String(rgr).replace('등급', '')} / ${String(v.bizGr).replace('등급', '')}`;
-      tr.querySelectorAll('[data-f]').forEach(i => { if(i.value === '') i.value = '0'; i.placeholder = '0'; });
-      v76Kpi(el, it); try{ gfBoxRefresh(el, it); renderRouteHead(); }catch(e){} try{ renderDq(); }catch(e){} };
-    const cols = f => [...el.querySelectorAll(`.dq-q [data-f=${f}]`)];
-    el.querySelectorAll('.dq-q [data-f]').forEach(inp => { const tr = inp.closest('tr');
+    const rowLines = tr => [...tr.querySelectorAll('.q-ln')].map(dv => ({ sup: dv.querySelector('.q-sup').value, gr: dv.querySelector('.q-g').value, hh: Math.max(0, Number(String(dv.querySelector('.q-hh').value).replace(/[^\d]/g, '')) || 0) })).filter(L1 => L1.hh > 0);
+    const rowSave = tr => { const r = dqList.find(x => x.pnu === tr.dataset.pnu); if(!r) return; const ls = rowLines(tr);
+      v86Save(r, ls); tr.classList.toggle('in', ls.length > 0); tr.querySelectorAll('.q-ln').forEach(dv => dv.classList.toggle('gh', !(Number(dv.querySelector('.q-hh').value) > 0)));
+      const gs = tr.querySelector('.q-gs'); if(gs) gs.innerHTML = v86GrSum(ls);
+      v86After(); };
+    const allHh = () => [...el.querySelectorAll('.dq-q .q-hh')];
+    const bindLn = dv => { const tr = dv.closest('tr'), inp = dv.querySelector('.q-hh'), sp = dv.querySelector('.q-sup'), gs = dv.querySelector('.q-g');
       inp.addEventListener('focus', () => { setTimeout(() => { try{ if(inp.ownerDocument.activeElement === inp) inp.select(); }catch(e){} }, 0); V76.focus = tr.dataset.pnu; });
       inp.addEventListener('change', () => rowSave(tr));
-      inp.addEventListener('keydown', e => { e.stopPropagation(); const L0 = cols(inp.dataset.f), i = L0.indexOf(inp);
-        if(e.key === 'Enter'){ e.preventDefault(); if(e.ctrlKey || e.metaKey) tr.querySelectorAll('[data-f]').forEach(x => { if(!x.value) x.value = x.placeholder; }); rowSave(tr); const nx = L0[i + (e.shiftKey ? -1 : 1)]; if(nx) nx.focus(); else inp.blur(); }
+      inp.addEventListener('keydown', e => { e.stopPropagation(); const L0 = allHh(), i = L0.indexOf(inp);
+        if(e.key === 'Enter'){ e.preventDefault(); if(e.ctrlKey || e.metaKey) tr.querySelectorAll('.q-hh').forEach(x => { if(!x.value && Number(x.placeholder) > 0) x.value = x.placeholder; }); rowSave(tr); const nx = L0[i + (e.shiftKey ? -1 : 1)]; if(nx) nx.focus(); else inp.blur(); }
         else if(e.key === 'ArrowUp' || e.key === 'ArrowDown'){ e.preventDefault(); inp.value = Math.max(0, (Number(inp.value || inp.placeholder) || 0) + (e.key === 'ArrowUp' ? 1 : -1)); rowSave(tr); }
-        else if(e.key === 'Escape') inp.blur(); }); });
-    el.querySelectorAll('.dq-q .q-rs').forEach(s2 => s2.onchange = () => rowSave(s2.closest('tr')));
+        else if(e.key === 'Escape') inp.blur(); });
+      sp.addEventListener('keydown', e => e.stopPropagation()); gs.addEventListener('keydown', e => e.stopPropagation());
+      sp.onchange = () => { const r = dqList.find(x => x.pnu === tr.dataset.pnu); if(r && !gs.dataset.man){ const g = v86AutoGr(r, sp.value); if(![...gs.options].some(o => o.value === g)) gs.insertAdjacentHTML('afterbegin', `<option>${esc(g)}</option>`); gs.value = g; } rowSave(tr); };
+      gs.onchange = () => { gs.dataset.man = '1'; rowSave(tr); };
+      dv.querySelector('.q-del').onclick = e => { e.stopPropagation(); const box = dv.parentNode; dv.remove(); if(!box.querySelector('.q-ln')){ const r = dqList.find(x => x.pnu === tr.dataset.pnu); box.insertAdjacentHTML('afterbegin', v86LineHtml(r ? Object.assign(v86Ghost(r)[0], { ph: 0 }) : { sup: V86_SUPS[0], gr: '2.5등급' })); bindLn(box.querySelector('.q-ln')); } rowSave(tr); };
+    };
+    el.querySelectorAll('.dq-q .q-ln').forEach(bindLn);
+    el.querySelectorAll('.dq-q .q-add').forEach(b => b.onclick = e => { e.stopPropagation(); const tr = b.closest('tr'), r = dqList.find(x => x.pnu === tr.dataset.pnu); if(!r) return;
+      const have = [...tr.querySelectorAll('.q-ln:not(.gh) .q-sup')].map(s2 => s2.value), v = v79Init(r), nx = have.some(x => /^주택용/.test(x)) && !have.includes(V79_BIZ) ? { sup: V79_BIZ, gr: v.bizGr } : { sup: v.resSup, gr: v.resGr };
+      b.insertAdjacentHTML('beforebegin', v86LineHtml(nx)); const dv = b.previousElementSibling; bindLn(dv); dv.querySelector('.q-hh').focus(); });
     const openJb = pnu => { const r = results.find(x => x.pnu === pnu) || dqList.find(x => x.pnu === pnu); if(!r) return; if(results.includes(r)) select(r, true); else dqPick(r); };
     el.querySelectorAll('[data-jb]').forEach(b => b.onclick = e => { e.stopPropagation(); openJb(b.dataset.jb); });
     el.querySelectorAll('.dq-q tr[data-pnu]').forEach(tr => tr.onclick = e => { if(e.target.closest('input,select,button')) return; openJb(tr.dataset.pnu); });
     { const act = el.querySelector('.xp-act'); if(act && !act.querySelector('[data-a=fillreg]')){ const b = document.createElement('button'); b.dataset.a = 'fillreg'; b.textContent = '↓ 빈 칸 대장대로 채우기'; b.title = '아직 안 넣은 필지(수요 아님 제외)에 대장 세대·영업 수를 한 번에 넣음 — 다른 곳만 고치면 됨'; act.appendChild(b);
-      b.onclick = () => { const dd = demOf(it); let n = 0; v76QuickRows().forEach(r => { if(dd.x[r.pnu] || gasEntSum(r)) return; const v = v79Init(r); if(!v.res && !v.biz) return; v79Save(r, { res: v.res, biz: v.biz, resSup: v.resSup, resGr: v.resGr, bizGr: v.bizGr }); n++; }); toast(n ? `${n}필지에 대장대로 넣었습니다 — 다른 곳만 고치세요.` : '채울 빈 필지가 없습니다.', 3500); renderDemand(); renderRouteHead(); try{ renderDq(); }catch(e){} }; } }
+      b.onclick = () => { const dd = demOf(it); let n = 0; v76QuickRows().forEach(r => { if(dd.x[r.pnu] || gasEntSum(r)) return; const ls = v86Ghost(r).filter(L1 => L1.ph > 0).map(L1 => ({ sup: L1.sup, gr: L1.gr, hh: L1.ph })); if(!ls.length) return; v86Save(r, ls); n++; }); toast(n ? `${n}필지에 대장대로 넣었습니다 — 다른 곳만 고치세요.` : '채울 빈 필지가 없습니다.', 3500); renderDemand(); renderRouteHead(); try{ renderDq(); }catch(e){} }; } }
     if(V76.focus){ const f = el.querySelector(`tr[data-pnu="${V76.focus}"] .q-hh`); if(f && V76.refocus){ V76.refocus = false; f.focus(); } }
   }catch(e){ log('v76 ③: ' + e.message); }
   v76DemDraw();
@@ -11295,6 +11359,13 @@ qtyMapDraw = function(){
 try{ qtyMapKey = null; renderRouteHead(); }catch(e){}
 
 Object.assign(window.__app || (window.__app = {}), { v76QuickSet, v76Target, v76Step, v76DemDraw, v76DemLayer: () => v76DemLayer.getLayers().length, demOf, nearRouteQuery, setTab, activateRoute, v76Routes: () => routes });
+
+/* v86: 입력이 바뀌면 숫자·분담금·노선 머리·지도 🏠·층별 창을 함께 고침 (③ 표 자체는 입력 중이면 다시 그리지 않음) */
+function v86After(){ clearTimeout(V76.afT); V76.afT = setTimeout(() => { const it = activeRoute(), el = byId('demandPane');
+  try{ if(el && it) { v76Kpi(el, it); gfBoxRefresh(el, it); } }catch(e){} try{ renderRouteHead(); }catch(e){} try{ v76DemDraw(); }catch(e){}
+  try{ const p = byId('dqPanel'); if(p && p.offsetParent !== null){ const ae = p.ownerDocument.activeElement; if(!(ae && p.contains(ae) && /^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName))) renderDq(); } }catch(e){} }, 250); }
+/* 층별 창·필지 창에서 고쳐도 ③ 표·숫자가 따라옴 */
+gasRowSave = (o => function(fb, tr){ const out = o.apply(this, arguments); try{ v86After(); if(curTab === 'demand'){ clearTimeout(V76.rdT2); V76.rdT2 = setTimeout(() => { try{ renderDemand(); }catch(e){} }, 600); } }catch(e){} return out; })(gasRowSave);
 /* ===================== v77: 탭을 덜 오가게 · 노선에서 바로 투자 요소 =====================
    - 노선 머리(투자 판단 · 투자 요소 · ③④ 요약)를 ②③④ 어느 탭에서나 위에 그대로 보임 → 탭을 바꿔도 같은 자리에서 계속 작업
    - 투자 요소(부대공사) 버튼을 노선 머리로: 과속방지턱 · 미끄럼방지포장 · 특수포장 · 투스콘 · 스탠씰 (누르면 바로 지도에 그림, 수량 표시)
@@ -11590,7 +11661,7 @@ renderEditor = (o => function(){ const out = o.apply(this, arguments); try{ v81E
 renderRouteHead = (o => function(){ const out = o.apply(this, arguments); try{ const el = byId('routeHead'); if(el) el.classList.toggle('rh-empty', !activeRoute() && !hasTarget()); v81EdQty(); }catch(e){} return out; })(renderRouteHead);
 
 /* ---------- 수요 카드: KGEOP 면적 ---------- */
-function v81KgArea(r){ const kb = kgBlds(r) || []; return kb.reduce((a, b) => a + (Number(b.garea) || Number(b.barea) || 0), 0); }
+function v81KgArea(r){ const kb = kgBlds(r) || []; return kb.reduce((a, b, i) => a + (kgTotOf(r, b, i, kb.length) || 0), 0); }
 v79Init = (o => function(r){ const v = o.apply(this, arguments);
   try{ const ka = v81KgArea(r);
     if(!v.area && ka){ v.area = ka; v.areaSrc = 'KGEOP'; }
