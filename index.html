@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>노선 필지 조회기 v90</title>
+<title>노선 필지 조회기 v91</title>
 <meta http-equiv="Cache-Control" content="no-cache">
 <style>/* required styles */
 
@@ -809,6 +809,9 @@ body.ppt-pick #map{cursor:crosshair}
 /* v90 */
 .q-apt{margin-top:2px;color:#1864ab} .q-apt .q-fa,.q-fa{color:#495057;font-size:11px;line-height:1.35;white-space:normal} .ge-apt{margin-top:3px;padding:3px 6px;background:#e7f5ff;border-radius:4px}
 .dq-info td{vertical-align:top}
+/* v91: 배경만 찍기 · 막대 접기 */
+body.ppt-bgshot #map .leaflet-map-pane .leaflet-pane:not(.leaflet-tile-pane),body.ppt-bgshot #map .leaflet-control-container,body.ppt-bgshot #mapWrap > *:not(#map),body.ppt-bgshot #toast,body.ppt-bgshot .fpanel,body.ppt-bgshot #popBlocked{visibility:hidden!important}
+#v89Bar.closed{padding:2px 4px;background:rgba(255,255,255,.9)} #v89Bar .vb-tg{font-size:12px;padding:2px 8px;border-radius:12px} #v89Bar.closed .vb-tg{border-color:#adb5bd;color:#495057}
 </style>
 <style>
 :root{
@@ -1578,7 +1581,7 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
 <div id="app">
 <header>
   <div class="hrow">
-    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v90</small></h1>
+    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v91</small></h1>
     <div class="grp">
       <span class="srch-wrap"><input id="search" type="text" placeholder="지번·주소·장소 검색 (예: 하계리 17-29, 17-29)" autocomplete="off"><div id="sugg"></div></span>
       <button id="btnSearch">검색</button><button id="btnJbList" title="지번 여러 개를 붙여 넣어 한꺼번에 조회 (엑셀에서 복사해 붙여넣기 가능)">📋 여러 지번</button>
@@ -3018,19 +3021,19 @@ function kgDiffs(r){
 function kgDiffN(){ return results.filter(r => kgDiffs(r).length).length; }
 function kgDiffTag(r, what){ const d = kgDiffs(r).filter(x => !what || x[0] === what); return d.length ? `<div class="small kgdiff" title="브이월드 자료는 다름 — KGEOP 값으로 표시·판정">브이월드: ${esc(d.map(x => what ? x[1] : x[0] + ' ' + x[1]).join(' · '))}</div>` : ''; }
 /* ===== v38: 건물 정보 카드 — KGEOP '건물 정보' 화면과 같은 항목 (기본정보 + 층별현황) ===== */
-const BK = { plat: ['platArea', 'parea', 'plotArea', 'landArea', 'larea', 'dsArea'], arch: ['archArea', 'barea'], tot: ['totArea', 'garea'], vl: ['vlRatEstmTotArea', 'vlrtEstmTotArea', 'vlRatArea', 'farArea', 'varea'],
-  bc: ['bcRat', 'bcrat', 'bcRt', 'btlRt', 'bldCvrgRat'], fr: ['vlRat', 'vlrat', 'vlRt', 'farRat', 'flrAreaRat'], hh: ['hhld', 'hhldCnt'], ho: ['ho', 'hoCnt'], fm: ['fmly', 'fmlyCnt'], pk: ['pkng', 'totPkngCnt', 'pkngCnt', 'parkCnt', 'prkngCnt'],
+const BK = { plat: ['platArea', 'larea', 'parea', 'plotArea', 'landArea', 'larea', 'dsArea'], arch: ['archArea', 'barea'], tot: ['totArea', 'garea'], vl: ['vlRatEstmTotArea', 'fsiCalcGarea', 'vlrtEstmTotArea', 'vlRatArea', 'farArea', 'varea'],
+  bc: ['bcRat', 'blr', 'bcrat', 'bcRt', 'btlRt', 'bldCvrgRat'], fr: ['vlRat', 'fsi', 'vlrat', 'vlRt', 'farRat', 'flrAreaRat'], hh: ['hhld', 'hhldCnt', 'hehdCnt'], ho: ['ho', 'hoCnt'], fm: ['fmly', 'fmlyCnt'], pk: ['pkng', 'parkCnt', 'totPkngCnt', 'pkngCnt', 'parkCnt', 'prkngCnt'],
   use: ['use', 'purps', 'mainUseNm', 'mainPurpsCdNm', 'mainPurpsNm'], st: ['stru', 'strct', 'struNm', 'strctCdNm', 'strctNm'], uf: ['uflr', 'grnd', 'grndFlrCnt'], bf: ['bflr', 'ugrnd', 'ugrndFlrCnt'], apr: ['useApr', 'useAprvYmd', 'useAprDay'] };
 const bkPick = (o, ks) => { for(const k of ks) if(o && o[k] != null && o[k] !== '' && o[k] !== 0) return o[k]; return null; };
 const bkFuzzy = (o, re) => { if(!o) return null; for(const [k, v] of Object.entries(o)) if(re.test(k) && v != null && v !== '' && v !== 0) return v; return null; };
 function flrNorm(rows){
   const GB = { 10: '지하', 20: '지상', 30: '옥탑', 21: '지상' };
   return (rows || []).map(x => { if(!x) return null;
-    let gb = bkPick(x, ['flrGbCdNm', 'flrGbNm', 'flrSeNm', 'flrSe', 'flrGb', 'flrGbCd']) || bkFuzzy(x, /flrGb|flrSe/i) || ''; if(GB[gb]) gb = GB[gb];
-    const no = bkPick(x, ['flrNoNm', 'flrNm', 'flrNo']) || bkFuzzy(x, /flrNo|flrNm/i) || '';
+    let gb = bkPick(x, ['flrGbCdNm', 'flrGbNm', 'flrGbnNm', 'flrSeNm', 'flrSe', 'flrGb', 'flrGbCd']) || bkFuzzy(x, /flrGb|flrSe/i) || ''; if(GB[gb]) gb = GB[gb];
+    const no = bkPick(x, ['flrNoNm', 'flrNm', 'flrNo', 'flr']) || bkFuzzy(x, /flrNo|flrNm/i) || '';
     const st = bkPick(x, ['strctCdNm', 'strctNm', 'struNm', 'etcStrct']) || bkFuzzy(x, /stru|strct/i) || '';
     const mu = bkPick(x, ['mainPurpsCdNm', 'mainPurpsNm', 'mainUseNm', 'useNm', 'purpsNm', 'prposNm']) || bkFuzzy(x, /^(?!.*etc).*(purps|prpos|use).*nm$/i) || '', eu = bkPick(x, ['etcPurps', 'etcUse', 'etcPurpsNm']) || '';
-    const ar = Number(bkPick(x, ['area', 'flrArea', 'flrAr', 'totArea', 'ar']) || bkFuzzy(x, /area$|Ar$/)) || null;
+    const ar = Number(bkPick(x, ['area', 'btmArea', 'flrArea', 'flrAr', 'totArea', 'ar']) || bkFuzzy(x, /area$|Ar$/)) || null;
     return { gb: String(gb), no: String(no), st: String(st), use: mu && eu && !String(mu).includes(eu) ? `${mu}(${eu})` : String(mu || eu), ar };
   }).filter(f => f && (f.no || f.use || f.ar));
 }
@@ -3171,7 +3174,7 @@ function shortUse(t){ t = String(t || '');
 function flrNoShort(f){ const g = String(f.gb || ''), n = String(f.no || ''); const d = (n.match(/\d+/) || [''])[0];
   if(/옥탑/.test(g + n)) return '옥탑' + (d && d !== '1' ? d : ''); if(/지하/.test(g + n)) return 'B' + (d || ''); return (d || n) + 'F'; }
 /* ===== v86: KGEOP 건물 세대·가구·호 · 연면적 — 키 이름이 달라도 찾고, 없으면 건축물대장 표제부·층별 합으로 ===== */
-const KG_HH_RE = /^(hhld|hshld|hsehld|sedae)/i, KG_FM_RE = /^(fmly|gagu)/i, KG_HO_RE = /^ho(Cnt|Co|Num|Su)?$/i, KG_TOT_RE = /^(garea|tot_?ar(ea)?|totarea|bld_?tot_?ar(ea)?|bldg_?tot_?ar(ea)?|total_?ar(ea)?)$/i;
+const KG_HH_RE = /^(hhld|hehd|hshld|hsehld|sedae)/i, KG_FM_RE = /^(fmly|gagu)/i, KG_HO_RE = /^ho(Cnt|Co|Num|Su)?$/i, KG_TOT_RE = /^(garea|tot_?ar(ea)?|totarea|bld_?tot_?ar(ea)?|bldg_?tot_?ar(ea)?|total_?ar(ea)?)$/i;
 function kgNumKey(o, re){ if(!o) return null; for(const [k, v] of Object.entries(o)){ if(!re.test(k) || v == null || v === '') continue; const n = Number(String(v).replace(/[,\s]|㎡/g, '')); if(isFinite(n) && n > 0) return n; } return null; }
 function kgRegOf(r, b, i, n){
   const regs = (r && r.bld || []).filter(x => !/부속/.test(x.main || '')), all = r && r.bld || []; if(!all.length) return null;
@@ -3201,6 +3204,9 @@ function kgHhList(r){
   const regOn = R.hh + R.fm + R.ho > 0;
   const fromReg = () => { const used = new Set(); L = kb.map((b, i) => { if(isAt(b) && n > 1) return { hh: 0, fm: 0, ho: 0, src: 'reg' }; let g2 = kgRegOf(r, b, i, n); if(g2 && used.has(g2)) g2 = null; if(g2) used.add(g2); return g2 ? { hh: g2.hhld || 0, fm: g2.fmly || 0, ho: g2.ho || 0, src: 'reg' } : { hh: 0, fm: 0, ho: 0, src: 'reg' }; });
     if(sum(L, 'hh') + sum(L, 'fm') + sum(L, 'ho') < R.hh + R.fm + R.ho){ L = L.map(() => ({ hh: 0, fm: 0, ho: 0, src: 'reg' })); L[mainI] = Object.assign({}, R, { src: 'reg' }); } };
+  /* v91: 새 수집기는 KGEOP 건물 정보의 세대(hehdCnt)·가구·호를 건물마다 그대로 담음(b.hhld 등) → 그 값은 믿고, 대장으로 덮지 않음 */
+  const explicit = kb.some(b => [b.hhld, b.fmly, b.ho].some(v => v != null && v !== ''));
+  if(explicit){ if(L.every(zero) && regOn) fromReg(); return L; }
   if(regOn && (L.every(zero) || sum(L, 'hh') > R.hh || sum(L, 'fm') > R.fm || sum(L, 'ho') > R.ho)) fromReg();
   else if(!regOn){
     const nz = L.filter(x => !zero(x)); if(nz.length > 1 && nz.every(x => x.hh === nz[0].hh && x.fm === nz[0].fm && x.ho === nz[0].ho)){ const keep = L.findIndex(x => !zero(x)); L = L.map((x, i) => i === keep ? x : { hh: 0, fm: 0, ho: 0, src: x.src }); }
@@ -3820,7 +3826,8 @@ function kgClean(x, at){
     ownChg: S(x.ownChg), ownChgDe: S(x.ownChgDe), lastMove: S(x.lastMove), lastMoveDe: S(x.lastMoveDe), jiga: S(x.jiga), jigaDe: S(x.jigaDe), x: N(x.x), y: N(x.y),
     geom: typeof x.geom === 'string' && x.geom.length < 300000 ? x.geom : '',
     moves: (Array.isArray(x.moves) ? x.moves : []).slice(0, 40).map(m => ({ de: S(m.de), why: S(m.why), jimok: S(m.jimok), area: N(m.area) })),
-    blds: (Array.isArray(x.blds) ? x.blds : []).slice(0, 20).map(b => ({ id: S(b.id), kind: S(b.kind), name: S(b.name), dong: S(b.dong), barea: N(b.barea), garea: N(b.garea), use: S(b.use), stru: S(b.stru), uflr: S(b.uflr), bflr: S(b.bflr), useApr: S(b.useApr), rep: S(b.rep), rel: S(b.rel), err: b.err ? S(b.err) : '', raw: kgPrim(b.raw), top: b.top ? kgPrim(b.top) : undefined, flr: Array.isArray(b.flr) ? b.flr.slice(0, 60).map(kgPrim) : undefined })),
+    units: (Array.isArray(x.units) ? x.units : []).slice(0, 400).map(u => ({ flr: S(u.flr).slice(0, 6), ho: S(u.ho).slice(0, 12), dong: S(u.dong).slice(0, 12), ar: N(u.ar) })),
+    blds: (Array.isArray(x.blds) ? x.blds : []).slice(0, 20).map(b => ({ hhld: N(b.hhld), fmly: N(b.fmly), ho: N(b.ho), id: S(b.id), kind: S(b.kind), name: S(b.name), dong: S(b.dong), barea: N(b.barea), garea: N(b.garea), use: S(b.use), stru: S(b.stru), uflr: S(b.uflr), bflr: S(b.bflr), useApr: S(b.useApr), rep: S(b.rep), rel: S(b.rel), err: b.err ? S(b.err) : '', raw: kgPrim(b.raw), top: b.top ? kgPrim(b.top) : undefined, flr: Array.isArray(b.flr) ? b.flr.slice(0, 60).map(kgPrim) : undefined })),
     bk: x.bk === undefined ? undefined : !!x.bk, v: N(x.v), diag: kgDiagClean(x.diag) };
 }
 /* 건물 원자료: 숫자·짧은 글만, 소유자·주소·연락처 같은 칸은 버림 */
@@ -4264,7 +4271,8 @@ async function kgCollect(PRE, RELAY, OPT){
         jimok: pick('lndcgrNm') || pick('lndcgrCodeNm') || '', area: arPick(), scale: pick('scNm') || '', ownType: pick('posesnTyNm') || pick('posesnSeCodeNm') || '', shareCnt: num(pick('pblonsipNmprCo')),
         ownChg: pick('ownshipChgcsNm') || '', ownChgDe: pick('ownshipChangeDe') || '', lastMove: pick('ladMvmnResnNm') || '', lastMoveDe: pick('ladMvmnDe') || '',
         jiga: J.indvdlzPblntfPclnd || findKey(sm, 'indvdlzPblntfPclnd') || '', jigaDe: J.stdrDe || '',
-        moves: (d.moveHistList || []).map(m => ({ de: m.ladMvmnDe, why: m.ladMvmnResnNm, jimok: m.lndcgrNm, area: num(m.lndpclAr) })), blds: [] };
+        moves: (d.moveHistList || []).map(m => ({ de: m.ladMvmnDe, why: m.ladMvmnResnNm, jimok: m.lndcgrNm, area: num(m.lndpclAr) })), blds: [],
+        units: (() => { const A = Array.isArray(d.aptPrcRst) && d.aptPrcRst.length ? d.aptPrcRst.map(x => ({ flr: String(x.bdflrNo ?? '').slice(0, 6), ho: String(x.bdhNm ?? '').slice(0, 12), dong: String(x.bulddongNm ?? '').slice(0, 12), ar: num(x.aphusAproAr) })) : (Array.isArray(d.buildsAgbldgDongFlrHoSil) ? d.buildsAgbldgDongFlrHoSil.map(x => ({ flr: String(x.bdflrNm ?? '').slice(0, 6), ho: String(x.bdhNm ?? '').slice(0, 12), dong: String(x.bulddongNm ?? '').slice(0, 12), ar: null })) : []); const seen = new Set(); return A.filter(u => { const k = u.dong + '|' + u.ho; if(seen.has(k)) return false; seen.add(k); return true; }).slice(0, 400); })() };
       const bacc = findBlds({ parcel: d, summary: sm || {} }, '', { keys: [], list: [], seen: [] });
       diag.bldKeys = bacc.keys; diag.bldSeen = [...new Set(bacc.seen)]; it.bk = bacc.keys.length > 0 || bacc.seen.length > 0;
       diag.ledger = L0 && Object.keys(L0).length ? 'ok' : '비어 있음';
@@ -4273,8 +4281,8 @@ async function kgCollect(PRE, RELAY, OPT){
       const detail = async b => {
         const id = b.buldIdno || b.bldgIdno;
         const bi = { id, kind: b.buldKndNm || '', name: b.buldNm || '', barea: num(b.barea), garea: num(b.garea), use: b.mainUseNm || b.mainPurpsNm || '', dong: b.dongNm || '' };
-        try{ const r = await get(`/geopass/api/estateOne-bldg-info.do?buldKndCode=${encodeURIComponent(b.buldKndCode || '')}&pnu=${c.pnu}&buldIdno=${encodeURIComponent(id || '')}`); const v = r.resultVo || first(r) || {};
-          Object.assign(bi, { barea: num(v.barea) != null ? num(v.barea) : bi.barea, garea: num(v.garea) != null ? num(v.garea) : bi.garea, use: v.mainUseNm || bi.use, stru: v.struNm || '', uflr: v.uflr || '', bflr: v.bflr || '', useApr: v.useAprvYmd || '', rep: v.repJibun || '', rel: v.relJibun || '' });
+        try{ const r = await get(`/geopass/api/estateOne-bldg-info.do?buldKndCode=${encodeURIComponent(b.buldKndCode || '')}&pnu=${c.pnu}&buldIdno=${encodeURIComponent(id || '')}`); const v = r.resultVo || r.bldgInfoDetail || (r.flrList && !r.resultVo ? (findArr(r, x => 'hehdCnt' in x && x.hehdCnt != null) || [])[0] : null) || first(r) || {};
+          Object.assign(bi, { hhld: num(v.hehdCnt ?? v.hhldCnt), fmly: num(v.fmlyCnt), ho: num(v.hoCnt), barea: num(v.barea) != null ? num(v.barea) : bi.barea, garea: num(v.garea) != null ? num(v.garea) : bi.garea, use: v.mainUseNm || bi.use, stru: v.struNm || '', uflr: v.uflr || '', bflr: v.bflr || '', useApr: v.useAprvYmd || '', rep: v.repJibun || '', rel: v.relJibun || '' });
           bi.raw = prim(v);
           /* v86: 세대·가구·호·연면적이 다른 묶음(목록 항목·다른 객체)에 있어도 담음 — 이름만 맞으면 */
           { const add = o => { Object.entries(prim(o)).forEach(([k, x]) => { if(bi.raw[k] == null && Object.keys(bi.raw).length < 120) bi.raw[k] = x; }); };
@@ -4293,6 +4301,12 @@ async function kgCollect(PRE, RELAY, OPT){
         return bi;
       };
       for(let k = 0; k < todo.length; k += 3) it.blds.push(...await Promise.all(todo.slice(k, k + 3).map(detail)));
+      /* v91: 건물 상세에 세대(hehdCnt)·연면적이 없으면 KGEOP '건물 정보'의 표제부 요약(estateSummary.bldgInfoDetail)으로 — 건물 하나일 때만 그 건물에, 여럿이면 필지 값(top)으로 */
+      if(it.blds.length && it.blds.every(b => b.hhld == null && b.fmly == null && b.ho == null)){
+        try{ if(!sm){ await sleep(80); sm = await get('/geopass/api/estateSummary.do?pnu=' + c.pnu); diag.st.summary = 'ok(세대)'; } const bd = sm && sm.bldgInfoDetail;
+          if(bd && typeof bd === 'object'){ const one = it.blds.filter(b => !/부속/.test(b.kind || '')); const put = { hhld: num(bd.hehdCnt ?? bd.hhldCnt), fmly: num(bd.fmlyCnt), ho: num(bd.hoCnt) };
+            if(one.length === 1){ Object.assign(one[0], put); if(one[0].garea == null && num(bd.garea) != null) one[0].garea = num(bd.garea); if(!one[0].use && bd.mainUseNm) one[0].use = bd.mainUseNm; Object.entries(prim(bd)).forEach(([k2, x2]) => { if(one[0].raw && one[0].raw[k2] == null) one[0].raw[k2] = x2; }); }
+            else it.blds.forEach(b => { b.top = Object.assign({}, b.top || {}, { hehdCnt: put.hhld, fmlyCnt: put.fmly, hoCnt: put.ho, garea: num(bd.garea) }); }); } }catch(e){ diag.st.summary = diag.st.summary || String(e.message || e); } }
       it.diag = diag;
       if(!it.jimok && it.area == null && !it.blds.length && diag.st.parcel !== 'ok'){ out.push({ q, pnu: c.pnu, err: '토지 정보 못 받음: ' + diag.st.parcel, diag }); continue; }
       out.push(it);
@@ -11957,12 +11971,13 @@ async function pptCompose(sp){
   const ox = lng2x(a[0], z), oy = lat2y(a[3], z), s = PPT_W / (lng2x(a[2], z) - ox), Hs = (lat2y(a[1], z) - oy) * s;
   const cv = document.createElement('canvas'); cv.width = PPT_W; cv.height = PPT_H; const ctx = cv.getContext('2d'); ctx.fillStyle = '#e9ecef'; ctx.fillRect(0, 0, PPT_W, PPT_H);
   const dy = (PPT_H - Hs) / 2, layers = o.base === 'Base' ? ['Base'] : ['Satellite'], n = Math.pow(2, z); let ok = 0, fail = 0;
-  if(tileCors === null) tileCors = await testTileCors();
-  for(const ly of layers){ const jobs = [];
+  if(sp.bgId){ try{ const im = await pptBgImg(sp.bgId); if(im){ ctx.drawImage(im, 0, dy, PPT_W, Hs); ok = 1; } }catch(e){} } /* v91: 화면에서 잡은 배경 */
+  if(!ok && tileCors === null) tileCors = await testTileCors();
+  for(const ly of (ok ? [] : layers)){ const jobs = [];
     for(let tx = Math.floor(ox / 256); tx <= Math.floor((ox + PPT_W / s) / 256); tx++) for(let ty = Math.floor((oy - dy / s) / 256); ty <= Math.floor((oy + (PPT_H - dy) / s) / 256); ty++){ if(ty < 0 || ty >= n) continue;
       jobs.push(loadImg(tileUrl(ly, z, ty, ((tx % n) + n) % n)).then(im => { ctx.drawImage(im, (tx * 256 - ox) * s, (ty * 256 - oy) * s + dy, 256 * s + .5, 256 * s + .5); ok++; }).catch(() => { fail++; })); }
     await Promise.all(jobs); }
-  if(!ok) throw new Error(tileCors === false ? '배경 사진을 그림으로 읽을 수 없습니다(브이월드 타일 권한) — 브이월드 키·등록 주소를 확인하세요' : '배경 사진을 받지 못했습니다');
+  if(!ok){ /* v91: 배경 사진을 못 읽어도 깨진 그림 대신 회색 바탕 + 안내 (선·필지·제목은 그대로) */ ctx.fillStyle = '#dee2e6'; ctx.fillRect(0, 0, PPT_W, PPT_H); ctx.save(); ctx.fillStyle = '#868e96'; ctx.font = 'bold 22px "Malgun Gothic", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('배경 사진을 그림으로 읽을 수 없어 빈 바탕으로 그렸습니다 — 위 줄 [📸 슬라이드+]로 화면에서 영역을 잡으면 사진이 들어갑니다', PPT_W / 2, PPT_H - 24); ctx.restore(); }
   const P = c => [(lng2x(c[0], z) - ox) * s, (lat2y(c[1], z) - oy) * s + dy];
   const zEff = z + Math.log2(s);
   /* 지적선·도시계획도로·필지 색·지번 — 기존 그림 함수 사용(노선은 아래서 직접) */
@@ -12351,12 +12366,17 @@ detailRenewNow = (o => function(){ const out = o.apply(this, arguments);
 /* ---------- 공동주택: 총 세대 + 층별 면적 ---------- */
 const APT_RE = /공동주택|아파트|연립|다세대|다가구|다중주택|빌라|기숙사|도시형생활/;
 function v90Apt(r){ let L0 = []; try{ L0 = flrLines(r); }catch(e){ return null; }
-  const out = L0.filter(b => !b.atch).map(b => { const use = [b.main].concat(b.fl.map(f => f.use)).find(u => APT_RE.test(u || '')) || ''; const n = Math.max(b.hh || 0, b.ho || 0, b.fm || 0);
-    if(!use || n < 2) return null; const unit = b.hh ? '세대' : b.ho ? '호' : '가구';
+  const U = ((kgOf(r) || {}).units || []), mains = L0.filter(b => !b.atch);
+  /* KGEOP 동·층·호 목록 → 층별 호 수 (1F 1호 · 2F 2호 …) */
+  const byF = new Map(); U.forEach(u => { const f = (String(u.flr).match(/-?\d+/) || [''])[0]; if(f !== '') byF.set(f, (byF.get(f) || 0) + 1); });
+  const hoTxt = [...byF.entries()].sort((a2, b2) => Number(a2[0]) - Number(b2[0])).map(([f, n]) => `${Number(f) < 0 ? 'B' + (-f) : f + 'F'} ${n}호`);
+  const out = mains.map(b => { const use = [b.main].concat(b.fl.map(f => f.use)).find(u => APT_RE.test(u || '')) || ''; let n = Math.max(b.hh || 0, b.ho || 0, b.fm || 0), unit = b.hh ? '세대' : b.ho ? '호' : '가구';
+    if(n < 2 && mains.length === 1 && U.length >= 2){ n = U.length; unit = '세대(호)'; }
+    if(!use || n < 2) return null;
     const fa = b.fl.filter(f => f.ar > 0).map(f => `${flrNoShort(f)} ${fmtM2(f.ar)}㎡`);
-    return { name: b.name || '', use: shortUse(use) || use, n, unit, fa, tot: b.fl.reduce((a, f) => a + (Number(f.ar) || 0), 0) || b.tot || 0 }; }).filter(Boolean);
+    return { ho: mains.length === 1 ? hoTxt : [], name: b.name || '', use: shortUse(use) || use, n, unit, fa, tot: b.fl.reduce((a, f) => a + (Number(f.ar) || 0), 0) || b.tot || 0 }; }).filter(Boolean);
   return out.length ? out : null; }
-function v90AptHtml(r){ const A = v90Apt(r); if(!A) return ''; return A.map(a => `<div class="small q-apt"><b>🏢 ${esc(a.use)}${a.name ? ' ' + esc(a.name) : ''} 총 ${a.n}${a.unit}</b>${a.fa.length ? `<div class="q-fa" title="층별 면적 — 세대는 층마다 나누지 않고 총 세대로">층별 면적 ${esc(a.fa.join(' · '))}${a.tot ? ` (합 ${fmtM2(a.tot)}㎡)` : ''}</div>` : ''}</div>`).join(''); }
+function v90AptHtml(r){ const A = v90Apt(r); if(!A) return ''; return A.map(a => `<div class="small q-apt"><b>🏢 ${esc(a.use)}${a.name ? ' ' + esc(a.name) : ''} 총 ${a.n}${a.unit}</b>${a.fa.length ? `<div class="q-fa" title="층별 면적 — 세대는 층마다 나누지 않고 총 세대로">층별 면적 ${esc(a.fa.join(' · '))}${a.tot ? ` (합 ${fmtM2(a.tot)}㎡)` : ''}</div>` : ''}${a.ho && a.ho.length ? `<div class="q-fa" title="KGEOP 동·층·호 목록">층별 호수 ${esc(a.ho.join(' · '))}</div>` : ''}</div>`).join(''); }
 /* ③ 줄: 공동주택이면 대장 칸에 총 세대·층별 면적 */
 v76QuickHtml = (o => function(it){ let h = o.apply(this, arguments);
   try{ const box = document.createElement('div'); box.innerHTML = h; box.querySelectorAll('tr[data-pnu]').forEach(tr => { const r = dqList.find(x => x.pnu === tr.dataset.pnu); if(!r) return; const ah = v90AptHtml(r); if(!ah) return; const reg = tr.querySelector('.q-reg'); if(reg) reg.insertAdjacentHTML('afterend', ah); });
@@ -12397,6 +12417,78 @@ function v90KgMenu(){ const mm = byId('moreMenu'); if(!mm || byId('mmKg')) retur
 uiSimple = (o => function(){ const out = o.apply(this, arguments); try{ setTimeout(v90KgMenu, 80); }catch(e){} return out; })(uiSimple);
 setTimeout(v90KgMenu, 150);
 document.addEventListener('keydown', e => { if(e.ctrlKey || e.metaKey || e.altKey) return; const t = e.target; if(t && /^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)) return; if(e.key === 'g' || e.key === 'G'){ e.preventDefault(); openKgPanel(); } });
+/* ===================== v91: 슬라이드 = 내가 잡은 영역 · 수요 완료한 필지는 색 빼기 · 투자 요소 막대 접기 =====================
+   - [📸 슬라이드+]: 누르고 지도에서 끌어 영역(16:9) → 한 장. 그냥 누르면(끌지 않으면) 지금 화면 전체.
+     브이월드 타일을 그림으로 읽을 수 없는 환경(대부분 — 타일 권한)에서는 화면 공유(이 탭)로 '배경만'(위성/일반 지도 타일) 찍어 두고,
+     선·필지·제목·범례·축척은 지금처럼 고른 스타일로 그 위에 다시 그림 → 미리보기·PPT에 사진이 깨지지 않음. 배경 그림은 IndexedDB 'kgeopPpt'.
+   - ③ 주변 건물 지도: 수정·완료(세대 입력)했거나 제외한 필지는 색을 빼고 회색 점선만 → 남은 필지만 색으로 보임.
+   - 지도 위 투자 요소·할증 막대: 평소엔 작은 [⚒ 투자 요소 ▸] 하나, 누르면 펼침(LS v91BarOpen, 누를 때만 씀). 그리는 중엔 저절로 펼침. */
+/* ---------- 배경 그림 저장 ---------- */
+const PPTDB = (() => { let dbp = null; const open = () => dbp || (dbp = new Promise((res, rej) => { try{ const rq = indexedDB.open('kgeopPpt', 1); rq.onupgradeneeded = () => rq.result.createObjectStore('img'); rq.onsuccess = () => res(rq.result); rq.onerror = () => rej(rq.error); }catch(e){ rej(e); } }));
+  const tx = (m, fn) => open().then(db => new Promise((res, rej) => { const t = db.transaction('img', m), r = fn(t.objectStore('img')); t.oncomplete = () => res(r && r.result); t.onerror = () => rej(t.error); }));
+  return { put: (k, v) => tx('readwrite', s2 => s2.put(v, k)), get: k => tx('readonly', s2 => s2.get(k)) }; })();
+const PPT_BG = new Map();
+async function pptBgImg(id){ let u = PPT_BG.get(id); if(!u){ u = await PPTDB.get(id).catch(() => null); if(u) PPT_BG.set(id, u); } if(!u) return null;
+  return new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = u; }); }
+/* 타일을 그림으로 읽을 수 있는지 미리 한 번 (키가 있을 때) */
+setTimeout(() => { try{ if(cfg.key && tileCors === null) testTileCors().then(v => { if(tileCors === null) tileCors = v; }); }catch(e){} }, 2500);
+
+/* ---------- 📸 슬라이드+ = 영역 잡기 ---------- */
+function v91Pick(){ return new Promise(resolve => {
+  const el = map.getContainer(); let a = null, rc = null, done = false; map.dragging.disable(); document.body.classList.add('ppt-pick');
+  toast('📸 지도에서 끌어 슬라이드 영역을 잡으세요 (16:9) · 그냥 누르면 지금 화면 전체 · Esc 취소', 6000);
+  const fin = v => { if(done) return; done = true; el.removeEventListener('mousedown', down, true); document.removeEventListener('mousemove', mv, true); document.removeEventListener('mouseup', up, true); document.removeEventListener('keydown', key, true); map.dragging.enable(); document.body.classList.remove('ppt-pick'); if(rc) map.removeLayer(rc); resolve(v); };
+  const down = e => { if(e.button !== 0) return; e.preventDefault(); e.stopPropagation(); a = map.mouseEventToLatLng(e); rc = L.rectangle([a, a], { color: '#f08c00', weight: 2, dashArray: '6 4', fillOpacity: .08, interactive: false }).addTo(map); };
+  const mv = e => { if(!a) return; const b = map.mouseEventToLatLng(e), f = pptFix169([Math.min(a.lng, b.lng), Math.min(a.lat, b.lat), Math.max(a.lng, b.lng), Math.max(a.lat, b.lat)]); rc.setBounds([[f[1], f[0]], [f[3], f[2]]]); };
+  const up = e => { if(!a) return; e.preventDefault(); e.stopPropagation(); const B = rc.getBounds(), px = map.latLngToContainerPoint(B.getNorthEast()).distanceTo(map.latLngToContainerPoint(B.getSouthWest()));
+    if(px > 20) fin([B.getWest(), B.getSouth(), B.getEast(), B.getNorth()]); else { const v = map.getBounds(); fin(pptFix169([v.getWest(), v.getSouth(), v.getEast(), v.getNorth()])); } };
+  const key = e => { if(e.key === 'Escape'){ e.stopPropagation(); fin(null); } };
+  el.addEventListener('mousedown', down, true); document.addEventListener('mousemove', mv, true); document.addEventListener('mouseup', up, true); document.addEventListener('keydown', key, true); }); }
+/* 화면 공유로 배경(타일)만 찍어 영역만큼 잘라 냄 */
+async function v91ShotBg(st, area){
+  document.body.classList.add('ppt-bgshot'); await sleep(250);
+  try{ const mc = map.getContainer().getBoundingClientRect(), p1 = map.latLngToContainerPoint([area[3], area[0]]), p2 = map.latLngToContainerPoint([area[1], area[2]]);
+    const left = Math.max(0, p1.x), top = Math.max(0, p1.y), right = Math.min(mc.width, p2.x), bottom = Math.min(mc.height, p2.y);
+    const cv = await shotFrame(st, { getBoundingClientRect: () => ({ left: mc.left + p1.x, top: mc.top + p1.y, width: p2.x - p1.x, height: p2.y - p1.y }) });
+    const out = document.createElement('canvas'); out.width = Math.min(1920, cv.width); out.height = Math.round(out.width * cv.height / cv.width); const c2 = out.getContext('2d'); c2.fillStyle = '#e9ecef'; c2.fillRect(0, 0, out.width, out.height); c2.drawImage(cv, 0, 0, out.width, out.height);
+    if(left > p1.x || top > p1.y || right < p2.x || bottom < p2.y){ /* 화면 밖으로 나간 부분은 회색 */ }
+    return out.toDataURL('image/jpeg', .88);
+  } finally { document.body.classList.remove('ppt-bgshot'); } }
+async function v91Snap(){
+  const it = activeRoute(); let stP = null;
+  if(tileCors !== true){ try{ stP = shotGetStream(); stP.catch(() => {}); }catch(e){ stP = null; } }   /* 누른 순간에 화면 공유를 물어야 함 */
+  const area = await v91Pick(); if(!area){ toast('슬라이드 만들기를 취소했습니다.', 2500); return; }
+  const ids = it ? [it.id] : [], styles = {}; ids.forEach(id => styles[id] = pptStyleOf(id));
+  const sp = { area, opt: pptOpt(), routes: ids, styles, title: it ? it.name : '지도', note: '' };
+  if(tileCors !== true && stP){ try{ const st = await stP; status('📸 배경 찍는 중…'); const u = await v91ShotBg(st, area); const id = 'bg' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); await PPTDB.put(id, u); PPT_BG.set(id, u); sp.bgId = id; sp.opt = Object.assign({}, sp.opt, { base: map.hasLayer && typeof satLayer !== 'undefined' && map.hasLayer(satLayer) ? 'Satellite' : sp.opt.base }); status(''); }
+    catch(e){ toast('화면 공유가 안 돼 배경 사진 없이 만듭니다 — 다음에 [이 탭] 공유를 허용하면 사진이 들어갑니다.', 7000); } }
+  const L0 = pptSlides(); L0.push(sp); pptSave(); try{ PPT.thumbs.clear(); }catch(e){}
+  toast(`📸 슬라이드 ${L0.length}장째 추가${it ? ` — ${it.name}` : ''}. 다른 노선을 열고 또 누르면 이어서 쌓입니다.`, 6000, { label: '📊 PPT로 내보내기', fn: () => pptExport() });
+  try{ if(byId('pptPanel') && byId('pptPanel').style.display !== 'none'){ PPT.tmp = null; pptRender(); } }catch(e){} }
+v89SnapSlide = v91Snap;
+{ const b = byId('sbSnap'); if(b){ b.onclick = v91Snap; b.title = '눌러서 지도에서 영역을 끌어 잡으면 슬라이드 한 장 (그냥 누르면 지금 화면) — 노선을 바꿔 가며 여러 장 → 📑에서 PPT'; } }
+v89PptBtn = (o => function(){ const out = o.apply(this, arguments); try{ const b = byId('sbSnap'); if(b){ b.onclick = v91Snap; b.title = '눌러서 지도에서 영역을 끌어 잡으면 슬라이드 한 장 (그냥 누르면 지금 화면) — 노선을 바꿔 가며 여러 장 → 📑에서 PPT'; } }catch(e){} return out; })(v89PptBtn);
+setTimeout(() => { try{ v89PptBtn(); }catch(e){} }, 200);
+
+/* ---------- ③ 완료한 필지는 지도에서 색 빼기 ---------- */
+function v91Done(pnu){ try{ const d = demOf(); return pnuHasHh(pnu) || !!(d && (d.x[pnu] || (d.pot && d.pot[pnu]))); }catch(e){ return false; } }
+drawDq = (o => function(){ if(!(dqOpt && dqOpt.near)) return o.apply(this, arguments);
+  dqLayer.eachLayer(l => { if(l._dqp) dqLayer.removeLayer(l); });
+  dqList.forEach(r => { if(dqJm && jimokName(r) !== dqJm) return; if(dqCat && !DQ_CAT[dqCat](bldUse(r), r)) return; const col = COLORS[r.ownerClass] || '#868e96', done = v91Done(r.pnu);
+    const lyr = L.geoJSON(r.feature, { style: done ? { color: '#868e96', weight: 1, dashArray: '3 4', fill: true, fillOpacity: 0 } : { color: col, weight: 1.5, fillColor: col, fillOpacity: .22 } });
+    lyr._dqp = true; lyr.on('click', e => { L.DomEvent.stop(e); dqPick(r); }).bindTooltip(`${esc(riJibun(r.addr, r.jibun))} ${esc(jimokName(r))} · ${esc(ownerText(r) || '-')}${done ? ' · 입력 완료' : ''}`, { sticky: true }); lyr.addTo(dqLayer); }); })(drawDq);
+v86After = (o => function(){ const out = o.apply(this, arguments); try{ if(dqOpt && dqOpt.near) drawDq(); }catch(e){} return out; })(v86After);
+renderDemand = (o => function(){ const out = o.apply(this, arguments); try{ if(dqOpt && dqOpt.near && dqList.length) drawDq(); }catch(e){} return out; })(renderDemand);
+
+/* ---------- 투자 요소 막대 접기 ---------- */
+v89BarHtml = (o => function(){ const open = LS.get('v91BarOpen', '0') === '1' || !!qtyDraw || !!surDraw;
+  if(!open){ const it = activeRoute(), n = it && it.qty ? qtyOf(it).items.reduce((a, x) => a + ((x.geo || []).length), 0) : 0, S = it ? surSummary(it) : { n: 0 };
+    return `<button class="vb-tg" data-vbt="1" title="투자 요소(부대공사)·할증 그리기 펼치기">⚒ 투자 요소${n || S.n ? ` <b>${n + S.n}</b>` : ''} ▸</button>`; }
+  return o.apply(this, arguments) + `<button class="vb-tg" data-vbt="0" title="접기">▴</button>`; })(v89BarHtml);
+v89BarRender = (o => function(force){ const b0 = byId('v89Bar'), open = LS.get('v91BarOpen', '0') === '1' || !!qtyDraw || !!surDraw; if(b0 && b0._open !== open){ b0._sig = ''; b0._open = open; }
+  const out = o.apply(this, arguments); const b = byId('v89Bar'); if(b){ b.classList.toggle('closed', !open); b.querySelectorAll('[data-vbt]').forEach(x => x.onclick = () => { LS.set('v91BarOpen', x.dataset.vbt); b._sig = ''; v89BarRender(true); }); } return out; })(v89BarRender);
+qtyDrawEnd = (o => function(){ const out = o.apply(this, arguments); try{ const b = byId('v89Bar'); if(b) b._sig = ''; v89BarRender(true); }catch(e){} return out; })(qtyDrawEnd);
+Object.assign(window.__app, { v91Snap, v91Done, pptBgImg, tileCorsSet: v => { tileCors = v; } });
 })();
 </script>
 </body>
