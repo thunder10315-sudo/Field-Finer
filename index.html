@@ -11379,9 +11379,9 @@ function v76Head(){
     if(v76Peers().length > 1 && !top.querySelector('.rh-step')){ const s = document.createElement('span'); s.className = 'rh-step'; s.innerHTML = '<button data-st="-1" title="이전 노선 ( [ )">◀</button><button data-st="1" title="다음 노선 ( ] )">▶</button>'; nm.after(s); s.querySelectorAll('[data-st]').forEach(b => b.onclick = () => v76Step(Number(b.dataset.st))); } }
   if(results.length && !top.querySelector('.rh-kg')){ const k = v76KgCount(); if(k.n){ const b = document.createElement('button'); const all = k.ok >= k.n;
     b.className = 'rh-kg ' + (all ? 'ok' : k.err ? 'err' : 'wait'); b.textContent = `K ${k.ok}/${k.n}${k.err ? ' · 실패 ' + k.err : ''}`;
-    b.title = all ? 'KGEOP 정보를 모든 필지에 받았습니다' : (kgLink || kgExt) ? '눌러서 못 받은 필지를 KGEOP에서 한 번에 받기' : '눌러서 KGEOP 연결 (연결되면 못 받은 필지를 한 번에 받음)';
-    b.onclick = () => { const miss = results.filter(r => !r.single && !kgOf(r)).map(r => r.pnu); if(!miss.length){ toast('KGEOP 정보를 모두 받았습니다.', 2500); return; }
-      if(kgLink || kgExt){ kgEnqueue(miss, true); toast(`KGEOP에서 ${miss.length}필지 받는 중…`, 3000); } else { V76.kgWant = true; openKgPanel(); } };
+    b.title = all ? 'KGEOP 정보를 모든 필지에 받았습니다 — 눌러서 🔗 KGEOP 창 (화면 기록·요청 주소 모으기)' : (kgLink || kgExt) ? '눌러서 못 받은 필지를 KGEOP에서 한 번에 받기' : '눌러서 KGEOP 연결 (연결되면 못 받은 필지를 한 번에 받음)';
+    b.onclick = () => { const miss = results.filter(r => !r.single && !kgOf(r)).map(r => r.pnu); if(!miss.length){ openKgPanel(); return; }
+      if(kgLink || kgExt){ kgEnqueue(miss, true); toast(`KGEOP에서 ${miss.length}필지 받는 중…`, 4000, { label: '🔗 KGEOP 창', fn: () => openKgPanel() }); } else { V76.kgWant = true; openKgPanel(); } };
     top.appendChild(b); } }
 }
 /* KGEOP가 연결되면(사용자가 [K]를 눌렀던 경우) 못 받은 필지를 바로 받음 */
@@ -12391,6 +12391,12 @@ function v90RecText(r){ const L0 = r.list || []; if(!L0.length) return '';
   return `KGEOP 화면 기록 ${L0.length}건 — ${r.url || ''}\n` + L0.map((x, i) => `\n### ${i + 1}. ${x.path}  (인자: ${(x.params || []).join(', ') || '-'})\n` + flat(x.body, '', []).join('\n')).join('\n'); }
 Object.assign(window.__app, { v90Apt, v90RecText, v90AreaHtml });
 Object.assign(window.__app, { dragQuery: (b, o) => dragQuery(b, o), dqListGet: () => dqList, flrCacheSet: (p, v) => flrCache.set(p, v), bumpKG: () => { KGV++; }, renderDemandAll: () => renderDemand() });
+/* 🔗 KGEOP 창을 찾기 쉽게: 위 줄 [⋯ 더보기] 맨 위 + 단축키 G */
+function v90KgMenu(){ const mm = byId('moreMenu'); if(!mm || byId('mmKg')) return; const b = document.createElement('button'); b.id = 'mmKg'; b.textContent = '🔗 KGEOP 창 (연결·화면 기록)'; b.title = 'KGEOP 연결 상태 · 🧪 연결 시험 · ⏺ KGEOP 화면 기록 · 🔎 요청 주소 모으기 (단축키 G)';
+  b.onclick = () => { mm.classList.remove('on'); openKgPanel(); }; mm.insertBefore(b, mm.firstChild); }
+uiSimple = (o => function(){ const out = o.apply(this, arguments); try{ setTimeout(v90KgMenu, 80); }catch(e){} return out; })(uiSimple);
+setTimeout(v90KgMenu, 150);
+document.addEventListener('keydown', e => { if(e.ctrlKey || e.metaKey || e.altKey) return; const t = e.target; if(t && /^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)) return; if(e.key === 'g' || e.key === 'G'){ e.preventDefault(); openKgPanel(); } });
 })();
 </script>
 </body>
