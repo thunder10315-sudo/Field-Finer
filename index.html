@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>노선 필지 조회기 v93</title>
+<title>노선 필지 조회기 v94</title>
 <meta http-equiv="Cache-Control" content="no-cache">
 <style>/* required styles */
 
@@ -814,6 +814,9 @@ body.ppt-bgshot #map .leaflet-map-pane .leaflet-pane:not(.leaflet-tile-pane),bod
 #v89Bar.closed{padding:2px 4px;background:rgba(255,255,255,.9)} #v89Bar .vb-tg{font-size:12px;padding:2px 8px;border-radius:12px} #v89Bar.closed .vb-tg{border-color:#adb5bd;color:#495057}
 /* v92 */
 #v89Bar .vb-eye{font-size:11px;padding:1px 6px;border-radius:10px;color:#868e96} #v89Bar .vb-eye.on{color:#1864ab;border-color:#a5d8ff}
+
+/* v94 재기 합계 */
+#fmPanel .fm-sum{margin:4px 0 2px;padding:4px 8px;border-radius:6px;background:#fff4e6;color:#d9480f;font-size:12.5px}#fmPanel .fm-sum b{font-weight:700}
 </style>
 <style>
 :root{
@@ -1583,7 +1586,7 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
 <div id="app">
 <header>
   <div class="hrow">
-    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v93</small></h1>
+    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v94</small></h1>
     <div class="grp">
       <span class="srch-wrap"><input id="search" type="text" placeholder="지번·주소·장소 검색 (예: 하계리 17-29, 17-29)" autocomplete="off"><div id="sugg"></div></span>
       <button id="btnSearch">검색</button><button id="btnJbList" title="지번 여러 개를 붙여 넣어 한꺼번에 조회 (엑셀에서 복사해 붙여넣기 가능)">📋 여러 지번</button>
@@ -4762,16 +4765,22 @@ function fmDel(list){
   fmKeep = fmKeep.filter(o => !ids.has(o.id)); if(fm) fm.done = fm.done.filter(o => !ids.has(o.id));
   fmPanel(); toast(`재기 ${list.length}개를 지웠습니다.`, 5000, { label: '되돌리기', fn: () => { list.forEach(o => { o.sel = false; fmDraw(o); }); if(fm){ fm.done = fm.done.concat(list).sort((a, b) => a.id - b.id); } fmKeep = fmKeep.concat(list).sort((a, b) => a.id - b.id); fmPanel(); } });
 }
+/* v94: 여러 재기 합계 — 체크한 것이 있으면 그것만, 없으면 전부 + 그리는 중인 것. 거리는 거리 재기의 총 길이, 면적은 면적·원의 넓이 */
+function fmSum(){ if(!fm) return { n: 0 }; const sel = fm.done.filter(o => o.sel); let items = sel.length ? sel : fm.done.slice();
+  if(!sel.length && fm.cur && fm.cur.pts.length >= (fm.cur.mode === 'area' ? 3 : 2)) items = items.concat([fm.cur]);
+  let len = 0, a = 0, nd = 0, na = 0; items.forEach(o => { const v = o.v || fmCalc(o); if(!v) return; if(o.mode === 'dist'){ len += v.len || 0; nd++; } else { a += v.a || 0; na++; } });
+  return { n: items.length, sel: sel.length > 0, items, len, a, nd, na }; }
 function fmPanel(){
   const el = byId('fmPanel'); if(!el) return; if(!fm){ el.style.display = 'none'; return; }
   const v = fm.cur ? fmCalc(fm.cur) : null, last = fm.done[fm.done.length - 1];
   const val = fm.cur && fm.cur.pts.length ? fmText(fm.cur, v) : last ? fmText(last, last.v) : '';
   el.style.display = 'block';
   const nSel = fm.done.filter(o => o.sel).length;
+  const sm = fmSum(), sumH = sm.n >= 2 ? `<div class="fm-sum" title="체크한 것이 있으면 체크한 것만, 없으면 전부(그리는 중인 것 포함) 더합니다">Σ 합계 <b>${sm.sel ? '선택 ' : '전체 '}${sm.n}개</b>${sm.nd ? ` · 거리 <b>${fmtM(sm.len)}</b>` : ''}${sm.na ? ` · 면적 <b>${fmtM2(sm.a)}㎡</b> (${fmtM2(sm.a / PYEONG)}평)` : ''}</div>` : '';
   const list = fm.done.length ? `<div class="fm-list">${fm.done.map(o => `<label class="fm-it${o.sel ? ' sel' : ''}" data-fid="${o.id}"><input type="checkbox" data-fsel="${o.id}"${o.sel ? ' checked' : ''}><i>#${o.id}</i><span class="fm-k">${FM_NAME[o.mode]}</span><span class="fm-t">${esc(fmText(o, o.v))}</span><button data-fgo="${o.id}" title="지도에서 보기">📍</button><button data-fdel="${o.id}" title="이것만 지우기">✕</button></label>`).join('')}</div>` : '';
   el.innerHTML = `<div class="fm-m">${[['dist', '📏 거리'], ['area', '⬠ 면적'], ['circle', '◯ 원']].map(([k, t]) => `<button data-fmm="${k}" class="${fm.mode === k ? 'on' : ''}">${t}</button>`).join('')}<span style="flex:1"></span><button data-fma="end" title="끝내기 (Esc)">✕</button></div>
     <div class="fm-v">${esc(val) || '<span style="color:var(--muted);font-weight:400;font-size:12px">지도를 눌러 재기 시작</span>'}</div>
-    <div class="fm-s">${fm.mode === 'circle' ? '중심 → 반지름 끝 클릭' : '클릭으로 점 추가 · <b>더블클릭</b>으로 한 번 재기 끝 · 오른쪽 클릭: 마지막 점 빼기'}</div>
+    ${sumH}<div class="fm-s">${fm.mode === 'circle' ? '중심 → 반지름 끝 클릭' : '클릭으로 점 추가 · <b>더블클릭</b>으로 한 번 재기 끝 · 오른쪽 클릭: 마지막 점 빼기'}</div>
     ${list}
     <div class="fm-b"><button data-fma="calc" title="잰 값(선택한 것, 없으면 마지막)을 계산기로">🧮 계산기로</button><button data-fma="copy">📋 복사</button>${fm.done.length ? `<button data-fma="all" title="모두 선택/해제">☑ 전체</button><button data-fma="delsel"${nSel ? '' : ' disabled'} style="color:#c92a2a" title="체크한 것만 지우기 (Delete 키)">✕ 선택 지우기${nSel ? ` (${nSel})` : ''}</button><button data-fma="clear" style="color:#c92a2a">🗑 모두 지우기</button>` : ''}</div>`;
   el.querySelectorAll('[data-fsel]').forEach(c => c.onchange = () => { const o = fm.done.find(x => x.id === Number(c.dataset.fsel)); if(o){ o.sel = c.checked; fmDraw(o); fmPanel(); } });
@@ -4781,13 +4790,13 @@ function fmPanel(){
   el.querySelectorAll('[data-fmm]').forEach(b => b.onclick = () => { fmFinish(); fm.mode = b.dataset.fmm; fmPanel(); });
   el.querySelectorAll('[data-fma]').forEach(b => b.onclick = async () => {
     const a = b.dataset.fma, o = fm.cur && fm.cur.pts.length ? fm.cur : (fm.done.filter(x => x.sel).pop() || fm.done[fm.done.length - 1]), vv = o ? (o.v || fmCalc(o)) : null;
-    const num = vv ? (o.mode === 'dist' ? vv.len : vv.a) : null;
+    let num = vv ? (o.mode === 'dist' ? vv.len : vv.a) : null; const sm2 = fmSum(); if(sm2.n >= 2) num = sm2.nd ? sm2.len : sm2.a; /* v94: 여러 개면 합계 */
     if(a === 'end') fmStop();
     else if(a === 'clear'){ if(fm.cur && fm.cur.g) fmLayer.removeLayer(fm.cur.g); fm.cur = null; fmDel(fm.done.slice()); }
     else if(a === 'delsel') fmDel(fm.done.filter(x => x.sel));
     else if(a === 'all'){ const on = !fm.done.every(x => x.sel); fm.done.forEach(x => { x.sel = on; fmDraw(x); }); fmPanel(); }
     else if(a === 'calc'){ openCalc(num != null ? String(Math.round(num * 100) / 100) : ''); }
-    else if(a === 'copy'){ toast(await copyText(o ? fmText(o, vv) : '') ? '복사했습니다.' : '복사하지 못했습니다.', 3000); }
+    else if(a === 'copy'){ const t = sm2.n >= 2 ? sm2.items.map(x => `#${x.id || '그리는 중'} ${FM_NAME[x.mode]} ${fmText(x, x.v || fmCalc(x))}`).concat([`합계(${sm2.n}개)` + (sm2.nd ? ` 거리 ${fmtM(sm2.len)}` : '') + (sm2.na ? ` 면적 ${fmtM2(sm2.a)}㎡` : '')]).join('\n') : o ? fmText(o, vv) : ''; toast(await copyText(t) ? '복사했습니다.' : '복사하지 못했습니다.', 3000); }
   });
 }
 function fmStart(){
@@ -12601,6 +12610,33 @@ openDq = (o => function(){ const out = o.apply(this, arguments);
 renderDemand = (o => function(){ try{ const it = activeRoute(); if(curTab === 'demand' && it && isLine() && !dqList.length && DQC.has(it.id)) dqRestore(it); }catch(e){} return o.apply(this, arguments); })(renderDemand);
 v76OpenFlr = (o => function(p){ try{ const it = activeRoute(); if(!dqList.some(x => x.pnu === p) && it && DQC.has(it.id)) dqRestore(it); }catch(e){} return o.apply(this, arguments); })(v76OpenFlr);
 Object.assign(window.__app, { pnuEntsEff, gasEntSet: (k, v) => { if(v) gasEnt[k] = v; else delete gasEnt[k]; gasEntSave(); }, gasKeysOf: pnu => { const r = geFindR(pnu); return r ? [...v93CurKeys(r)] : []; } });
+/* v94: Ctrl+Z가 안 먹던 것
+   - 예전: 1.5초 넘게 떨어진 변경은 무조건 새 단계 → 끌고 난 뒤 몇 초 뒤 자동으로 바뀌는 것(폭 다시 계산·인입관 대상·조회 결과 등)이
+     따로 한 단계가 되어 Ctrl+Z가 그 안 보이는 변경만 되돌림(끈 선은 그대로 → '안 먹음'). 1.5초 안에 연달아 끈 두 번은 한 단계로 묶임.
+   - 이제: 사용자 동작(누르기·키·입력)이 시작된 뒤 처음 생긴 변경만 새 단계. 동작 없이 생긴 자동 변경은 앞 단계에 합침.
+   - 노선을 바꾸면 그 노선의 지금 모양을 기준으로 잡아, 바꾼 뒤 첫 수정도 되돌릴 수 있게.
+   - 한글 입력 상태에서도 Ctrl+Z·Y (e.code) */
+let ugStart = 0, ugLast = 0;
+const ugMark = start => e => { if(e && e.type === 'keydown'){ if(/^(Control|Shift|Alt|Meta|Process)$/.test(e.key)) return; if((e.ctrlKey || e.metaKey) && /^Key[ZY]$/.test(e.code)) return; } const t = Date.now(); if(start) ugStart = t; ugLast = t; };
+['pointerdown', 'contextmenu', 'keydown', 'input', 'change'].forEach(ev => document.addEventListener(ev, ugMark(true), true));
+['pointerup', 'keyup'].forEach(ev => document.addEventListener(ev, ugMark(false), true));
+undoTrack = function(it){
+  if(undoBusy) return;
+  const cur = undoSnapOf(it.gj); if(!cur) return;
+  if(undoRid !== it.id){ undoRid = it.id; undoStack = []; redoStack = []; undoLast = cur; undoT = 0; updUndoBtn(); return; }
+  if(cur === undoLast) return;
+  const now = Date.now(), user = ugStart > undoT && now - ugLast < 1500;
+  if(undoLast && user){ undoStack.push(undoLast); if(undoStack.length > 80) undoStack.shift(); redoStack = []; }
+  undoLast = cur; undoT = now; updUndoBtn();
+};
+activateRoute = (o => function(id){ const out = o.apply(this, arguments);
+  try{ const it = activeRoute(); if(it && it.id === id && undoRid !== id && it.gj){ undoRid = id; undoStack = []; redoStack = []; undoLast = undoSnapOf(it.gj); undoT = Date.now(); updUndoBtn(); } }catch(e){}
+  return out; })(activateRoute);
+document.addEventListener('keydown', e => {
+  if(!(e.ctrlKey || e.metaKey) || e.altKey || !/^Key[ZY]$/.test(e.code)) return; const k = e.key.toLowerCase(); if(k === 'z' || k === 'y') return; /* 원래 처리기가 함 */
+  const t = e.target; if(t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return;
+  e.preventDefault(); if(e.code === 'KeyZ' && !e.shiftKey) doUndo(); else doRedo(); });
+Object.assign(window.__app, { undoInfo: () => ({ n: undoStack.length, rid: undoRid }), autoChange: () => { reviewedList.push(-999 - reviewedList.length); syncActive(false); }, vertsGet: () => getVerts() });
 })();
 </script>
 </body>
