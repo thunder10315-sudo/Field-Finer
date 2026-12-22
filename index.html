@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>노선 필지 조회기 v96</title>
+<title>노선 필지 조회기 v97</title>
 <meta http-equiv="Cache-Control" content="no-cache">
 <style>/* required styles */
 
@@ -822,6 +822,10 @@ body.ppt-bgshot #map .leaflet-map-pane .leaflet-pane:not(.leaflet-tile-pane),bod
 .v95-set h3{margin:8px 0 4px;font-size:14px}
 .v95-bar{height:8px;border-radius:4px;background:#e9ecef;overflow:hidden}.v95-bar i{display:block;height:100%;background:#4c6ef5}.v95-bar i.hi{background:#e03131}
 #v95KeyDel.warn{background:#fff5f5;border-color:#e03131;color:#c92a2a;font-weight:700}
+/* v97 신축 예정 */
+#v97Add.on{background:#fff4e6;border-color:#f08c00;color:#d9480f;font-weight:700}
+body.v97add #map{cursor:crosshair}body.v97add #map .leaflet-interactive{cursor:crosshair}
+.dq-q tr.v97new td{background:#fff9db}.v97tag{display:inline-block;padding:0 6px;border-radius:8px;background:#f08c00;color:#fff;font-size:11px;font-weight:700}
 </style>
 <style>
 :root{
@@ -1591,7 +1595,7 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
 <div id="app">
 <header>
   <div class="hrow">
-    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v96</small></h1>
+    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v97</small></h1>
     <div class="grp">
       <span class="srch-wrap"><input id="search" type="text" placeholder="지번·주소·장소 검색 (예: 하계리 17-29, 17-29)" autocomplete="off"><div id="sugg"></div></span>
       <button id="btnSearch">검색</button><button id="btnJbList" title="지번 여러 개를 붙여 넣어 한꺼번에 조회 (엑셀에서 복사해 붙여넣기 가능)">📋 여러 지번</button>
@@ -12729,6 +12733,63 @@ function v95SetBox(){ const dlg = byId('dlgSettings'); if(!dlg) return; let box 
 let lsFailT = 0;
 function lsFail(e, k){ if(Date.now() - lsFailT < 60000) return; lsFailT = Date.now(); toast(`이 PC 브라우저 저장 공간이 부족해 저장하지 못했습니다 (${String(k).slice(0, 20)}). ⚙ 설정 → 이 PC 저장 공간에서 확인하세요.`, 10000); }
 Object.assign(window.__app, { kgClean, perfText, elogText, ELOG, elogList: () => ELOG_L, lsUsage, v95SetBox });
+/* ===================== v97: 신축 예정 수요 직접 추가 =====================
+   빈 대지(건물 없음)인데 신축 예정인 필지에 세대를 직접 넣음.
+   - ③ [🏗 신축 예정 추가] → 지도에서 필지를 누름(주변 건물 범위·조회한 필지 안) → ③ 표에 '🏗 신축 예정' 줄이 생기고 바로 수정 칸이 열림.
+   - 저장 키: gasEnt['<pnu>|new|1|신축'] (다른 입력과 같은 곳, 노선과 상관없이 필지 기준). 줄을 다 지우고 완료하거나 [✕ 빼기]로 없앰.
+   - 세대 합·수요 필지·인입관 수·시설분담금(일반·수요가)·④·엑셀·복사에 그대로 들어감. 건물이 있는 필지는 원래대로 표에서 [✏ 수정]. */
+const NEWK = pnu => pnu + '|new|1|신축';
+const isNewP = pnu => !!gasEnt[NEWK(pnu)];
+function v97R(pnu){ return dqList.find(x => x.pnu === pnu) || results.find(x => x.pnu === pnu) || null; }
+/* 표 줄: 건물 있는 필지 + 신축 예정으로 넣은 필지 */
+v76QuickRows = (o => function(){ const rows = o.apply(this, arguments), have = new Set(rows.map(r => r.pnu)), add = [];
+  Object.keys(gasEnt).forEach(k => { if(!/\|new\|1\|신축$/.test(k)) return; const p = k.split('|')[0]; if(have.has(p)) return; const r = v97R(p); if(r){ have.add(p); add.push(r); } });
+  return rows.concat(add); })(v76QuickRows);
+/* 저장: 건물 없는 필지는 신축 키에 */
+v86Save = (o => function(r, lines){ let fr = []; try{ fr = gasJudge(r).fr; }catch(e){ELOG(e)}
+  if(fr.length) return o.apply(this, arguments);
+  const k = NEWK(r.pnu), e = Object.assign({}, gasEnt[k] || {}, { lines: (lines || []).filter(L1 => Number(L1.hh) > 0).map(L1 => ({ sup: L1.sup, gr: grNorm(L1.gr), hh: L1.hh })), t: Date.now(), memo: (gasEnt[k] || {}).memo || '신축 예정' });
+  if(e.lv === 'x') e.lv = ''; (lines || []).forEach(L1 => { if(L1.sup && L1.gr) gasGrLast[L1.sup] = grNorm(L1.gr); });
+  if(e.lines.length) gasEnt[k] = e; else delete gasEnt[k]; gasEntSave();
+  const d = demOf(); if(d){ let ch = false; if(d.x[r.pnu] && e.lines.length){ delete d.x[r.pnu]; ch = true; } if(!d.pnus.includes(r.pnu)){ d.pnus.push(r.pnu); ch = true; } if(!d.info[r.pnu]){ d.info[r.pnu] = { jb: jibunNo(r.jibun), addr: areaLabel(r.addr), jm: jimokName(r), b: false, c: (() => { try{ return r.feature ? labelPoint(r.feature) : r.center; }catch(e){ return null; } })() }; ch = true; } if(ch) saveRoutes(); }
+})(v86Save);
+/* 신축 키는 '지금 층' 계산과 상관없이 늘 셈 (빈 대지는 층이 없으니 원래도 전부 셈 — 그대로 둠) */
+/* 복사·엑셀 줄 이름 */
+gasLineRows = (o => function(r){ const rows = o.apply(this, arguments); try{ rows.forEach(a => { if(a[6] === '(층 정보 바뀌기 전 입력)' && isNewP(r.pnu) && !gasJudge(r).fr.length) a[6] = '🏗 신축 예정'; }); }catch(e){ELOG(e)} return rows; })(gasLineRows);
+
+/* 층별 표·복사(dqRows)는 '건물 있는 필지만'이 기본이라 빈 대지가 빠짐 → 신축 예정 필지는 늘 넣음 */
+dqRows = (o => function(){ const rows = o.apply(this, arguments); try{ const have = new Set(rows.map(r => r.pnu)), add = dqList.filter(r => !have.has(r.pnu) && isNewP(r.pnu)); if(add.length) return rows.concat(add).sort((a, b) => (a.no || 0) - (b.no || 0)); }catch(e){ELOG(e)} return rows; })(dqRows);
+/* ---------- 추가 모드: 지도에서 필지 누르기 ---------- */
+let v97Mode = false;
+function v97Find(ll){ const pt = turf.point([ll.lng, ll.lat]); for(const r of dqList){ try{ if(r.feature && turf.booleanPointInPolygon(pt, r.feature)) return r; }catch(e){ELOG(e)} } return null; }
+function v97Stop(msg){ if(!v97Mode) return; v97Mode = false; document.body.classList.remove('v97add'); const b = byId('v97Add'); if(b) b.classList.remove('on'); if(msg) toast(msg, 3000); }
+function v97Start(){ if(v97Mode){ v97Stop('신축 예정 추가를 그만뒀습니다.'); return; }
+  if(!dqList.length || !(dqOpt && dqOpt.near)){ toast('먼저 ③에서 🏘 주변 건물 조회를 해 주세요 — 그 범위 안의 빈 대지를 누를 수 있습니다.', 6000); return; }
+  v97Mode = true; document.body.classList.add('v97add'); const b = byId('v97Add'); if(b) b.classList.add('on');
+  toast('🏗 신축 예정인 빈 대지를 지도에서 누르세요 · Esc 그만두기', 7000); }
+function v97Pick(r){
+  let fr = []; try{ fr = gasJudge(r).fr; }catch(e){ELOG(e)}
+  if(fr.length){ toast(`${jibunNo(r.jibun)}에는 건물이 있습니다 — ③ 표에서 [✏ 수정]으로 넣으세요.`, 5000); return false; }
+  if(!isNewP(r.pnu)){ gasEnt[NEWK(r.pnu)] = { lines: [{ sup: V86_SUPS[0], gr: grNorm(v79Rule().res[V86_SUPS[0]] || '2.5등급'), hh: 1 }], memo: '신축 예정', t: Date.now() }; gasEntSave(); }
+  const d = demOf(); if(d){ if(!d.pnus.includes(r.pnu)) d.pnus.push(r.pnu); d.info[r.pnu] = d.info[r.pnu] || { jb: jibunNo(r.jibun), addr: areaLabel(r.addr), jm: jimokName(r), b: false, c: (() => { try{ return r.feature ? labelPoint(r.feature) : r.center; }catch(e){ return null; } })() }; delete d.x[r.pnu]; saveRoutes(); }
+  v97Stop(); if(curTab !== 'demand') setTab('demand');
+  V76.edit.add(r.pnu); V76.focus = r.pnu; renderDemand(); try{ v86After(r.pnu); }catch(e){ELOG(e)}
+  setTimeout(() => { const f = document.querySelector(`#demandPane .dq-q tr[data-pnu="${r.pnu}"] .q-hh`); if(f){ f.focus(); f.select(); } }, 30);
+  toast(`🏗 ${jibunNo(r.jibun)} 신축 예정 — 용도·등급·세대수를 고치고 [✔ 완료]`, 6000); return true; }
+map.getContainer().addEventListener('click', e => { if(!v97Mode || e.button !== 0) return; e.stopPropagation(); e.preventDefault();
+  const r = v97Find(map.mouseEventToLatLng(e)); if(!r){ toast('조회한 범위 안의 필지가 아닙니다 — 🏘 주변 건물 조회 범위 안을 누르세요.', 4000); return; } v97Pick(r); }, true);
+document.addEventListener('keydown', e => { if(v97Mode && e.key === 'Escape'){ e.stopPropagation(); v97Stop('신축 예정 추가를 그만뒀습니다.'); } }, true);
+function v97Del(pnu){ const k = NEWK(pnu), old = gasEnt[k]; if(!old) return; delete gasEnt[k]; gasEntSave(); V76.edit.delete(pnu); delete V76.draft[pnu]; renderDemand(); try{ v86After(pnu); }catch(e){ELOG(e)}
+  toast('신축 예정 수요를 뺐습니다.', 6000, { label: '되돌리기', fn: () => { gasEnt[k] = old; gasEntSave(); renderDemand(); try{ v86After(pnu); }catch(e){ELOG(e)} } }); }
+/* ③ 그리기: 단추 · 신축 줄 표시 */
+renderDemand = (o => function(){ const out = o.apply(this, arguments);
+  try{ const el = byId('demandPane'); if(!el) return out; const act = el.querySelector('.xp-act');
+    if(act && !byId('v97Add') && activeRoute() && isLine()){ const b = document.createElement('button'); b.id = 'v97Add'; b.textContent = '🏗 신축 예정 추가'; b.title = '빈 대지(건물 없음)인데 신축 예정인 필지에 세대를 직접 넣기 — 누르고 지도에서 필지 선택'; b.onclick = v97Start; if(v97Mode) b.classList.add('on'); act.appendChild(b); }
+    el.querySelectorAll('.dq-q tr[data-pnu]').forEach(tr => { const p = tr.dataset.pnu; if(!isNewP(p)) return; const r = v97R(p); if(r && gasJudge(r).fr.length) return;
+      tr.classList.add('v97new'); const reg = tr.querySelector('.q-reg'); if(reg) reg.innerHTML = '<span class="v97tag">🏗 신축 예정</span> <span class="small">빈 대지 · 직접 넣은 수요</span>';
+      const fb = tr.querySelector(`[data-flr="${p}"]`); if(fb){ fb.textContent = '✕ 빼기'; fb.title = '신축 예정 수요 빼기 (되돌리기 가능)'; fb.removeAttribute('data-flr'); fb.onclick = ev => { ev.stopPropagation(); v97Del(p); }; } });
+  }catch(e){ELOG(e)} return out; })(renderDemand);
+Object.assign(window.__app, { v97Start, v97Pick, v97Del, newKey: NEWK, gasEntGet: k => gasEnt[k] });
 })();
 </script>
 </body>
