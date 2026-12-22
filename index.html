@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>노선 필지 조회기 v97</title>
+<title>노선 필지 조회기 v99</title>
 <meta http-equiv="Cache-Control" content="no-cache">
 <style>/* required styles */
 
@@ -1595,7 +1595,7 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
 <div id="app">
 <header>
   <div class="hrow">
-    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v97</small></h1>
+    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v99</small></h1>
     <div class="grp">
       <span class="srch-wrap"><input id="search" type="text" placeholder="지번·주소·장소 검색 (예: 하계리 17-29, 17-29)" autocomplete="off"><div id="sugg"></div></span>
       <button id="btnSearch">검색</button><button id="btnJbList" title="지번 여러 개를 붙여 넣어 한꺼번에 조회 (엑셀에서 복사해 붙여넣기 가능)">📋 여러 지번</button>
@@ -8359,7 +8359,7 @@ async function exportExcel(){
     put('조회 영역', ({ line: '선(노선)', rect: '사각형', circle: '원', poly: '다각형' })[shapeKind]);
     if(line){
       { const v = routeVerdict(); if(v) put('투자 판단', v.t + (v.extra ? ' · ' + v.extra : '')); }
-      { const it2 = activeRoute(); if(qtyHas(it2)) qtyOf(it2).items.filter(x => qtyN(x)).forEach(x => put('부대시설 · ' + x.name + '(개)', qtyN(x), x.kind === 'cnt' ? '' : x.kind === 'len' ? '길이 ' + fmtLen(qtyMeas(x)) : '면적 ' + fmtM2(qtyMeas(x)) + '㎡')); }
+      { const it2 = activeRoute(); if(qtyHas(it2)) qtyOf(it2).items.filter(x => qtyN(x)).forEach(x => put('부대시설 · ' + x.name + '(개)', qtyN(x), (x.kind === 'cnt' || x.kind === 'acnt') ? '' : x.kind === 'len' ? '길이 ' + fmtLen(qtyMeas(x)) : '면적 ' + fmtM2(qtyMeas(x)) + '㎡')); }
       { const L0 = lenSplit(); if(L0.nBr || L0.nSvc){ put('공급관 연장(m)', Math.round(L0.supply * 10) / 10, `본선 ${Math.round(L0.main * 10) / 10}m` + (L0.nBr ? ` + 분기 ${L0.nBr}개 ${Math.round(L0.br * 10) / 10}m` : ''), { num: '#,##0.0' }); if(L0.nSvc) put('인입관 연장(m)', Math.round(L0.svc * 10) / 10, `${L0.nSvc}곳 (PE 63A 집계)`, { num: '#,##0.0' }); } }
       put('노선 연장(m)', Math.round(totalLength() * 10) / 10, brOk().length ? `본선 ${Math.round(routeLength() * 10) / 10}m + ` + brOk().map(b => `${brName(brs.indexOf(b))} ${Math.round(brLen(b) * 10) / 10}m`).join(' + ') + ' (분기는 노선 위 한 점에서 갈라지므로 겹치는 거리 없음)' : null, { num: '#,##0.0' });
       syncVW();
@@ -10740,7 +10740,7 @@ function repSvg(V, nums){
   return s;
 }
 function repQtyHtml(it){ if(!qtyHas(it)) return ''; const xs = qtyOf(it).items.filter(x => qtyN(x));
-  return `<h2>부대공사 요소</h2><table><thead><tr><th>항목</th><th>개수</th><th>면적·길이</th></tr></thead><tbody>${xs.map(x => `<tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${x.color};margin-right:4px"></span>${esc(x.name)}</td><td class="n">${qtyN(x)}</td><td class="n">${x.kind === 'cnt' ? '-' : x.kind === 'len' ? fmtLen(qtyMeas(x)) : fmtM2(qtyMeas(x)) + '㎡'}</td></tr>`).join('')}</tbody></table>`; }
+  return `<h2>부대공사 요소</h2><table><thead><tr><th>항목</th><th>개수</th><th>면적·길이</th></tr></thead><tbody>${xs.map(x => `<tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${x.color};margin-right:4px"></span>${esc(x.name)}</td><td class="n">${qtyN(x)}</td><td class="n">${(x.kind === 'cnt' || x.kind === 'acnt') ? '-' : x.kind === 'len' ? fmtLen(qtyMeas(x)) : fmtM2(qtyMeas(x)) + '㎡'}</td></tr>`).join('')}</tbody></table>`; }
 function openReport(){
   if(!isLine() || pts.length < 2 || !results.length){ toast('노선을 그리고 필지 조회까지 마친 뒤 검토서를 만들 수 있습니다.', 5000); return; }
   const it = activeRoute(), name = (it && it.name) || suggestName(), rv = routeVerdict(), V = vdAll(), Ls = lenSplit(), t = V.tot;
@@ -11478,7 +11478,7 @@ qtyMapDraw = function(){
   qtyLayer.clearLayers(); const it = activeRoute(); if(!it || !it.qty || LS.get('routeShow', '1') !== '1') return;
   const lbl = LS.get('qtyLbl', '1') === '1';
   (it.qty.items || []).forEach(x => (x.geo || []).forEach((g, gi) => { const ll = g.c.map(c => [c[1], c[0]]), nm = `${x.ic ? x.ic + ' ' : ''}${x.name} ${gi + 1}`;
-    const tip = `부대공사 · ${g.t === 'pt' ? nm : g.t === 'ln' ? `${nm} · ${fmtLen(g.v)}` : g.t === 'lw' ? `${nm} · ${fmtLen(g.l || 0)} × ${g.w}m = ${fmtM2(g.v)}㎡` : `${nm} · ${fmtM2(g.v)}㎡`}`;
+    const tip = `부대공사 · ${g.t === 'pt' ? nm : g.a != null ? `${nm} · 1개` : g.t === 'ln' ? `${nm} · ${fmtLen(g.v)}` : g.t === 'lw' ? `${nm} · ${fmtLen(g.l || 0)} × ${g.w}m = ${fmtM2(g.v)}㎡` : `${nm} · ${fmtM2(g.v)}㎡`}`;
     const st = { color: x.color, weight: 2, dashArray: '5 3', fillColor: x.color, fillOpacity: .22 };
     let lay;
     if(g.t === 'pt') lay = L.marker(ll[0], { icon: L.divIcon({ className: '', html: `<div class="qt-pt" style="background:${x.color}"></div>`, iconSize: [0, 0] }), keyboard: false });
@@ -11522,7 +11522,7 @@ QTY_DEF.push({ name: '특수포장', kind: 'lw', w: 3, ic: '◆', color: '#12b88
 const V77_NEW = ['특수포장', '투스콘'];
 qtyPresets = (o => function(){ const a = o.apply(this, arguments); if(LS.get('qtyPresets2', '')){ V77_NEW.forEach(n => { if(!a.some(x => x.name === n)){ const d = QTY_DEF.find(x => x.name === n); if(d) a.push(Object.assign({}, d)); } }); } return a; })(qtyPresets);
 /* 칩: 과속방지턱 = 개수, 나머지 = 면적(㎡) */
-function v77QtyChip(pr, i, cur){ const x = qtyItemOf(pr), n = x ? qtyN(x) : 0, cnt = pr.kind === 'cnt' || /턱/.test(pr.name);
+function v77QtyChip(pr, i, cur){ const x = qtyItemOf(pr), n = x ? qtyN(x) : 0, cnt = pr.kind === 'cnt' || pr.kind === 'acnt' || /턱/.test(pr.name);
   const v = !n ? '' : cnt ? `${n}개` : pr.kind === 'len' ? fmtLen(qtyMeas(x)) : `${fmtM2(qtyMeas(x))}㎡`;
   return `<button class="rq-q${cur === pr.name ? ' on' : ''}" data-qq="${i}" style="--qc:${(x && x.color) || pr.color || '#f59f00'}" title="${esc(pr.name)} — 눌러서 지도에 바로 그리기 (더블클릭마다 1개 저장, Enter로 끝)${n ? '\n지금 ' + esc(qtyTxt(x)) : ''}">${pr.ic ? pr.ic + ' ' : '＋ '}${esc(pr.name)}${v ? ` <b>${v}</b>` : ''}</button>`; }
 qtyQuickHtml = function(){ const cur = qtyDraw && activeRoute() ? (qtyOf(activeRoute()).items.find(y => y.id === qtyDraw.id) || {}).name : null; return qtyPresets().map((pr, i) => v77QtyChip(pr, i, cur)).join(''); };
@@ -12560,7 +12560,7 @@ qtyMapDraw = function(){
   qtyLayer.clearLayers(); const it = activeRoute(); if(!it || !it.qty || LS.get('routeShow', '1') !== '1' || !v92QtyOn()) return;
   const lbl = LS.get('qtyLbl', '1') === '1' && map.getZoom() >= 18;
   (it.qty.items || []).forEach(x => (x.geo || []).forEach((g, gi) => { const ll = g.c.map(c => [c[1], c[0]]), nm = `${x.ic ? x.ic + ' ' : ''}${x.name} ${gi + 1}`;
-    const amt = g.t === 'pt' ? '' : g.t === 'ln' ? fmtLen(g.v) : g.t === 'lw' ? `${fmtLen(g.l || 0)} × ${g.w}m = ${fmtM2(g.v)}㎡` : `${fmtM2(g.v)}㎡`;
+    const amt = g.t === 'pt' ? '' : g.a != null ? `1개 (참고 ${fmtM2(g.a)}㎡)` : g.t === 'ln' ? fmtLen(g.v) : g.t === 'lw' ? `${fmtLen(g.l || 0)} × ${g.w}m = ${fmtM2(g.v)}㎡` : `${fmtM2(g.v)}㎡`;
     const st = { pane: 'v92qty', color: x.color, weight: 2, dashArray: '5 3', fillColor: x.color, fillOpacity: .22 }; let lay;
     if(g.t === 'pt') lay = L.marker(ll[0], { icon: L.divIcon({ className: '', html: `<div class="qt-pt" style="background:${x.color}"></div>`, iconSize: [0, 0] }), keyboard: false });
     else if(g.t === 'lw'){ try{ lay = L.geoJSON(turf.buffer(turf.lineString(g.c), (g.w || 3) / 2, { units: 'meters', steps: 4 }), { style: st }); }catch(e){ELOG(e)} }
@@ -12790,6 +12790,25 @@ renderDemand = (o => function(){ const out = o.apply(this, arguments);
       const fb = tr.querySelector(`[data-flr="${p}"]`); if(fb){ fb.textContent = '✕ 빼기'; fb.title = '신축 예정 수요 빼기 (되돌리기 가능)'; fb.removeAttribute('data-flr'); fb.onclick = ev => { ev.stopPropagation(); v97Del(p); }; } });
   }catch(e){ELOG(e)} return out; })(renderDemand);
 Object.assign(window.__app, { v97Start, v97Pick, v97Del, newKey: NEWK, gasEntGet: k => gasEnt[k] });
+/* ===================== v98: 투자 요소 그리는 방식 정리 =====================
+   - 과속방지턱: 둘레를 찍어 모양을 그리고(더블클릭 끝) '개수'만 셈 — 새 방식 'acnt'(둘레 → 개수). 면적은 참고로만 남김.
+   - 미끄럼방지포장·스탠씰·특수포장(이름에 포장·씰): 폭 없이 둘레 = 면적(㎡). 점을 찍으면 자동으로 닫힌 도형이 되고 그 안 면적.
+   - 이미 그린 선×폭은 그대로 두고(면적 값 유지), 과속방지턱은 예전 것도 1개씩으로 셈. 저장된 프리셋은 읽을 때만 바꿔 씀(저장소는 안 고침). */
+QTY_KIND.acnt = ['둘레 → 개수', '개', '둘레 찍기(더블클릭 끝) → 1개'];
+/* v99: 다 면적식 — 과속방지턱(이름에 턱)은 둘레→개수, 나머지 선×폭·길이는 모두 둘레 면적 (점 개수 항목만 그대로) */
+const qtyKindFor = (name, kind) => /턱/.test(name || '') ? 'acnt' : (kind === 'lw' || kind === 'len' || /포장|씰/.test(name || '')) ? 'area' : null;
+QTY_DEF.forEach(d => { const k = qtyKindFor(d.name, d.kind); if(k){ d.kind = k; delete d.w; } });
+qtyPresets = (o => function(){ const a = o.apply(this, arguments); try{ a.forEach(x => { const k = x && qtyKindFor(x.name, x.kind); if(k && x.kind !== 'cnt' && x.kind !== k) x.kind = k; }); }catch(e){ELOG(e)} return a; })(qtyPresets);
+qtyDrawStart = (o => function(x){ try{ const k = x && qtyKindFor(x.name, x.kind); if(k && x.kind !== 'cnt' && x.kind !== k){ x.kind = k; saveRoutes(); } }catch(e){ELOG(e)} return o.apply(this, arguments); })(qtyDrawStart);
+qtyMeas = (o => function(x){ return x && (x.kind === 'acnt' || (x.kind === 'lw' && /턱/.test(x.name || ''))) ? qtyN(x) : o.apply(this, arguments); })(qtyMeas);
+qtyTxt = (o => function(x){ if(x && (x.kind === 'acnt' || (x.kind === 'lw' && /턱/.test(x.name || '')))){ const n = qtyN(x); return n ? `${n}개` : '없음'; } return o.apply(this, arguments); })(qtyTxt);
+qtyCommit = (o => function(d){ if(!d || d.kind !== 'acnt') return o.apply(this, arguments);
+  const it = activeRoute(), q = it && qtyOf(it), x = q && q.items.find(y => y.id === d.id); if(!x) return false; const C = d.pts.map(p2 => [p2.lng, p2.lat]); if(C.length < 3) return false;
+  let a = 0; try{ a = turf.area(turf.polygon([C.concat([C[0]])])); }catch(e){ELOG(e)} x.geo.push({ t: 'pg', c: C, v: 1, a }); qtySave(); return true; })(qtyCommit);
+qtyTmpDraw = (o => function(){ const k = qtyDraw && qtyDraw.kind; if(k === 'acnt') qtyDraw.kind = 'area'; try{ return o.apply(this, arguments); } finally { if(k === 'acnt' && qtyDraw) qtyDraw.kind = 'acnt'; } })(qtyTmpDraw);
+Object.assign(window.__app, { qtyKindFor, qtyPresetsGet: () => qtyPresets() });
+/* 항목 설정의 '그리는 방식'에서 선×폭·길이는 빼고 둘레(면적)·둘레→개수·점만 */
+renderQty = (o => function(){ const out = o.apply(this, arguments); try{ document.querySelectorAll('select.qi[data-f="kind"]').forEach(sel => [...sel.options].forEach(op => { if(op.value === 'lw' || op.value === 'len') op.remove(); })); }catch(e){ELOG(e)} return out; })(renderQty);
 })();
 </script>
 </body>
