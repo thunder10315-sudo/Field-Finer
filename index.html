@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>노선 필지 조회기 v95</title>
+<title>노선 필지 조회기 v96</title>
 <meta http-equiv="Cache-Control" content="no-cache">
 <style>/* required styles */
 
@@ -1591,7 +1591,7 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
 <div id="app">
 <header>
   <div class="hrow">
-    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v95</small></h1>
+    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v96</small></h1>
     <div class="grp">
       <span class="srch-wrap"><input id="search" type="text" placeholder="지번·주소·장소 검색 (예: 하계리 17-29, 17-29)" autocomplete="off"><div id="sugg"></div></span>
       <button id="btnSearch">검색</button><button id="btnJbList" title="지번 여러 개를 붙여 넣어 한꺼번에 조회 (엑셀에서 복사해 붙여넣기 가능)">📋 여러 지번</button>
@@ -11962,7 +11962,8 @@ function pptStyleOf(id){ const m = pptJ('pptStyleR1', {}); return Object.assign(
 function pptSlides(){ if(!PPT.slides) PPT.slides = pptJ('pptSlides1', []); return PPT.slides; }
 function pptSave(){ try{ LS.set('pptSlides1', JSON.stringify(pptSlides())); }catch(e){ toast('슬라이드 설정을 저장하지 못했습니다(저장 공간).', 5000); } }
 /* ---------- 영역 ---------- */
-function pptFix169(b){ // [w,s,e,n] → 16:9로 넓힘 (화면 기준 비율)
+function pptFix169(b){ return b.slice(); } /* v96: 잡은 영역 그대로 (예전: 16:9로 넓힘) */
+function pptFix169old(b){
   const z = 18, x0 = lng2x(b[0], z), x1 = lng2x(b[2], z), y0 = lat2y(b[3], z), y1 = lat2y(b[1], z); let w = x1 - x0, h = y1 - y0, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
   if(w / h > 16 / 9) h = w * 9 / 16; else w = h * 16 / 9;
   const x2lng = x => x / (256 * Math.pow(2, z)) * 360 - 180, y2lat = y => { const n = Math.PI - 2 * Math.PI * y / (256 * Math.pow(2, z)); return 180 / Math.PI * Math.atan(Math.sinh(n)); };
@@ -11972,7 +11973,7 @@ function pptAreaView(){ const b = map.getBounds(); PPT.area = pptFix169([b.getWe
 function pptAreaFit(){ const L0 = allLines().map(o => o.line); const P0 = byId('pptPanel'); if(P0) P0.querySelectorAll('[data-rt]:checked').forEach(c => { const g = pptRouteGeo(c.dataset.rt); if(g){ L0.push(g.main); g.brs.forEach(b => L0.push(b.line)); } }); if(!L0.length){ toast('열린 노선이 없습니다.', 3000); return; } const bb = turf.bbox(turf.featureCollection(L0)); /* 함께 그릴 노선까지 */ const pw = (bb[2] - bb[0]) * .12 + 0.0002, ph = (bb[3] - bb[1]) * .12 + 0.0002; PPT.area = pptFix169([bb[0] - pw, bb[1] - ph, bb[2] + pw, bb[3] + ph]); pptAreaDraw(); map.fitBounds([[PPT.area[1], PPT.area[0]], [PPT.area[3], PPT.area[2]]]); pptRender(); }
 function pptAreaDraw(){ if(PPT.rect){ map.removeLayer(PPT.rect); PPT.rect = null; } if(!PPT.area || !byId('pptPanel') || byId('pptPanel').style.display === 'none') return; const a = PPT.area; PPT.rect = L.rectangle([[a[1], a[0]], [a[3], a[2]]], { color: '#f08c00', weight: 2.5, dashArray: '8 5', fill: false, interactive: false }).addTo(map); }
 function pptAreaPick(){
-  PPT.sel = true; map.dragging.disable(); document.body.classList.add('ppt-pick'); toast('지도에서 끌어 영역을 고르세요 (16:9로 맞춰짐) · Esc 취소', 5000);
+  PPT.sel = true; map.dragging.disable(); document.body.classList.add('ppt-pick'); toast('지도에서 끌어 영역을 고르세요 (잡은 모양 그대로) · Esc 취소', 5000);
   const el = map.getContainer(); let a = null, rc = null;
   const down = e => { if(e.button !== 0) return; e.preventDefault(); e.stopPropagation(); a = map.mouseEventToLatLng(e); rc = L.rectangle([a, a], { color: '#f08c00', weight: 2, dashArray: '6 4', fillOpacity: .08, interactive: false }).addTo(map); };
   const mv = e => { if(!a) return; const b = map.mouseEventToLatLng(e), f = pptFix169([Math.min(a.lng, b.lng), Math.min(a.lat, b.lat), Math.max(a.lng, b.lng), Math.max(a.lat, b.lat)]); rc.setBounds([[f[1], f[0]], [f[3], f[2]]]); };
@@ -11993,19 +11994,32 @@ function pptStroke(ctx, P, line, st, w){ const da = dashArr(st.dash, w); ctx.sav
   ctx.strokeStyle = st.color; ctx.lineWidth = w; ctx.setLineDash(da ? da.split(' ').map(Number) : []); ctx.beginPath(); tracePath(ctx, line, P); ctx.stroke(); ctx.restore(); }
 async function pptCompose(sp){
   const a = sp.area, o = Object.assign({}, PPT_DEF_OPT, sp.opt || {});
-  let z = 19; const fitZ = zz => (lng2x(a[2], zz) - lng2x(a[0], zz)) <= PPT_W * 1.05; while(z > 10 && !fitZ(z)) z--; z = Math.min(19, z + 1); if(lng2x(a[2], z) - lng2x(a[0], z) > PPT_W * 2.2) z--;
-  const ox = lng2x(a[0], z), oy = lat2y(a[3], z), s = PPT_W / (lng2x(a[2], z) - ox), Hs = (lat2y(a[1], z) - oy) * s;
-  const cv = document.createElement('canvas'); cv.width = PPT_W; cv.height = PPT_H; const ctx = cv.getContext('2d'); ctx.fillStyle = '#e9ecef'; ctx.fillRect(0, 0, PPT_W, PPT_H);
-  const dy = (PPT_H - Hs) / 2, layers = o.base === 'Base' ? ['Base'] : ['Satellite'], n = Math.pow(2, z); let ok = 0, fail = 0;
-  if(sp.bgId){ try{ const im = await pptBgImg(sp.bgId); if(im){ ctx.drawImage(im, 0, dy, PPT_W, Hs); ok = 1; } }catch(e){ELOG(e)} } /* v91: 화면에서 잡은 배경 */
+  /* v96: 잡은 영역 그대로(16:9로 넓히지 않음) — 슬라이드 안에 비율대로 맞추고 남는 곳은 흰 여백 */
+  const wpx = zz => lng2x(a[2], zz) - lng2x(a[0], zz), hpx = zz => lat2y(a[1], zz) - lat2y(a[3], zz), fit = zz => Math.min(PPT_W / wpx(zz), PPT_H / hpx(zz));
+  let z = 19; while(z > 8 && fit(z) < 0.5) z--;
+  const s = fit(z), Wa = wpx(z) * s, Ha = hpx(z) * s, dx = (PPT_W - Wa) / 2, dy = (PPT_H - Ha) / 2, ox = lng2x(a[0], z), oy = lat2y(a[3], z);
+  const cv = document.createElement('canvas'); cv.width = PPT_W; cv.height = PPT_H; const ctx = cv.getContext('2d'); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, PPT_W, PPT_H); ctx.fillStyle = '#e9ecef'; ctx.fillRect(dx, dy, Wa, Ha);
+  const layers = o.base === 'Base' ? ['Base'] : ['Satellite']; let ok = 0; const info = { how: '', tiles: 0, parent: 0, miss: 0 };
+  if(sp.bgId){ try{ const im = await pptBgImg(sp.bgId); if(im){ ctx.drawImage(im, dx, dy, Wa, Ha); ok = 1; info.how = '화면 사진'; } }catch(e){ELOG(e)} } /* v91: 화면에서 잡은 배경 */
   if(!ok && tileCors === null) tileCors = await testTileCors();
-  for(const ly of (ok ? [] : layers)){ const jobs = [];
-    for(let tx = Math.floor(ox / 256); tx <= Math.floor((ox + PPT_W / s) / 256); tx++) for(let ty = Math.floor((oy - dy / s) / 256); ty <= Math.floor((oy + (PPT_H - dy) / s) / 256); ty++){ if(ty < 0 || ty >= n) continue;
-      jobs.push(loadImg(tileUrl(ly, z, ty, ((tx % n) + n) % n)).then(im => { ctx.drawImage(im, (tx * 256 - ox) * s, (ty * 256 - oy) * s + dy, 256 * s + .5, 256 * s + .5); ok++; }).catch(() => { fail++; })); }
-    await Promise.all(jobs); }
-  if(!ok){ /* v91: 배경 사진을 못 읽어도 깨진 그림 대신 회색 바탕 + 안내 (선·필지·제목은 그대로) */ ctx.fillStyle = '#dee2e6'; ctx.fillRect(0, 0, PPT_W, PPT_H); ctx.save(); ctx.fillStyle = '#868e96'; ctx.font = 'bold 22px "Malgun Gothic", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('배경 사진을 그림으로 읽을 수 없어 빈 바탕으로 그렸습니다 — 위 줄 [📸 슬라이드+]로 화면에서 영역을 잡으면 사진이 들어갑니다', PPT_W / 2, PPT_H - 24); ctx.restore(); }
-  const P = c => [(lng2x(c[0], z) - ox) * s, (lat2y(c[1], z) - oy) * s + dy];
+  if(!ok){ /* v96: 타일은 6개씩 받고, 실패하면 한 번 더 → 그래도 없으면 한두 단계 위 타일을 잘라 채움(빈 칸·조각 없음) */
+    ctx.save(); ctx.beginPath(); ctx.rect(dx, dy, Wa, Ha); ctx.clip();
+    for(const ly of layers){ const jobs = [], n = Math.pow(2, z);
+      for(let tx = Math.floor(ox / 256); tx <= Math.floor((ox + Wa / s) / 256); tx++) for(let ty = Math.floor(oy / 256); ty <= Math.floor((oy + Ha / s) / 256); ty++){ if(ty >= 0 && ty < n) jobs.push([tx, ty]); }
+      const get = (zz, x, y) => { const nn = Math.pow(2, zz); return loadImg(tileUrl(ly, zz, y, ((x % nn) + nn) % nn), 9000); };
+      await pool(jobs, 6, async ([tx, ty]) => { if(!info.tiles && !info.parent && info.miss >= 6){ info.miss++; return; } /* 처음부터 다 실패면(타일 권한 없음) 빨리 멈춤 */ const X = (tx * 256 - ox) * s + dx, Y = (ty * 256 - oy) * s + dy, W = 256 * s + .6;
+        for(let k = 0; k <= 2; k++){ const tries = k === 0 ? 2 : 1;
+          for(let t = 0; t < tries; t++){ try{ const im = await get(z - k, tx >> k, ty >> k), f = 256 / (1 << k); ctx.drawImage(im, (tx % (1 << k)) * f, (ty % (1 << k)) * f, f, f, X, Y, W, W); ok++; if(k) info.parent++; else info.tiles++; return; }catch(e){ if(k === 0 && t === 0) await sleep(300); } } }
+        info.miss++; });
+    }
+    ctx.restore(); if(ok) info.how = '타일'; if(info.miss || info.parent) ELOG(new Error(`슬라이드 배경 타일 z${z}: 받음 ${info.tiles} · 위 단계로 채움 ${info.parent} · 못 받음 ${info.miss}`), '슬라이드 배경');
+  }
+  if(!ok){ /* 배경 사진을 못 읽으면 깨진 그림 대신 회색 바탕 + 안내 (선·필지·제목은 그대로) */ ctx.fillStyle = '#dee2e6'; ctx.fillRect(dx, dy, Wa, Ha); ctx.save(); ctx.fillStyle = '#868e96'; ctx.font = 'bold 22px "Malgun Gothic", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('배경 사진을 받지 못해 빈 바탕으로 그렸습니다 — [📸 슬라이드+]에서 화면 공유([이 탭])를 허용하면 사진이 들어갑니다', PPT_W / 2, dy + Ha - 24); ctx.restore(); info.how = '없음'; }
+  cv._info = info;
+  if(dx > 2 || dy > 2){ ctx.save(); ctx.strokeStyle = '#adb5bd'; ctx.lineWidth = 1; ctx.strokeRect(dx + .5, dy + .5, Wa - 1, Ha - 1); ctx.restore(); }
+  const P = c => [(lng2x(c[0], z) - ox) * s + dx, (lat2y(c[1], z) - oy) * s + dy];
   const zEff = z + Math.log2(s);
+  ctx.save(); ctx.beginPath(); ctx.rect(dx, dy, Wa, Ha); ctx.clip(); /* v96: 선·필지는 잡은 영역 안에만 */
   /* 지적선·도시계획도로·필지 색·지번 — 기존 그림 함수 사용(노선은 아래서 직접) */
   const saveRoad = cfg.roadColor; try{ if(!o.road){ cfg.roadColor = 'rgba(0,0,0,0)'; }
     drawOverlays(ctx, P, PPT_W, PPT_H, Math.round(zEff), (a[1] + a[3]) / 2, o.base === 'Base' ? '일반지도' : '위성지도', { route: false, corr: false, parcel: !!o.parcel, labels: !!o.labels, scale: false }); } finally { cfg.roadColor = saveRoad; }
@@ -12017,6 +12031,7 @@ async function pptCompose(sp){
     pptStroke(ctx, P, g.main, st, w); legend.push({ name: g.name, st, len: g.len, vd: g.vd });
     if(o.ends || o.nums){ const c = g.main.geometry.coordinates; const tag = (pt, t, big) => { const [x, y] = P(pt); ctx.save(); ctx.font = `bold ${big ? 22 : 18}px "Malgun Gothic", sans-serif`; const tw = ctx.measureText(t).width + 18; ctx.fillStyle = big ? st.color : '#fff'; ctx.strokeStyle = st.color; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x - tw / 2, y - 44, tw, 30, 15) : ctx.rect(x - tw / 2, y - 44, tw, 30); ctx.fill(); ctx.stroke(); ctx.fillStyle = big ? (st.color === '#ffffff' || st.color === '#ffd43b' ? '#212529' : '#fff') : '#212529'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(t, x, y - 29); ctx.beginPath(); ctx.arc(x, y, 6, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill(); ctx.stroke(); ctx.restore(); };
       if(o.nums) c.slice(1, -1).forEach((pt, i) => tag(pt, String(i + 1), false)); if(o.ends){ tag(c[0], ids.length > 1 ? g.name + ' 시점' : '시점', true); tag(c[c.length - 1], '종점', true); } } });
+  ctx.restore();
   /* 제목 상자 · 범례 · 축척 */
   ctx.save(); ctx.font = 'bold 26px "Malgun Gothic", sans-serif';
   if(o.titleBox && sp.title){ const sub = sp.note || ''; ctx.font = 'bold 28px "Malgun Gothic", sans-serif'; const w1 = ctx.measureText(sp.title).width; ctx.font = '18px "Malgun Gothic", sans-serif'; const w2 = sub ? ctx.measureText(sub).width : 0; const bw = Math.max(w1, w2) + 36, bh = sub ? 82 : 54;
@@ -12026,7 +12041,7 @@ async function pptCompose(sp){
     legend.forEach((L1, i) => { const y = ly + 23 + i * 30, w = Math.min(10, Number(L1.st.w) || 6), da = dashArr(L1.st.dash, w); ctx.save(); ctx.strokeStyle = L1.st.color === '#ffffff' ? '#adb5bd' : L1.st.color; ctx.lineWidth = w; ctx.setLineDash(da ? da.split(' ').map(Number) : []); ctx.beginPath(); ctx.moveTo(lx + 14, y); ctx.lineTo(lx + 64, y); ctx.stroke(); ctx.restore(); ctx.fillStyle = '#212529'; ctx.textBaseline = 'middle'; ctx.fillText(rows[i], lx + 76, y); }); }
   if(o.scale){ const mpp = 156543.03392 * Math.cos(((a[1] + a[3]) / 2) * Math.PI / 180) / Math.pow(2, z) / s; const nice = [5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000].find(m => m / mpp >= 120) || 2000, bw = nice / mpp;
     ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.fillRect(18, PPT_H - 50, bw + 120, 32); ctx.fillStyle = '#212529'; ctx.fillRect(30, PPT_H - 34, bw, 6); ctx.font = 'bold 17px "Malgun Gothic", sans-serif'; ctx.textBaseline = 'alphabetic'; ctx.fillText(nice >= 1000 ? nice / 1000 + 'km' : nice + 'm', 38 + bw, PPT_H - 28); }
-  ctx.font = '13px sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.textAlign = 'right'; ctx.fillText('배경: 브이월드(국토교통부)', PPT_W - 10, 14); ctx.restore();
+  ctx.font = '13px sans-serif'; ctx.textAlign = 'right'; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.strokeText('배경: 브이월드(국토교통부)', PPT_W - 10, 14); ctx.fillStyle = '#495057'; ctx.fillText('배경: 브이월드(국토교통부)', PPT_W - 10, 14); ctx.restore();
   return cv;
 }
 /* ---------- 패널 ---------- */
@@ -12462,7 +12477,7 @@ setTimeout(() => { try{ if(cfg.key && tileCors === null) testTileCors().then(v =
 /* ---------- 📸 슬라이드+ = 영역 잡기 ---------- */
 function v91Pick(){ return new Promise(resolve => {
   const el = map.getContainer(); let a = null, rc = null, done = false; map.dragging.disable(); document.body.classList.add('ppt-pick');
-  toast('📸 지도에서 끌어 슬라이드 영역을 잡으세요 (16:9) · 그냥 누르면 지금 화면 전체 · Esc 취소', 6000);
+  toast('📸 지도에서 끌어 슬라이드 영역을 잡으세요 (잡은 모양 그대로 들어갑니다) · 그냥 누르면 지금 화면 전체 · Esc 취소', 6000);
   const fin = v => { if(done) return; done = true; el.removeEventListener('mousedown', down, true); document.removeEventListener('mousemove', mv, true); document.removeEventListener('mouseup', up, true); document.removeEventListener('keydown', key, true); map.dragging.enable(); document.body.classList.remove('ppt-pick'); if(rc) map.removeLayer(rc); resolve(v); };
   const down = e => { if(e.button !== 0) return; e.preventDefault(); e.stopPropagation(); a = map.mouseEventToLatLng(e); rc = L.rectangle([a, a], { color: '#f08c00', weight: 2, dashArray: '6 4', fillOpacity: .08, interactive: false }).addTo(map); };
   const mv = e => { if(!a) return; const b = map.mouseEventToLatLng(e), f = pptFix169([Math.min(a.lng, b.lng), Math.min(a.lat, b.lat), Math.max(a.lng, b.lng), Math.max(a.lat, b.lat)]); rc.setBounds([[f[1], f[0]], [f[3], f[2]]]); };
@@ -12472,7 +12487,10 @@ function v91Pick(){ return new Promise(resolve => {
   el.addEventListener('mousedown', down, true); document.addEventListener('mousemove', mv, true); document.addEventListener('mouseup', up, true); document.addEventListener('keydown', key, true); }); }
 /* 화면 공유로 배경(타일)만 찍어 영역만큼 잘라 냄 */
 async function v91ShotBg(st, area){
-  document.body.classList.add('ppt-bgshot'); await sleep(250);
+  document.body.classList.add('ppt-bgshot'); await sleep(200);
+  /* v96: 지도 사진(타일)이 다 그려질 때까지 기다렸다 찍음 — 덜 그려진 채 찍혀 조각나던 것 */
+  { const t0 = Date.now(); while(Date.now() - t0 < 3000){ const im = [...map.getContainer().querySelectorAll('.leaflet-tile-pane img')]; if(im.length && im.every(i => i.complete && (i.classList.contains('leaflet-tile-loaded') || i.naturalWidth > 0))) break; await sleep(120); } }
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); await sleep(150);
   try{ const mc = map.getContainer().getBoundingClientRect(), p1 = map.latLngToContainerPoint([area[3], area[0]]), p2 = map.latLngToContainerPoint([area[1], area[2]]);
     const left = Math.max(0, p1.x), top = Math.max(0, p1.y), right = Math.min(mc.width, p2.x), bottom = Math.min(mc.height, p2.y);
     const cv = await shotFrame(st, { getBoundingClientRect: () => ({ left: mc.left + p1.x, top: mc.top + p1.y, width: p2.x - p1.x, height: p2.y - p1.y }) });
