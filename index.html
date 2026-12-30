@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>노선 필지 조회기 v101</title>
+<title>노선 필지 조회기 v102</title>
 <meta http-equiv="Cache-Control" content="no-cache">
 <style>/* required styles */
 
@@ -892,6 +892,56 @@ body.ms-zlow .ms-lab{display:none}
 /* v101 키 QR */
 .mk-it{display:block;border:1px solid #e9ecef;border-radius:8px;padding:6px 8px;font-weight:400} .mk-it input{width:auto}
 #mkOut{display:flex;flex-direction:column;align-items:center;gap:4px} #mkOut canvas{image-rendering:pixelated;max-width:100%}
+/* ===== v102 핸드폰: 받은 노선 = 지도 전체 + 위 요약 + 아래 단추, 필지는 팝업 ===== */
+body.mob.mshare header,body.mob.mshare aside,body.mob.mshare #mobFab,body.mob.mshare #v89Bar,body.mob.mshare #legend{display:none!important}
+body.mob.mshare #mapWrap{top:0!important;bottom:0!important}
+#msTop{position:absolute;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));z-index:1002;background:rgba(255,255,255,.97);border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.2);padding:7px 10px;cursor:pointer}
+#msTop .mt-n{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} #msTop .mt-k{display:flex;gap:10px;font-size:12.5px;margin-top:2px;flex-wrap:wrap}
+.c-no{color:#e03131;font-weight:700}.c-pm{color:#f76707;font-weight:700}.c-hd{color:#7048e8;font-weight:700}.c-ok{color:#2f9e44}.c-hh{color:#2b8a3e;font-weight:700}
+body.mshare #mobHere{top:calc(70px + env(safe-area-inset-top));right:8px}
+#msBot{position:absolute;left:8px;right:8px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:1002;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#msBot button{min-height:56px;border:0;border-radius:12px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.22);font-size:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 2px}
+#msBot button span{font-size:11.5px;color:#343a40;white-space:nowrap} #msBot button.on{background:#1c7ed6} #msBot button.on span{color:#fff} #msBot button.hot{background:#2b8a3e} #msBot button.hot span{color:#fff}
+.ms-modal{position:fixed;inset:0;z-index:3000;background:rgba(0,0,0,.35);display:none;align-items:flex-end;justify-content:center}
+.ms-modal .ms-card{background:#fff;width:100%;max-width:560px;max-height:82dvh;border-radius:16px 16px 0 0;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 -4px 20px rgba(0,0,0,.25);padding-bottom:env(safe-area-inset-bottom)}
+.ms-modal.full .ms-card{max-height:92dvh;height:92dvh}
+.ms-modal.pop{background:rgba(0,0,0,.18)} .ms-modal.pop .ms-card{max-height:64dvh}
+@media (min-width:761px){.ms-modal{align-items:center}.ms-modal .ms-card{border-radius:16px}}
+.mp-h{display:flex;align-items:center;gap:8px;padding:12px 12px 8px;border-bottom:1px solid #f1f3f5;font-size:16px}
+.mp-h .mp-t1{flex:1;min-width:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap} .mp-h .mp-t1 b{font-size:19px} .mp-h>b{flex:1}
+.mp-x{width:40px;height:40px;border-radius:50%;border:0;background:#f1f3f5;font-size:18px;flex:0 0 auto}
+.mp-body{flex:1;min-height:0;overflow:auto;padding:8px 12px 12px;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch}
+.mp-sec{border:1px solid #e9ecef;border-radius:12px;padding:9px 11px} .mp-st{font-size:12px;color:#868e96;font-weight:700;margin-bottom:4px}
+.mp-kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:14px} .mp-kv span{color:#868e96}
+.mp-b{padding:6px 0;border-bottom:1px dashed #e9ecef} .mp-b:last-child{border-bottom:0} .mp-src{font-size:10px;border:1px solid #adb5bd;border-radius:6px;padding:0 4px;color:#868e96}
+.mp-b details summary{font-size:13px;color:#1c7ed6;padding:4px 0} .mp-t{width:100%;font-size:13px;border-collapse:collapse} .mp-t td{padding:3px 4px;border-bottom:1px solid #f1f3f5} .mp-t td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mp-apt{margin-top:6px;background:#f3f0ff;border-radius:8px;padding:6px 8px;font-size:14px}
+.mp-dem{display:flex;flex-direction:column;gap:4px;font-size:15px} .mp-edb{min-height:44px;font-size:15px;border-radius:10px;margin-top:4px}
+.mp-f{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:6px;padding:8px 12px 12px;border-top:1px solid #f1f3f5}
+.mp-f button{min-height:48px;border-radius:12px;border:1px solid #ced4da;background:#fff;font-size:15px} .mp-f .mp-close{background:#343a40;color:#fff;border-color:#343a40;font-weight:700} .mp-f button:disabled{opacity:.35}
+.ms-modal .mp-f:has(> :only-child){grid-template-columns:1fr}
+.mm-b{display:block;width:100%;text-align:left;min-height:48px;border:1px solid #e9ecef;border-radius:10px;background:#fff;padding:8px 12px;font-size:15px;margin-bottom:6px} .mm-b.on{border-color:#1c7ed6;background:#e7f5ff} .mm-b.primary{background:#1c7ed6;color:#fff;text-align:center}
+#msListB{flex:1;min-height:0;overflow:auto;padding:8px 12px;display:flex;flex-direction:column;gap:8px}
+#msListB #msQ{width:100%;min-height:44px;border:1px solid #ced4da;border-radius:10px;padding:0 12px;font-size:16px;box-sizing:border-box}
+.ms-modal .ms-seg{display:flex;gap:4px} .ms-modal .ms-seg button{flex:1;min-height:42px;border:1px solid #ced4da;background:#fff;border-radius:10px;font-size:13px} .ms-modal .ms-seg button.on{background:#1c7ed6;color:#fff;border-color:#1c7ed6}
+.ms-modal .ms-list{display:flex;flex-direction:column}
+.ms-modal .ms-row{display:flex;align-items:center;gap:8px;border-bottom:1px solid #f1f3f5;padding:11px 2px;cursor:pointer} .ms-modal .ms-row.near{box-shadow:inset 4px 0 #1c7ed6;padding-left:8px}
+.ms-modal .ms-jb{flex:1;min-width:0;font-size:16px} .ms-modal .ms-sub{color:#495057}
+.ms-modal .ms-hh{color:#2b8a3e;font-size:15px} .ms-vd{color:#fff;border-radius:10px;padding:2px 8px;font-size:12px;font-weight:700;white-space:nowrap} .ms-near{font-size:11px;color:#1c7ed6;font-weight:700}
+.ms-modal .ms-ed{display:flex;flex-direction:column;gap:8px;background:#f8f9fa;border-radius:10px;padding:8px}
+.ms-modal .ms-ln{display:grid;grid-template-columns:1fr 96px;gap:6px;align-items:center;border-bottom:1px dashed #dee2e6;padding-bottom:8px}
+.ms-modal .ms-ln select{width:100%;min-height:44px;font-size:16px} .ms-modal .ms-num{display:flex;gap:6px;align-items:center} .ms-modal .ms-num input{width:72px;text-align:center;min-height:44px;font-size:18px}
+.ms-modal .ms-num button,.ms-modal .ms-del{width:44px;min-height:44px;font-size:20px;border-radius:10px;border:1px solid #ced4da;background:#fff} .ms-modal .ms-del{color:#c92a2a;justify-self:end}
+.ms-modal .ms-row2{display:flex;gap:6px;flex-wrap:wrap} .ms-modal .ms-row2 button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #ced4da;background:#fff;font-size:14px} .ms-modal .ms-row2.end{justify-content:flex-end} .ms-modal .ms-row2 .primary{background:#1c7ed6;color:#fff;border-color:#1c7ed6;font-weight:700;min-width:110px}
+/* 핸드폰 보기(일반): 필지 상세 = 팝업 */
+body.mob #detail:not(:empty){position:fixed!important;left:6px!important;right:6px!important;top:calc(52px + env(safe-area-inset-top))!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;width:auto!important;max-height:none!important;z-index:2500;overflow:auto;background:#fff;border-radius:14px;box-shadow:0 6px 28px rgba(0,0,0,.35);padding:8px 10px}
+body.mob #detail[style*="display: none"],body.mob #detail[hidden]{display:none!important}
+body.mob #detail .dclose{position:sticky;float:right;top:0;width:40px;height:40px;border-radius:50%;background:#f1f3f5;font-size:20px;z-index:2}
+body.mob #detail .dpop{display:none}
+#rhMob{font-size:15px}
+/* v102: 팝업은 화면 가운데 카드 */
+.ms-modal{align-items:center!important;padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom))} .ms-modal .ms-card{border-radius:16px!important;max-height:86dvh} .ms-modal.pop .ms-card{max-height:80dvh}
+.ms-modal.full .ms-card{height:auto;max-height:90dvh;min-height:60dvh}
 </style>
 <style>
 :root{
@@ -1661,7 +1711,7 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
 <div id="app">
 <header>
   <div class="hrow">
-    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v101</small></h1>
+    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v102</small></h1>
     <div class="grp">
       <span class="srch-wrap"><input id="search" type="text" placeholder="지번·주소·장소 검색 (예: 하계리 17-29, 17-29)" autocomplete="off"><div id="sugg"></div></span>
       <button id="btnSearch">검색</button><button id="btnJbList" title="지번 여러 개를 붙여 넣어 한꺼번에 조회 (엑셀에서 복사해 붙여넣기 가능)">📋 여러 지번</button>
@@ -15214,7 +15264,7 @@ function mobParcels(){ if(MOB.share) return MOB.share.P.map(x => ({ pnu: x.p, jb
 function mobAt(ll){ if(!ll) return null; const pt = turf.point([ll.lng, ll.lat]); for(const x of mobParcels()){ try{ if(x.f && turf.booleanPointInPolygon(pt, x.f)) return x; }catch(e){ELOG(e)} } return null; }
 function mobHere(){ const h = byId('mobHere'), g = MOB.gps; if(!h || !g || !g.ll) return; const x = mobAt(g.ll);
   h.style.display = ''; h.innerHTML = x ? `📍 지금 위치 <b>${esc(x.jb)}</b> ${esc(x.jm || '')}${x.own ? ' · ' + esc(x.own) : ''}${x.vd ? ` · <span style="color:${VD[x.vd].c}">${esc(VD_SHORT[x.vd])}</span>` : ''} <span class="small">±${Math.round(g.acc)}m</span>` : `📍 지금 위치 — 조회한 필지 밖 <span class="small">±${Math.round(g.acc)}m</span>`;
-  h.onclick = () => { if(!x) return; if(MOB.share){ mobPick(x.pnu); return; } if(x.r){ try{ showDetail(x.r); }catch(e){ELOG(e)} } };
+  h.onclick = () => { if(!x) return; if(MOB.share){ mobPop(x.pnu); return; } if(x.r){ try{ showDetail(x.r); }catch(e){ELOG(e)} } };
   if(MOB.share && MOB.near !== (x && x.pnu)){ MOB.near = x && x.pnu; mobShareRender(); } }
 
 /* ---------- 압축 ---------- */
@@ -15236,12 +15286,18 @@ function mobPack(lite){ const it = activeRoute(); if(!it || !it.gj || it.gj.geom
     let j = null; try{ j = gasJudge(r); }catch(e){ELOG(e)} const fr = j ? j.fr : [], has = pnuHasHh(r.pnu);
     if(!res && !fr.length && !has && lite) return; /* QR(가벼운 묶음)엔 건물 없는 주변 필지는 뺌 */
     const x = { p: r.pnu, j: jibunNo(r.jibun), m: jimokName(r) || '', o: ownerText(r) || '' };
-    if(v && v.k) x.v = v.k; if(dq || has){ x.d = 1; if(fr.length){ const sh = fr.map(y => y.short).filter((y, i, a) => y && a.indexOf(y) === i).slice(0, 3).join('·'); x.b = sh + (j.units ? ' · ' + (j.hh ? j.hh + '세대' : j.fm ? j.fm + '가구' : '1가구') : ''); } else x.n = 1;
+    if(v && v.k){ x.v = v.k; if(!lite && v.why) x.w = String(v.why).slice(0, 120); }
+    if(!lite){ const ar = Number(String(r.area || '').replace(/[^\d.]/g, '')) || (() => { try{ return Number((kgOf(r) || {}).area) || 0; }catch(e){ return 0; } })(); if(ar) x.a = Math.round(ar * 10) / 10; if(r.useZone) x.z = String(r.useZone).slice(0, 40); if(r.jiga) x.jg = String(r.jiga).replace(/[^\d]/g, '').slice(0, 12);
+      try{ const FL = flrLines(r); if(FL.length) x.B = FL.slice(0, 6).map(b => { const o2 = { n: (b.name || '').slice(0, 30), u: shortUse(b.main) || (b.main || '').slice(0, 20), s: b.src === 'kg' ? 'kg' : 'reg' }; if(b.atch) o2.at = 1; if(b.uf) o2.uf = b.uf; if(b.bf) o2.bf = b.bf; if(b.hh) o2.hh = b.hh; if(b.ho) o2.ho = b.ho; if(b.fm) o2.fm = b.fm; if(b.tot) o2.t = Math.round(b.tot * 10) / 10; if(b.apr) o2.apr = String(b.apr).slice(0, 10);
+          const F = (b.fl || []).slice().sort((a2, b2) => flrRank(b2) - flrRank(a2)).slice(0, 40).map(f => [flrNoShort(f), (f.use || '').slice(0, 24), f.ar ? Math.round(f.ar * 10) / 10 : 0]); if(F.length) o2.F = F; return o2; }); }catch(e){ELOG(e)}
+      try{ const A = v90Apt(r); if(A) x.A = A.map(a2 => ({ use: a2.use, name: a2.name, n: a2.n, unit: a2.unit, ho: a2.ho })); }catch(e){ELOG(e)} }
+    if(dq || has){ x.d = 1; if(fr.length){ const sh = fr.map(y => y.short).filter((y, i, a) => y && a.indexOf(y) === i).slice(0, 3).join('·'); x.b = sh + (j.units ? ' · ' + (j.hh ? j.hh + '세대' : j.fm ? j.fm + '가구' : '1가구') : ''); } else x.n = 1;
       if(!lite && fr.length){ try{ x.g = v86Ghost(r).filter(L1 => L1.ph > 0).map(L1 => [L1.sup, L1.gr, L1.ph]); }catch(e){ELOG(e)} if(x.g && !x.g.length) delete x.g; }
       const sv = v86Saved(r); if(sv.length) x.e = sv.map(L1 => [L1.sup, L1.gr, L1.hh]); }
     try{ if(lite || !r.feature) x.c = r6(turf.pointOnFeature(r.feature).geometry.coordinates); else { const f = turf.simplify(r.feature, { tolerance: 0.000004, highQuality: false }); const g = f.geometry; x.f = (g.type === 'MultiPolygon' ? g.coordinates[0][0] : g.coordinates[0]).map(r6); } }catch(e){ELOG(e)}
     P.push(x); });
-  return { v: 1, id: it.id, n: it.name || '노선', t: Date.now(), main, br, P }; }
+  let S = {}; try{ const rv = routeVerdict(); S = { L: Math.round(routeLength()), T: Math.round(totalLength()), nb: brs.filter(b2 => brKind(b2) !== 'svc').length, ns: brs.filter(b2 => brKind(b2) === 'svc').length }; if(rv && !lite){ const t = rv.label || rv.t || rv.text || ''; if(t) S.vt = String(t).slice(0, 80); } }catch(e){ELOG(e)}
+  return { v: 1, id: it.id, n: it.name || '노선', t: Date.now(), s: S, main, br, P }; }
 async function mobSendOpen(){ const full = mobPack(false); if(!full){ toast('먼저 노선을 열어 주세요 (선 노선).', 4000); return; }
   const el = fpanel('mobSend', '📱 핸드폰으로 보내기', 380, [Math.max(10, innerWidth - 420), 70]); const fb = el.querySelector('.fb'); el.style.display = 'flex'; fb.innerHTML = '<div class="small">묶는 중…</div>';
   const urlF = mobBase() + '#m=' + await mobZip(full); let urlQ = urlF, liteNote = '';
@@ -15257,77 +15313,141 @@ async function mobSendOpen(){ const full = mobPack(false); if(!full){ toast('먼
   byId('mobCopy').onclick = async () => toast(await copyText(urlF) ? '링크를 복사했습니다 — 카톡 나와의 채팅 등에 붙여 넣어 핸드폰에서 여세요.' : '복사하지 못했습니다.', 5000);
   const sb = byId('mobShareBtn'); if(sb) sb.onclick = () => navigator.share({ title: '노선 ' + full.n, url: urlF }).catch(() => {}); }
 
-/* ---------- 핸드폰: 받은 노선 ---------- */
+/* ---------- 핸드폰: 받은 노선 (v102: 지도 전체 + 위 요약 줄 + 아래 단추, 필지는 팝업·닫기) ---------- */
 function mobEntAll(){ try{ return JSON.parse(LS.get('mobEnt1', '') || '{}') || {}; }catch(e){ return {}; } }
 function mobEntSave(){ const all = mobEntAll(), s = MOB.share; all[s.id] = { n: s.n, t: Date.now(), e: MOB.ent }; const ks = Object.keys(all).sort((a, b) => (all[b].t || 0) - (all[a].t || 0)); ks.slice(20).forEach(k => delete all[k]); LS.set('mobEnt1', JSON.stringify(all)); }
+/* 받은 노선 보관(이 핸드폰, 10개까지) — 새 칸 mobRoutes1만 씀 */
+function mobRoutesAll(){ try{ return JSON.parse(LS.get('mobRoutes1', '') || '[]') || []; }catch(e){ return []; } }
+function mobRoutesKeep(o, z){ try{ const a = mobRoutesAll().filter(x => x.id !== o.id); a.unshift({ id: o.id, n: o.n, t: o.t, np: o.P.length, z }); LS.set('mobRoutes1', JSON.stringify(a.slice(0, 10))); }catch(e){ELOG(e)} }
 function mobLines(x){ const m = MOB.ent[x.p]; if(m) return { L: m.lines, src: 'phone' }; if(x.e) return { L: x.e.map(a => ({ sup: a[0], gr: a[1], hh: a[2] })), src: 'pc' }; return { L: [], src: '' }; }
 const mobHh = L0 => L0.reduce((a, L1) => a + (Number(L1.hh) || 0), 0);
-async function mobOpenShare(t){ let o; try{ o = await mobUnzip(t); }catch(e){ ELOG(e); toast('받은 링크를 열지 못했습니다: ' + e.message, 8000); return; } if(!o || o.v !== 1 || !Array.isArray(o.P)) return;
+async function mobOpenShare(t, keep = true){ let o; try{ o = await mobUnzip(t); }catch(e){ ELOG(e); toast('받은 링크를 열지 못했습니다: ' + e.message, 8000); return; } if(!o || o.v !== 1 || !Array.isArray(o.P)) return;
   o.P.forEach(x => { x._f = x.f && x.f.length >= 3 ? turf.polygon([x.f.concat([x.f[0]])]) : null; });
-  MOB.share = o; MOB.ent = (mobEntAll()[o.id] || {}).e || {}; MOB.mode = o.P.some(x => x.d) ? 'dem' : 'vd';
+  if(MOB.share) mobShareClose(true);
+  MOB.share = o; MOB.ent = (mobEntAll()[o.id] || {}).e || {}; MOB.listMode = o.P.some(x => x.d) ? 'dem' : 'vd';
+  if(keep) mobRoutesKeep(o, t); try{ history.replaceState(null, '', mobBase()); }catch(e){ELOG(e)}
   if(!MOB.on){ MOB.on = true; document.body.classList.add('mob'); mobBuild(); mobMenu(); }
-  document.querySelector('aside').classList.add('share-on'); let box = byId('mobShare'); if(!box){ box = document.createElement('div'); box.id = 'mobShare'; const a = document.querySelector('aside'); a.insertBefore(box, byId('mobHandle').nextSibling); }
-  mobShareDraw(); mobShareRender(); mobSheet('mid');
-  try{ const b = L.latLngBounds(o.main.map(c => [c[1], c[0]])); o.P.forEach(x => { if(x.c) b.extend([x.c[1], x.c[0]]); }); map.fitBounds(b.pad(.15), { maxZoom: 18 }); }catch(e){ELOG(e)}
-  toast(`📥 받은 노선 '${o.n}' — 필지 ${o.P.length}곳. 이 화면에서 본 것·넣은 세대는 이 핸드폰에만 저장됩니다.`, 7000); }
+  document.body.classList.add('mshare'); mobShareUi(); mobShareDraw(); mobShareRender();
+  try{ const b = L.latLngBounds(o.main.map(c => [c[1], c[0]])); o.P.forEach(x => { const c = x._f ? turf.centroid(x._f).geometry.coordinates : x.c; if(c) b.extend([c[1], c[0]]); }); setTimeout(() => { map.invalidateSize(); map.fitBounds(b.pad(.12), { maxZoom: 18 }); }, 200); }catch(e){ELOG(e)}
+  toast(`📥 '${o.n}' 받음 — 필지를 누르면 정보·세대 입력 창이 뜹니다.`, 5000); }
 function mobColor(x){ const L0 = mobLines(x).L; if(mobHh(L0) > 0) return '#2b8a3e'; return x.v ? VD[x.v].c : '#868e96'; }
-function mobShareDraw(){ const o = MOB.share; if(MOB.lyr) MOB.lyr.remove(); const g = MOB.lyr = L.layerGroup().addTo(map);
+function mobShareDraw(){ const o = MOB.share; if(!o) return; if(MOB.lyr) MOB.lyr.remove(); const g = MOB.lyr = L.layerGroup().addTo(map);
   o.P.forEach(x => { const col = mobColor(x), on = MOB.sel === x.p, done = mobHh(mobLines(x).L) > 0;
-    const lyr = x._f ? L.geoJSON(x._f, { style: { color: on ? '#1c7ed6' : col, weight: on ? 3.5 : done ? 2.5 : 1.3, fillColor: col, fillOpacity: x.v && !x.d ? .22 : done ? .18 : .04 } }) : L.circleMarker([x.c[1], x.c[0]], { radius: on ? 9 : 6, color: on ? '#1c7ed6' : '#fff', weight: 2, fillColor: col, fillOpacity: .9 });
-    lyr.on('click', e => { L.DomEvent.stop(e); mobPick(x.p); }); lyr.bindTooltip(`${esc(x.j)}${done ? ' ✔' : ''}`, { permanent: true, direction: 'center', className: 'ms-lab' }); lyr.addTo(g); });
+    const lyr = x._f ? L.geoJSON(x._f, { style: { color: on ? '#1c7ed6' : col, weight: on ? 4 : done ? 2.5 : 1.3, fillColor: on ? '#1c7ed6' : col, fillOpacity: on ? .25 : x.v ? .2 : done ? .18 : .04 } }) : L.circleMarker([x.c[1], x.c[0]], { radius: on ? 10 : 7, color: on ? '#1c7ed6' : '#fff', weight: 2, fillColor: col, fillOpacity: .9 });
+    lyr.on('click', e => { L.DomEvent.stop(e); mobPop(x.p); }); lyr.bindTooltip(`${esc(x.j)}${done ? ' ✔' : ''}`, { permanent: true, direction: 'center', className: 'ms-lab' }); lyr.addTo(g); });
   L.polyline(o.main.map(c => [c[1], c[0]]), { color: '#7048e8', weight: 5, opacity: .9, interactive: false }).addTo(g);
   o.br.forEach(b => L.polyline(b.c.map(c => [c[1], c[0]]), { color: '#7048e8', weight: b.k === 's' ? 3 : 4, dashArray: b.k === 's' ? '6 5' : null, interactive: false }).addTo(g));
   const zl = () => document.body.classList.toggle('ms-zlow', map.getZoom() < 18); zl(); map.off('zoomend', MOB.zl); MOB.zl = zl; map.on('zoomend', zl); }
-function mobPick(p){ MOB.sel = p; MOB.edit = MOB.mode === 'dem' ? p : null; mobShareDraw(); mobShareRender(); if(MOB.st === 'min') mobSheet('mid');
-  const x = MOB.share.P.find(y => y.p === p); try{ if(x){ const ll = x._f ? turf.centroid(x._f).geometry.coordinates : x.c; map.panTo([ll[1], ll[0]]); } }catch(e){ELOG(e)}
-  setTimeout(() => { const r = document.querySelector(`#mobShare [data-mp="${p}"]`); if(r) r.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 60); }
-function mobShareRender(){ const o = MOB.share, box = byId('mobShare'); if(!o || !box) return;
-  const dem = o.P.filter(x => x.d), vds = o.P.filter(x => x.v), hh = dem.reduce((a, x) => a + mobHh(mobLines(x).L), 0), nPh = Object.keys(MOB.ent).length, cnt = k => vds.filter(x => x.v === k).length;
-  let list = MOB.mode === 'dem' ? dem : vds; const g = MOB.gps && MOB.gps.ll;
-  list = list.slice().sort((a, b) => (MOB.mode === 'dem' ? ((mobHh(mobLines(b).L) > 0) - (mobHh(mobLines(a).L) > 0)) * 2 + ((!!b.b) - (!!a.b)) : 0) || 0); /* 수요: 입력한 것 → 건물 있는 것 → 빈 대지 */
-  if(g) list = list.slice().sort((a, b) => mobDist(a, g) - mobDist(b, g));
-  const ht = byId('mobHTxt'); if(ht) ht.textContent = `${o.n} · 세대 ${hh}${nPh ? ' · 폰 입력 ' + nPh : ''}`;
-  box.innerHTML = `<div class="ms-h"><b>📥 ${esc(o.n)}</b> <span class="small">${new Date(o.t).toLocaleDateString('ko-KR')} 받은 노선</span><span style="flex:1"></span><button class="xs" id="msClose" title="받은 노선 닫고 원래 화면">닫기</button></div>
-    <div class="ms-kpi"><span>필지 <b>${o.P.length}</b></span>${vds.length ? `<span style="color:${VD.no.c}">불가 <b>${cnt('no')}</b></span><span style="color:${VD.permit.c}">시 허가 <b>${cnt('permit')}</b></span><span style="color:${VD.hold.c}">보류 <b>${cnt('hold')}</b></span>` : ''}<span style="color:#2b8a3e">세대 <b>${hh}</b></span></div>
-    <div class="ms-seg"><button data-mm="dem" class="${MOB.mode === 'dem' ? 'on' : ''}">🏘 수요 입력 (${dem.length})</button><button data-mm="vd" class="${MOB.mode === 'vd' ? 'on' : ''}">⛔ 배관 판정 (${vds.length})</button></div>
-    ${g ? '<div class="small" style="margin:2px 2px 4px">📍 가까운 순</div>' : ''}
-    <div class="ms-list">${list.map(x => mobRowHtml(x)).join('') || '<div class="small" style="padding:10px">없음</div>'}</div>
-    ${MOB.mode === 'dem' && !MOB.edit ? `<div class="ms-foot"><button class="primary" id="msBack"${nPh ? '' : ' disabled'}>💻 PC로 보내기${nPh ? ` (${nPh}필지)` : ''}</button></div>` : ''}`;
-  byId('msClose').onclick = mobShareClose;
-  box.querySelectorAll('[data-mm]').forEach(b => b.onclick = () => { MOB.mode = b.dataset.mm; MOB.edit = null; mobShareRender(); });
-  box.querySelectorAll('[data-mp]').forEach(r => r.querySelector('.ms-top').onclick = () => { const p = r.dataset.mp; if(MOB.edit === p){ MOB.edit = null; mobShareRender(); return; } mobPick(p); });
-  const bk = byId('msBack'); if(bk) bk.onclick = mobSendBack;
-  if(MOB.edit) mobEdBind(); }
-function mobDist(x, ll){ try{ const c = x._f ? turf.centroid(x._f).geometry.coordinates : x.c; return map.distance(ll, [c[1], c[0]]); }catch(e){ return 1e9; } }
-function mobRowHtml(x){ const { L: L0, src } = mobLines(x), hh = mobHh(L0), ed = MOB.edit === x.p, near = MOB.near === x.p;
-  const val = MOB.mode === 'vd' ? `<span class="ms-vd" style="background:${VD[x.v].c}">${esc(VD_SHORT[x.v])}</span>` : hh ? `<b class="ms-hh">${hh}세대</b>` : '<span class="small" style="color:#adb5bd">미입력</span>';
-  const sub = MOB.mode === 'vd' ? `${esc(x.m)}${x.o ? ' · ' + esc(x.o) : ''}` : `${x.n ? '🏗 빈 대지(신축 예정이면 입력)' : esc(x.b || '')}${hh ? ' · ' + L0.filter(L1 => L1.hh > 0).map(L1 => `${esc(V86_SL[L1.sup] || L1.sup || '')} ${esc(L1.gr || '')} ×${L1.hh}`).join(', ') : ''}${src === 'pc' && hh ? ' <span class="ms-src">PC</span>' : src === 'phone' ? ' <span class="ms-src ph">폰</span>' : ''}`;
-  return `<div class="ms-row${ed ? ' ed' : ''}${near ? ' near' : ''}${MOB.sel === x.p ? ' sel' : ''}" data-mp="${x.p}"><div class="ms-top"><div class="ms-jb"><b>${esc(x.j)}</b> <span class="small">${esc(MOB.mode === 'vd' ? '' : x.m)}</span>${near ? ' <span class="ms-near">📍여기</span>' : ''}<div class="small ms-sub">${sub}</div></div>${val}</div>${ed ? mobEdHtml(x) : ''}</div>`; }
+/* 위 요약 줄 · 아래 단추 줄 · 메뉴 */
+function mobShareUi(){ const mw = byId('mapWrap'); if(!mw || byId('msTop')) return;
+  const top = document.createElement('div'); top.id = 'msTop'; mw.appendChild(top);
+  const bot = document.createElement('div'); bot.id = 'msBot'; bot.innerHTML = '<button data-mb="list">📋<span>필지 목록</span></button><button data-mb="gps" id="msGpsB">📍<span>내 위치</span></button><button data-mb="back" id="msBackB">💻<span>PC로 보내기</span></button><button data-mb="menu">☰<span>더보기</span></button>'; mw.appendChild(bot);
+  [top, bot].forEach(el => { L.DomEvent.disableClickPropagation(el); L.DomEvent.disableScrollPropagation(el); });
+  bot.querySelectorAll('[data-mb]').forEach(b => b.onclick = () => { const k = b.dataset.mb; if(k === 'list') mobListOpen(); else if(k === 'gps') gpsToggle(); else if(k === 'back') mobSendBack(); else mobShareMenu(); }); }
+function mobShareRender(){ const o = MOB.share; if(!o) return; const top = byId('msTop'); if(!top) return;
+  const vds = o.P.filter(x => x.v), dem = o.P.filter(x => x.d), hh = dem.reduce((a, x) => a + mobHh(mobLines(x).L), 0), nPh = Object.keys(MOB.ent).length, cnt = k => vds.filter(x => x.v === k).length, s = o.s || {};
+  top.innerHTML = `<div class="mt-n">📥 <b>${esc(o.n)}</b>${s.L ? ` <span class="small">본선 ${fmtLen(s.L)}${s.T && s.T > s.L + 1 ? ' · 총 ' + fmtLen(s.T) : ''}</span>` : ''}</div>
+    <div class="mt-k">${vds.length ? `<span class="c-no">불가 ${cnt('no')}</span><span class="c-pm">시 허가 ${cnt('permit')}</span><span class="c-hd">보류 ${cnt('hold')}</span><span class="c-ok">가능 ${cnt('ok')}</span>` : ''}<span class="c-hh">세대 ${hh}</span></div>`;
+  top.onclick = () => mobRouteInfo();
+  const bk = byId('msBackB'); if(bk){ bk.querySelector('span').textContent = nPh ? `PC로 (${nPh})` : 'PC로 보내기'; bk.classList.toggle('hot', nPh > 0); }
+  const gb = byId('msGpsB'); if(gb) gb.classList.toggle('on', !!MOB.gps);
+  if(byId('msList') && byId('msList').style.display !== 'none') mobListRender(); }
+/* 덮는 창(팝업) 공통 */
+function mobModal(id, html, opt = {}){ let m = byId(id); if(!m){ m = document.createElement('div'); m.id = id; m.className = 'ms-modal' + (opt.full ? ' full' : ''); document.body.appendChild(m); m.addEventListener('click', e => { if(e.target === m) mobModalClose(id); }); }
+  m.innerHTML = `<div class="ms-card">${html}</div>`; m.style.display = 'flex'; m.querySelectorAll('[data-mx]').forEach(b => b.onclick = () => mobModalClose(id)); return m; }
+function mobModalClose(id){ const m = byId(id); if(m) m.style.display = 'none'; if(id === 'msPop'){ MOB.sel = null; MOB.edit = null; MOB.draft = null; mobShareDraw(); } }
+document.addEventListener('keydown', e => { if(e.key !== 'Escape' || !MOB.share) return; const open = ['msPop', 'msList', 'msMenu', 'msInfo', 'msBack'].find(id => byId(id) && byId(id).style.display !== 'none'); if(open){ e.stopPropagation(); mobModalClose(open); } }, true);
+/* 필지 팝업 */
+const pyeong = v => Math.round(v / 3.3058 * 10) / 10;
+function mobBldHtml(x){ if(!x.B || !x.B.length) return x.n ? '<div class="small">건물 없음 (빈 대지)</div>' : '';
+  return x.B.map(b => { const fl = [b.uf ? `지상 ${b.uf}층` : '', b.bf ? `지하 ${b.bf}층` : ''].filter(Boolean).join(' · '), cnt = [b.hh ? b.hh + '세대' : '', b.ho ? b.ho + '호' : '', b.fm ? b.fm + '가구' : ''].filter(Boolean).join(' · ');
+    return `<div class="mp-b"><div><b>${esc(b.n || (b.at ? '부속건축물' : '건물'))}</b> <span class="small">${esc(b.u || '')}</span> <span class="mp-src">${b.s === 'kg' ? 'KGEOP' : '대장'}</span></div>
+      <div class="small">${[fl, cnt, b.t ? '연면적 ' + fmtM2(b.t) + '㎡' : '', b.apr ? '사용승인 ' + esc(b.apr) : ''].filter(Boolean).join(' · ')}</div>
+      ${b.F && b.F.length ? `<details${b.F.length <= 4 ? ' open' : ''}><summary>층별현황 ${b.F.length}개 층</summary><table class="mp-t"><tbody>${b.F.map(f => `<tr><td>${esc(f[0])}</td><td>${esc(f[1] || '')}</td><td class="n">${f[2] ? fmtM2(f[2]) + '㎡' : ''}</td></tr>`).join('')}</tbody></table></details>` : ''}</div>`; }).join('')
+    + (x.A ? x.A.map(a => `<div class="mp-apt">🏢 ${esc(a.use)}${a.name ? ' ' + esc(a.name) : ''} <b>총 ${a.n}${esc(a.unit)}</b>${a.ho && a.ho.length ? `<div class="small">층별 호수 ${esc(a.ho.join(' · '))}</div>` : ''}</div>`).join('') : ''); }
+function mobPopHtml(x){ const o = MOB.share, i = MOB.popList.indexOf(x.p), { L: L0, src } = mobLines(x), hh = mobHh(L0), ed = MOB.edit === x.p;
+  const dem = !x.d ? '' : ed ? mobEdHtml(x) : `<div class="mp-dem">${hh ? L0.filter(L1 => L1.hh > 0).map(L1 => `<div><span>${esc(V86_SL[L1.sup] || L1.sup || '')}</span> <span class="small">${esc(L1.gr || '')}</span> <b>× ${L1.hh}</b></div>`).join('') + `<div class="small">${src === 'phone' ? '이 핸드폰에서 넣음' : 'PC에서 넣은 값'}</div>` : `<div class="small">아직 안 넣음${x.g ? ' · 대장 제안 ' + x.g.map(a => `${esc(V86_SL[a[0]] || a[0])} ×${a[2]}`).join(', ') : ''}</div>`}
+      <button class="primary mp-edb" id="mpEdit">✏ 세대 ${hh ? '고치기' : '넣기'}</button></div>`;
+  return `<div class="mp-h"><div class="mp-t1"><b>${esc(x.j)}</b> <span>${esc(x.m || '')}</span>${x.v ? ` <span class="ms-vd" style="background:${VD[x.v].c}">${esc(VD_SHORT[x.v])}</span>` : ''}${hh ? ` <span class="ms-vd" style="background:#2b8a3e">${hh}세대</span>` : ''}</div><button class="mp-x" data-mx="1" title="닫기">✕</button></div>
+    <div class="mp-body">
+      ${x.v && x.w ? `<div class="mp-sec"><div class="mp-st">배관 판정</div><div>${esc(VD[x.v].t)}</div><div class="small">${esc(x.w)}</div></div>` : ''}
+      ${x.d ? `<div class="mp-sec"><div class="mp-st">수요 (세대)</div>${dem}</div>` : ''}
+      <div class="mp-sec"><div class="mp-st">토지</div><div class="mp-kv">${[['지목', x.m], ['면적', x.a ? `${fmtM2(x.a)}㎡ (${pyeong(x.a)}평)` : ''], ['소유', x.o], ['용도지역', x.z], ['공시지가', x.jg ? Number(x.jg).toLocaleString('ko-KR') + '원/㎡' : '']].filter(r => r[1]).map(r => `<span>${r[0]}</span><b>${esc(r[1])}</b>`).join('')}</div></div>
+      ${x.B || x.n ? `<div class="mp-sec"><div class="mp-st">건물</div>${mobBldHtml(x)}</div>` : ''}
+    </div>
+    <div class="mp-f"><button id="mpPrev"${i <= 0 ? ' disabled' : ''}>◀ 이전</button><button class="mp-close" data-mx="1">닫기</button><button id="mpNext"${i < 0 || i >= MOB.popList.length - 1 ? ' disabled' : ''}>다음 ▶</button></div>`; }
+function mobPop(p, fromList){ const o = MOB.share, x = o && o.P.find(y => y.p === p); if(!x) return;
+  if(!fromList || !MOB.popList || !MOB.popList.includes(p)) MOB.popList = mobListItems().map(y => y.p);
+  if(!MOB.popList.includes(p)) MOB.popList = o.P.map(y => y.p);
+  MOB.sel = p; if(MOB.edit && MOB.edit !== p){ MOB.edit = null; MOB.draft = null; } mobShareDraw();
+  try{ const c = x._f ? turf.centroid(x._f).geometry.coordinates : x.c; const pt = map.latLngToContainerPoint([c[1], c[0]]), sz = map.getSize(); if(pt.x < 30 || pt.y < 90 || pt.x > sz.x - 30 || pt.y > sz.y * .35) map.panTo([c[1], c[0]], { animate: false }); }catch(e){ELOG(e)}
+  const m = mobModal('msPop', mobPopHtml(x)); m.classList.add('pop');
+  const go = d => { const k = MOB.popList.indexOf(p) + d; if(k >= 0 && k < MOB.popList.length){ MOB.edit = null; MOB.draft = null; mobPop(MOB.popList[k], true); } };
+  const pv = byId('mpPrev'), nx = byId('mpNext'); if(pv) pv.onclick = () => go(-1); if(nx) nx.onclick = () => go(1);
+  const eb = byId('mpEdit'); if(eb) eb.onclick = () => { MOB.edit = p; MOB.draft = null; mobPop(p, true); setTimeout(() => { const f = document.querySelector('#msPop .ms-hh'); if(f) f.focus(); }, 50); };
+  if(MOB.edit === p) mobEdBind(); }
+/* 세대 입력(팝업 안) */
 function mobEdHtml(x){ const { L: L0 } = mobLines(x); let lines = (MOB.draft && MOB.draft.p === x.p) ? MOB.draft.L : L0.length ? L0.map(L1 => Object.assign({}, L1)) : (x.g || []).map(a => ({ sup: a[0], gr: a[1], hh: 0, ph: a[2] }));
   if(!lines.length) lines = [{ sup: V86_SUPS[0], gr: '2.5등급', hh: 0 }]; MOB.draft = { p: x.p, L: lines };
   return `<div class="ms-ed">${lines.map((L1, i) => `<div class="ms-ln" data-i="${i}"><select class="ms-sup">${V86_SUPS.map(s2 => `<option value="${esc(s2)}"${s2 === L1.sup ? ' selected' : ''}>${esc(V86_SL[s2] || s2)}</option>`).join('')}</select><select class="ms-gr">${GAS_GR_LIST.map(g => `<option${g === L1.gr ? ' selected' : ''}>${g}</option>`).join('')}</select>
     <div class="ms-num"><button class="ms-m">−</button><input class="ms-hh" type="number" inputmode="numeric" min="0" value="${L1.hh || ''}" placeholder="${L1.ph || 0}"><button class="ms-p">＋</button></div><button class="ms-del" title="이 줄 빼기">✕</button></div>`).join('')}
-    <div class="ms-row2"><button class="xs" id="msAddLn">＋ 줄 (주택+영업)</button>${x.g ? '<button class="xs" id="msGhost">대장대로</button>' : ''}<span style="flex:1"></span><button id="msCancel">취소</button><button class="primary" id="msSave">✔ 저장</button></div>
-    ${x.g ? `<div class="small" style="color:#868e96">대장 제안: ${x.g.map(a => `${esc(V86_SL[a[0]] || a[0])} ${esc(a[1])} ×${a[2]}`).join(', ')}</div>` : ''}</div>`; }
-function mobEdBind(){ const box = byId('mobShare'), x = MOB.share.P.find(y => y.p === MOB.edit); if(!box || !x) return; const d = MOB.draft;
+    <div class="ms-row2"><button id="msAddLn">＋ 줄 (주택+영업)</button>${x.g ? '<button id="msGhost">대장대로</button>' : ''}</div>
+    ${x.g ? `<div class="small" style="color:#868e96">대장 제안: ${x.g.map(a => `${esc(V86_SL[a[0]] || a[0])} ${esc(a[1])} ×${a[2]}`).join(', ')}</div>` : ''}
+    <div class="ms-row2 end"><button id="msCancel">취소</button><button class="primary" id="msSave">✔ 저장</button></div></div>`; }
+function mobEdBind(){ const box = byId('msPop'), x = MOB.share.P.find(y => y.p === MOB.edit); if(!box || !x) return; const d = MOB.draft;
   const read = () => { box.querySelectorAll('.ms-ln').forEach(r => { const L1 = d.L[+r.dataset.i]; if(!L1) return; L1.sup = r.querySelector('.ms-sup').value; L1.gr = r.querySelector('.ms-gr').value; L1.hh = Math.max(0, Math.floor(Number(r.querySelector('.ms-hh').value) || 0)); }); };
+  const re = () => mobPop(x.p, true);
   box.querySelectorAll('.ms-ln').forEach(r => { const i = +r.dataset.i, inp = r.querySelector('.ms-hh');
     r.querySelector('.ms-m').onclick = () => { inp.value = Math.max(0, (Number(inp.value) || 0) - 1) || ''; };
     r.querySelector('.ms-p').onclick = () => { inp.value = (Number(inp.value) || 0) + 1; };
-    r.querySelector('.ms-del').onclick = () => { read(); d.L.splice(i, 1); mobShareRender(); };
+    r.querySelector('.ms-del').onclick = () => { read(); d.L.splice(i, 1); re(); };
     r.querySelector('.ms-sup').onchange = e => { const g = v86GrFor(e.target.value); if(g) r.querySelector('.ms-gr').value = g; }; });
-  byId('msAddLn').onclick = () => { read(); d.L.push({ sup: V86_SUPS.find(s2 => /일반용1/.test(s2)) || V86_SUPS[0], gr: '2.5등급', hh: 1 }); mobShareRender(); };
-  const gb = byId('msGhost'); if(gb) gb.onclick = () => { d.L = x.g.map(a => ({ sup: a[0], gr: a[1], hh: a[2] })); mobShareRender(); };
-  byId('msCancel').onclick = () => { MOB.edit = null; MOB.draft = null; mobShareRender(); };
-  byId('msSave').onclick = () => { read(); const L0 = d.L.filter(L1 => L1.hh > 0).map(L1 => ({ sup: L1.sup, gr: grNorm(L1.gr), hh: L1.hh })); MOB.ent[x.p] = { lines: L0, t: Date.now() }; mobEntSave(); MOB.edit = null; MOB.draft = null; mobShareDraw(); mobShareRender(); toast(`✔ ${x.j} ${mobHh(L0)}세대 저장 (이 핸드폰)`, 2500); }; }
+  byId('msAddLn').onclick = () => { read(); d.L.push({ sup: V86_SUPS.find(s2 => /일반용1/.test(s2)) || V86_SUPS[0], gr: '2.5등급', hh: 1 }); re(); };
+  const gb = byId('msGhost'); if(gb) gb.onclick = () => { d.L = x.g.map(a => ({ sup: a[0], gr: a[1], hh: a[2] })); re(); };
+  byId('msCancel').onclick = () => { MOB.edit = null; MOB.draft = null; re(); };
+  byId('msSave').onclick = () => { read(); const L0 = d.L.filter(L1 => L1.hh > 0).map(L1 => ({ sup: L1.sup, gr: grNorm(L1.gr), hh: L1.hh })); MOB.ent[x.p] = { lines: L0, t: Date.now() }; mobEntSave(); MOB.edit = null; MOB.draft = null; mobShareDraw(); mobShareRender(); re(); toast(`✔ ${x.j} ${mobHh(L0)}세대 저장 (이 핸드폰)`, 2500); }; }
 function v86GrFor(sup){ try{ if(/^주택용/.test(sup)) return grNorm(v79Rule().res[sup] || '2.5등급'); }catch(e){ELOG(e)} return null; }
-function mobShareClose(){ if(MOB.lyr){ MOB.lyr.remove(); MOB.lyr = null; } MOB.share = null; MOB.edit = null; const a = document.querySelector('aside'); a.classList.remove('share-on'); const b = byId('mobShare'); if(b) b.remove(); const ht = byId('mobHTxt'); if(ht) ht.textContent = ''; try{ history.replaceState(null, '', mobBase()); }catch(e){ELOG(e)} mobApply(); }
+/* 필지 목록(덮는 창) */
+function mobDist(x, ll){ try{ const c = x._f ? turf.centroid(x._f).geometry.coordinates : x.c; return map.distance(ll, [c[1], c[0]]); }catch(e){ return 1e9; } }
+function mobListItems(){ const o = MOB.share, md = MOB.listMode || 'all', q = (MOB.listQ || '').trim(); let a = o.P.filter(x => md === 'dem' ? x.d : md === 'vd' ? x.v : true);
+  if(q) a = a.filter(x => x.j.includes(q)); const g = MOB.gps && MOB.gps.ll;
+  a = a.slice().sort((x, y) => g ? mobDist(x, g) - mobDist(y, g) : md === 'vd' ? (VD_RANK[y.v] || 0) - (VD_RANK[x.v] || 0) : md === 'dem' ? ((mobHh(mobLines(y).L) > 0) - (mobHh(mobLines(x).L) > 0)) * 2 + ((!!y.b) - (!!x.b)) : 0); return a; }
+function mobListOpen(){ mobModal('msList', '<div class="mp-h"><b>📋 필지 목록</b><button class="mp-x" data-mx="1">✕</button></div><div id="msListB"></div>', { full: true }); mobListRender(); }
+function mobListRender(){ const box = byId('msListB'); if(!box) return; const o = MOB.share, items = mobListItems(), g = MOB.gps && MOB.gps.ll, md = MOB.listMode || 'all';
+  const n = k => o.P.filter(x => k === 'dem' ? x.d : k === 'vd' ? x.v : true).length;
+  box.innerHTML = `<div class="ms-seg">${[['dem', '🏘 수요 조사'], ['vd', '⛔ 배관 판정'], ['all', '전체']].map(([k, t]) => `<button data-lm="${k}" class="${md === k ? 'on' : ''}">${t} ${n(k)}</button>`).join('')}</div>
+    <input id="msQ" type="search" placeholder="지번 찾기 (예: 102-5)" value="${esc(MOB.listQ || '')}">${g ? '<div class="small">📍 가까운 순</div>' : ''}
+    <div class="ms-list">${items.map(x => { const hh = mobHh(mobLines(x).L), near = MOB.near === x.p;
+      const right = md === 'vd' || (!x.d && x.v) ? `<span class="ms-vd" style="background:${VD[x.v].c}">${esc(VD_SHORT[x.v])}</span>` : hh ? `<b class="ms-hh">${hh}세대</b>` : x.d ? '<span class="small" style="color:#adb5bd">미입력</span>' : '';
+      const sub = x.d ? (x.n ? '🏗 빈 대지' : esc(x.b || '')) : [esc(x.m), esc(x.o || '')].filter(Boolean).join(' · ');
+      return `<div class="ms-row${near ? ' near' : ''}" data-mp="${x.p}"><div class="ms-jb"><b>${esc(x.j)}</b> <span class="small">${esc(x.m)}</span>${near ? ' <span class="ms-near">📍여기</span>' : ''}${g ? ` <span class="small">${Math.round(mobDist(x, g))}m</span>` : ''}<div class="small ms-sub">${sub}</div></div>${right}</div>`; }).join('') || '<div class="small" style="padding:12px">없음</div>'}</div>`;
+  box.querySelectorAll('[data-lm]').forEach(b => b.onclick = () => { MOB.listMode = b.dataset.lm; mobListRender(); });
+  const qi = byId('msQ'); qi.oninput = () => { MOB.listQ = qi.value; clearTimeout(MOB.qt); MOB.qt = setTimeout(() => { mobListRender(); const q2 = byId('msQ'); if(q2){ q2.focus(); q2.setSelectionRange(q2.value.length, q2.value.length); } }, 250); };
+  box.querySelectorAll('[data-mp]').forEach(r => r.onclick = () => { MOB.popList = items.map(y => y.p); mobModalClose('msList'); mobPop(r.dataset.mp, true); }); }
+/* 노선 정보 · 메뉴 · 받은 노선 */
+function mobRouteInfo(){ const o = MOB.share, s = o.s || {}, vds = o.P.filter(x => x.v), cnt = k => vds.filter(x => x.v === k).length, dem = o.P.filter(x => x.d), hh = dem.reduce((a, x) => a + mobHh(mobLines(x).L), 0), nd = dem.filter(x => mobHh(mobLines(x).L) > 0).length;
+  mobModal('msInfo', `<div class="mp-h"><b>📥 ${esc(o.n)}</b><button class="mp-x" data-mx="1">✕</button></div><div class="mp-body">
+    <div class="mp-sec"><div class="mp-st">노선</div><div class="mp-kv">${[['본선', s.L ? fmtLen(s.L) : ''], ['분기', s.nb != null ? s.nb + '개' : ''], ['인입관', s.ns != null ? s.ns + '개' : ''], ['총 연장', s.T ? fmtLen(s.T) : ''], ['받은 때', new Date(o.t).toLocaleString('ko-KR')]].filter(r => r[1]).map(r => `<span>${r[0]}</span><b>${esc(r[1])}</b>`).join('')}</div></div>
+    ${vds.length ? `<div class="mp-sec"><div class="mp-st">배관 판정 (필지 ${vds.length})</div><div class="mp-kv"><span style="color:${VD.no.c}">불가</span><b>${cnt('no')}</b><span style="color:${VD.permit.c}">시 허가</span><b>${cnt('permit')}</b><span style="color:${VD.hold.c}">보류</span><b>${cnt('hold')}</b><span style="color:${VD.ok.c}">가능</span><b>${cnt('ok')}</b></div>${s.vt ? `<div class="small">${esc(s.vt)}</div>` : ''}</div>` : ''}
+    ${dem.length ? `<div class="mp-sec"><div class="mp-st">수요</div><div class="mp-kv"><span>조사 필지</span><b>${dem.length}</b><span>세대 넣은 필지</span><b>${nd}</b><span>세대 합</span><b>${hh}</b><span>이 폰에서 넣음</span><b>${Object.keys(MOB.ent).length}필지</b></div></div>` : ''}
+    </div><div class="mp-f"><button class="mp-close" data-mx="1">닫기</button></div>`); }
+function mobShareMenu(){ const R = mobRoutesAll(), o = MOB.share;
+  const m = mobModal('msMenu', `<div class="mp-h"><b>☰ 더보기</b><button class="mp-x" data-mx="1">✕</button></div><div class="mp-body">
+    <button class="mm-b" data-mm="info">ℹ 노선 정보</button><button class="mm-b" data-mm="fit">🗺 노선 전체 보기</button>
+    <div class="mp-st" style="margin-top:8px">📥 받은 노선 (이 핸드폰에 보관)</div>${R.map(r => `<button class="mm-b${r.id === o.id ? ' on' : ''}" data-rid="${esc(r.id)}">${esc(r.n)} <span class="small">${new Date(r.t).toLocaleDateString('ko-KR')} · 필지 ${r.np}</span></button>`).join('')}
+    <button class="mm-b" data-mm="close" style="margin-top:8px">✕ 받은 노선 화면 닫기</button></div>`);
+  m.querySelectorAll('[data-mm]').forEach(b => b.onclick = () => { const k = b.dataset.mm; mobModalClose('msMenu'); if(k === 'info') mobRouteInfo(); else if(k === 'fit'){ try{ map.fitBounds(L.latLngBounds(o.main.map(c => [c[1], c[0]])).pad(.2), { maxZoom: 18 }); }catch(e){ELOG(e)} } else if(k === 'close') mobShareClose(); });
+  m.querySelectorAll('[data-rid]').forEach(b => b.onclick = () => { const r = R.find(x => x.id === b.dataset.rid); mobModalClose('msMenu'); if(r && r.id !== o.id) mobOpenShare(r.z, false); }); }
+function mobShareClose(quiet){ if(MOB.lyr){ MOB.lyr.remove(); MOB.lyr = null; } MOB.share = null; MOB.edit = null; MOB.sel = null; ['msPop', 'msList', 'msMenu', 'msInfo', 'msBack'].forEach(id => { const m = byId(id); if(m) m.style.display = 'none'; });
+  if(quiet) return; document.body.classList.remove('mshare'); try{ history.replaceState(null, '', mobBase()); }catch(e){ELOG(e)} setTimeout(() => { try{ map.invalidateSize(); }catch(e){ELOG(e)} }, 100); }
 /* 핸드폰 → PC */
 async function mobSendBack(){ const o = MOB.share; const e = {}; Object.entries(MOB.ent).forEach(([p, m]) => { const x = o.P.find(y => y.p === p); e[p] = { j: x ? x.j : '', l: m.lines.map(L1 => [L1.sup, L1.gr, L1.hh]) }; });
-  const url = mobBase() + '#mr=' + await mobZip({ v: 1, r: o.id, n: o.n, t: Date.now(), e });
-  const box = byId('mobShare'); const d = document.createElement('div'); d.className = 'ms-backbox'; d.innerHTML = `<b>💻 PC로 보내기</b><div class="small">이 링크를 카톡 '나와의 채팅' 등으로 보내고, PC에서 링크를 열어 [합치기]를 누르세요. (${Object.keys(e).length}필지)</div><div class="ms-row2">${navigator.share ? '<button class="primary" id="msShareBack">공유 (카톡 등)…</button>' : ''}<button id="msCopyBack">🔗 링크 복사</button></div>`;
-  box.appendChild(d); d.scrollIntoView({ block: 'nearest' }); MOB.backUrl = url;
-  const sb = byId('msShareBack'); if(sb) sb.onclick = () => navigator.share({ title: `노선 ${o.n} 현장 입력`, text: `노선 '${o.n}' 핸드폰 수요 입력 ${Object.keys(e).length}필지`, url }).catch(() => {});
+  const n = Object.keys(e).length; if(!n){ toast('아직 이 핸드폰에서 넣은 세대가 없습니다 — 필지를 눌러 세대를 넣으세요.', 4000); return; }
+  const url = mobBase() + '#mr=' + await mobZip({ v: 1, r: o.id, n: o.n, t: Date.now(), e }); MOB.backUrl = url;
+  mobModal('msBack', `<div class="mp-h"><b>💻 PC로 보내기</b><button class="mp-x" data-mx="1">✕</button></div><div class="mp-body"><div>'${esc(o.n)}' 핸드폰 입력 <b>${n}필지</b></div>
+    <div class="small">링크를 카톡 '나와의 채팅' 등으로 보내고, 노선을 보낸 PC에서 링크를 열어 [합치기]를 누르세요.</div>
+    ${navigator.share ? '<button class="primary mm-b" id="msShareBack">📤 공유 (카톡 등)</button>' : ''}<button class="mm-b" id="msCopyBack">🔗 링크 복사</button></div><div class="mp-f"><button class="mp-close" data-mx="1">닫기</button></div>`);
+  const sb = byId('msShareBack'); if(sb) sb.onclick = () => navigator.share({ title: `노선 ${o.n} 현장 입력`, text: `노선 '${o.n}' 핸드폰 수요 입력 ${n}필지`, url }).catch(() => {});
   byId('msCopyBack').onclick = async () => toast(await copyText(url) ? '링크를 복사했습니다.' : '복사하지 못했습니다.', 4000); }
 /* PC: 핸드폰 입력 받기 */
 async function mobRecv(t){ let o; try{ o = await mobUnzip(t); }catch(e){ ELOG(e); toast('받은 링크를 열지 못했습니다: ' + e.message, 8000); return; } if(!o || o.v !== 1 || !o.e) return; MOB.recv = o;
@@ -15350,7 +15470,9 @@ async function mobMerge(o, el){ const it = routes.find(x => x.id === o.r); if(!i
 function mobHash(){ const h = location.hash || ''; if(h.startsWith('#m=')) mobOpenShare(h.slice(3)); else if(h.startsWith('#mr=')) mobRecv(h.slice(4)); }
 window.addEventListener('hashchange', mobHash);
 setTimeout(() => { try{ mobApply(); mobMenu(); mobHash(); }catch(e){ELOG(e)} }, 600);
-Object.assign(window.__app, { mobApply, mobPack, mobZip, mobUnzip, mobOpenShare, mobRecv, mobState: () => MOB, mobAt, gpsToggle });
+Object.assign(window.__app, { mobPop: p => mobPop(p), mobApply, mobPack, mobZip, mobUnzip, mobOpenShare, mobRecv, mobState: () => MOB, mobAt, gpsToggle });
+/* v102: PC 노선 머리에 [📱] — 한 번에 핸드폰으로 보내기 */
+renderRouteHead = (o => function(){ const out = o.apply(this, arguments); try{ const a = document.querySelector('#routeHead .rh-acts'); if(a && !a.querySelector('#rhMob') && !MOB.on){ const b = document.createElement('button'); b.id = 'rhMob'; b.textContent = '📱'; b.title = '이 노선을 핸드폰으로 보내기 (QR·링크 — KGEOP 건물·층별·판정까지)'; b.onclick = mobSendOpen; a.appendChild(b); } }catch(e){ELOG(e)} return out; })(renderRouteHead);
 /* ===================== v101: 핸드폰에 키 넣기 (PC 화면 QR 전용) =====================
    - ⋯ [🔑 핸드폰에 키 넣기 (QR)] 또는 '핸드폰으로 보내기' 창의 [🔑 키도 넣기] → 보낼 키 고르기 → QR.
      링크 복사·공유 단추는 일부러 없음(카톡·메일에 키가 남지 않게) — PC 화면의 QR을 핸드폰 카메라로 바로 찍음.
