@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>노선 필지 조회기 v102</title>
+<title>노선 필지 조회기 v104</title>
 <meta http-equiv="Cache-Control" content="no-cache">
 <style>/* required styles */
 
@@ -942,6 +942,40 @@ body.mob #detail .dpop{display:none}
 /* v102: 팝업은 화면 가운데 카드 */
 .ms-modal{align-items:center!important;padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom))} .ms-modal .ms-card{border-radius:16px!important;max-height:86dvh} .ms-modal.pop .ms-card{max-height:80dvh}
 .ms-modal.full .ms-card{height:auto;max-height:90dvh;min-height:60dvh}
+/* ===== v103 ===== */
+#v103Key{position:absolute;left:50%;transform:translateX(-50%);top:8px;z-index:1002;background:#fff9db;border:1px solid #fab005;border-radius:10px;padding:7px 10px;font-size:13px;box-shadow:0 2px 10px rgba(0,0,0,.18);max-width:min(620px,94vw);line-height:1.5}
+#v103Key .v103kb{display:inline-flex;gap:4px;margin-left:6px;vertical-align:middle} #v103Key .v103kwhy{margin-top:6px;font-size:12px;color:#5c4813}
+body.mob #v103Key{top:6px;left:6px;right:6px;transform:none;max-width:none}
+#v103Bar{display:none;position:fixed;left:8px;right:8px;bottom:70px;z-index:1005;background:rgba(33,37,41,.94);color:#fff;border-radius:14px;padding:8px;flex-direction:column;gap:6px;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+#v103Bar .v103bt{font-size:13px;text-align:center} #v103Bar .v103bb{display:flex;gap:6px}
+#v103Bar button{flex:1;min-height:48px;font-size:16px;border-radius:10px;border:0;background:#495057;color:#fff} #v103Bar button.primary{background:#1c7ed6}
+body.mob #mobFab #v103Undo,body.mob #mobFab #v103Redo{font-size:22px} body.mob #mobFab button:disabled{opacity:.4}
+#v103Vm{display:none;position:fixed;z-index:1100;flex-direction:column;gap:4px;background:#fff;border-radius:12px;padding:6px;box-shadow:0 4px 16px rgba(0,0,0,.3);width:180px}
+#v103Vm button{min-height:44px;font-size:15px;border:1px solid var(--line);border-radius:8px;background:#fff;text-align:left;padding:0 10px}
+/* 핸드폰: 꼭짓점·중간점 손가락 크기 */
+body.mob .leaflet-marker-icon.vtx{width:36px!important;height:36px!important;margin-left:-18px!important;margin-top:-18px!important;display:flex;align-items:center;justify-content:center}
+body.mob .vtx .vtx-dot{width:18px;height:18px} body.mob .vtx .vtx-add{width:22px;height:22px;line-height:22px;font-size:16px;opacity:.85}
+body.mob .vtx .vtx-lab{bottom:30px}
+body.mob .leaflet-control-zoom{display:none}
+/* 여러 필지 걸친 건물 · KGEOP 표시 */
+.v103box{margin:6px 0;border:1px solid #a5d8ff;background:#e7f5ff;border-radius:8px;padding:6px 8px;font-size:12.5px} .v103box.warn{border-color:#ffa94d;background:#fff4e6}
+.v103box summary{cursor:pointer} .v103box table{margin-top:6px;width:100%}
+.v103w{color:#d9480f;font-weight:600} .v103ok{color:#2b8a3e;font-weight:600}
+.v103b{font-size:12px;padding:2px 7px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer}
+body.mob .v103b{min-height:36px;font-size:14px;padding:4px 10px}
+.v103lk{margin-top:4px;padding:4px 7px;border-radius:6px;background:#e7f5ff;color:#1864ab;font-size:12.5px}
+.v103kgrow{margin:2px 0 6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.v103kg{font-size:12px;padding:2px 8px;border-radius:10px} .v103kg.ok{background:#d3f9d8;color:#2b8a3e} .v103kg.no{background:#fff4e6;color:#d9480f}
+.v103kgt{font-size:11.5px;padding:1px 7px;border-radius:9px;margin-left:4px} .v103kgt.ok{background:#d3f9d8;color:#2b8a3e} .v103kgt.no{background:#fff4e6;color:#d9480f}
+.v103kgline{margin-top:8px;display:flex;flex-direction:column;gap:5px}
+.v103rl{max-height:46vh;overflow:auto;display:flex;flex-direction:column;gap:3px;margin:6px 0;border:1px solid var(--line);border-radius:6px;padding:6px}
+.v103rl label{display:flex;gap:6px;align-items:center;font-size:13px}
+.v103chk{display:flex;gap:6px;align-items:center;font-size:14px;margin:6px 0}
+#v103AllQr{display:block;margin:8px auto;max-width:100%}
+body.mob #drawHint{display:none!important} /* 핸드폰: 키보드 안내 대신 아래 막대 */
+/* ===== v104: 핸드폰 KGEOP 북마크 ===== */
+.v104 .mp-sec{margin-top:8px} .v104st{font-size:14px;margin-bottom:4px}
+.v104ol{margin:6px 0 4px 18px;padding:0;font-size:13.5px;line-height:1.6}
 </style>
 <style>
 :root{
@@ -1711,7 +1745,7 @@ html.rv-only body{margin:0;overflow:hidden;background:#111}
 <div id="app">
 <header>
   <div class="hrow">
-    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v102</small></h1>
+    <h1>노선 필지 조회기 <small style="color:#868e96;font-weight:500;font-size:12px">v104</small></h1>
     <div class="grp">
       <span class="srch-wrap"><input id="search" type="text" placeholder="지번·주소·장소 검색 (예: 하계리 17-29, 17-29)" autocomplete="off"><div id="sugg"></div></span>
       <button id="btnSearch">검색</button><button id="btnJbList" title="지번 여러 개를 붙여 넣어 한꺼번에 조회 (엑셀에서 복사해 붙여넣기 가능)">📋 여러 지번</button>
@@ -4512,6 +4546,8 @@ window.addEventListener('unhandledrejection', e => ELOG(e.reason, '처리 안 �
 const WINS = {};
 function winDocs(){ const d = [document]; Object.values(WINS).forEach(x => { try{ if(x.w && !x.w.closed) d.push(x.w.document); }catch(e){ELOG(e)} }); try{ if(popWin && !popWin.closed) d.push(popWin.document); }catch(e){ELOG(e)} return d; }
 function byId(id){ for(const d of winDocs()){ const e = d.getElementById(id); if(e) return e; } return null; }
+/* v103: 재기·그리는 중 길이 = 노선 연장(turf, 지구 평균 반지름)과 같은 기준 — Leaflet map.distance(적도 반지름)는 약 0.11% 길게 나옴 */
+function gDist(a, b){ return map.distance(a, b) * (6371008.8 / 6378137); }
 function qs(sel){ for(const d of winDocs()){ const e = d.querySelector(sel); if(e) return e; } return null; }
 function qsa(sel){ return winDocs().flatMap(d => [...d.querySelectorAll(sel)]); }
 const $ = sel => qs(sel);
@@ -5652,12 +5688,12 @@ function kgTotOf(r, b, i, n, fl){
 }
 function flrLines(r){
   const kb = kgBlds(r), out = [], HL = kb && kb.length ? kgHhList(r) : [], TL = kb && kb.length ? kgTotList(r) : [];
-  if(kb && kb.length) kb.forEach((b, i) => { const f = kgFlrFill(r, b, i, kb.length), fl = flrNorm(f ? f.flr : b.flr), u = HL[i] || { hh: 0, fm: 0, ho: 0, src: 'kg' }; out.push({ name: [b.name, b.dong].filter(Boolean).join(' '), main: b.use || '', uf: b.uflr, bf: b.bflr, atch: /부속/.test(b.kind || ''), fl, src: 'kg', hh: u.hh, fm: u.fm, ho: u.ho, hhSrc: u.src, tot: TL[i] || 0 }); });
+  if(kb && kb.length) kb.forEach((b, i) => { const f = kgFlrFill(r, b, i, kb.length), fl = flrNorm(f ? f.flr : b.flr), u = HL[i] || { hh: 0, fm: 0, ho: 0, src: 'kg' }; out.push({ name: [b.name, b.dong].filter(Boolean).join(' '), main: b.use || '', uf: b.uflr, bf: b.bflr, atch: /부속/.test(b.kind || ''), fl, src: 'kg', kid: b.id || '', ga: Number(b.garea) || 0, hh: u.hh, fm: u.fm, ho: u.ho, hhSrc: u.src, tot: TL[i] || 0 }); });
   else {
-    (r.bld || []).forEach(b => out.push({ name: b.name, main: b.purps, uf: b.grnd, bf: b.ugrnd, atch: /부속/.test(b.main || ''), fl: flrNorm(flrFor(r.pnu, b, r.bld.length) || []), src: 'reg', hh: b.hhld || 0, fm: b.fmly || 0, ho: b.ho || 0, tot: b.totArea || 0, apr: b.useApr || '' }));
-    (r.bldAtch || []).forEach(x => (x.blds || []).forEach(b => out.push({ name: b.name, main: b.purps, uf: b.grnd, bf: b.ugrnd, note: '대표 ' + x.jibun, fl: flrNorm(flrFor(x.main, b, (x.blds || []).length) || []), src: 'atch', hh: b.hhld || 0, fm: b.fmly || 0, ho: b.ho || 0, tot: b.totArea || 0 })));
+    (r.bld || []).forEach(b => out.push({ name: b.name, main: b.purps, uf: b.grnd, bf: b.ugrnd, atch: /부속/.test(b.main || ''), pk: b.pk || '', fl: flrNorm(flrFor(r.pnu, b, r.bld.length) || []), src: 'reg', hh: b.hhld || 0, fm: b.fmly || 0, ho: b.ho || 0, tot: b.totArea || 0, apr: b.useApr || '' }));
+    (r.bldAtch || []).forEach(x => (x.blds || []).forEach(b => out.push({ name: b.name, main: b.purps, uf: b.grnd, bf: b.ugrnd, note: '대표 ' + x.jibun, pk: b.pk || '', mp: x.main, mjb: x.jibun, fl: flrNorm(flrFor(x.main, b, (x.blds || []).length) || []), src: 'atch', hh: b.hhld || 0, fm: b.fmly || 0, ho: b.ho || 0, tot: b.totArea || 0 })));
   }
-  return out.sort((a, b) => a.atch - b.atch);
+  return out.sort((a, b) => (a.atch ? 1 : 0) - (b.atch ? 1 : 0));
 }
 function flrBriefHtml(r, max = 3){
   const ls = flrLines(r); if(!ls.length) return '';
@@ -7121,13 +7157,13 @@ map.on('click', e => {
   anchor = null; endDraw(false);
 });
 map.on('dblclick', e => { if(brDraw){ L.DomEvent.stop(e); endBranchDraw(false); return; } if(drawing && (drawMode === 'line' || drawMode === 'poly')){ L.DomEvent.stop(e); endDraw(false); } });
-map.on('mousemove', e => { if(!brDraw) return; brDrawRedraw(e.latlng); const tip = byId('lenTip'); if(tip && brDraw.ll.length){ let t = 0; for(let i = 1; i < brDraw.ll.length; i++) t += map.distance(brDraw.ll[i - 1], brDraw.ll[i]); t += map.distance(brDraw.ll[brDraw.ll.length - 1], e.latlng); tip.textContent = `분기 ${fmtLen(t)} · 노선 총 ${fmtLen(totalLength() + t)}`; tip.style.left = e.containerPoint.x + 'px'; tip.style.top = e.containerPoint.y + 'px'; tip.style.display = 'block'; } });
+map.on('mousemove', e => { if(!brDraw) return; brDrawRedraw(e.latlng); const tip = byId('lenTip'); if(tip && brDraw.ll.length){ let t = 0; for(let i = 1; i < brDraw.ll.length; i++) t += gDist(brDraw.ll[i - 1], brDraw.ll[i]); t += gDist(brDraw.ll[brDraw.ll.length - 1], e.latlng); tip.textContent = `분기 ${fmtLen(t)} · 노선 총 ${fmtLen(totalLength() + t)}`; tip.style.left = e.containerPoint.x + 'px'; tip.style.top = e.containerPoint.y + 'px'; tip.style.display = 'block'; } });
 document.addEventListener('keydown', e => { if(!brDraw) return; const t = e.target; if(t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return; if(e.key === 'Escape'){ e.preventDefault(); e.stopImmediatePropagation(); endBranchDraw(true); } else if(e.key === 'Enter'){ e.preventDefault(); endBranchDraw(false); } else if(e.key === 'Backspace'){ e.preventDefault(); brDraw.ll.pop(); brDrawRedraw(); } }, true);
 map.on('mousemove', e => {
   const tip = byId('lenTip');
   if(drawing && (drawMode === 'line' || drawMode === 'poly') && pts.length){
-    let tot = 0; for(let i = 1; i < pts.length; i++) tot += map.distance(pts[i - 1], pts[i]);
-    const seg = map.distance(pts[pts.length - 1], e.latlng);
+    let tot = 0; for(let i = 1; i < pts.length; i++) tot += gDist(pts[i - 1], pts[i]);
+    const seg = gDist(pts[pts.length - 1], e.latlng);
     tip.textContent = `총 ${fmtLen(tot + seg)} · 이 구간 ${fmtLen(seg)}`;
     tip.style.left = e.containerPoint.x + 'px'; tip.style.top = e.containerPoint.y + 'px'; tip.style.display = 'block';
   } else if(tip) tip.style.display = 'none';
@@ -7152,10 +7188,10 @@ map.on('contextmenu', e => {
 /* ---- 📏 재기: 노선과 상관없이 거리 · 면적 · 원 (지도에 남김, Esc로 끝) ---- */
 let fm = null; const fmLayer = L.layerGroup().addTo(map);
 function fmCalc(o){
-  const q = o.pts; if(o.mode === 'circle'){ if(q.length < 2) return null; const r = map.distance(q[0], q[1]); return { r, a: Math.PI * r * r, c: 2 * Math.PI * r }; }
-  let len = 0; for(let i = 1; i < q.length; i++) len += map.distance(q[i - 1], q[i]);
-  if(o.mode === 'area'){ if(q.length < 3) return { len }; const ring = q.map(x => [x.lng, x.lat]); ring.push(ring[0]); let a = 0; try{ a = turf.area(turf.polygon([ring])); }catch(e){ELOG(e)} return { len, per: len + map.distance(q[q.length - 1], q[0]), a }; }
-  return { len, last: q.length > 1 ? map.distance(q[q.length - 2], q[q.length - 1]) : 0 };
+  const q = o.pts; if(o.mode === 'circle'){ if(q.length < 2) return null; const r = gDist(q[0], q[1]); return { r, a: Math.PI * r * r, c: 2 * Math.PI * r }; }
+  let len = 0; for(let i = 1; i < q.length; i++) len += gDist(q[i - 1], q[i]);
+  if(o.mode === 'area'){ if(q.length < 3) return { len }; const ring = q.map(x => [x.lng, x.lat]); ring.push(ring[0]); let a = 0; try{ a = turf.area(turf.polygon([ring])); }catch(e){ELOG(e)} return { len, per: len + gDist(q[q.length - 1], q[0]), a }; }
+  return { len, last: q.length > 1 ? gDist(q[q.length - 2], q[q.length - 1]) : 0 };
 }
 function fmText(o, v){
   if(!v) return '';
@@ -13051,10 +13087,10 @@ $('#chkRef').checked = showRef; $('#chkRef').onchange = e => { showRef = e.targe
 $('#btnHelp2').onclick = openHelp;
 $('#helpOk').onclick = $('#helpX').onclick = () => $('#dlgHelp').close();
 $('#dlgHelp').addEventListener('click', e => { if(e.target.id === 'dlgHelp') $('#dlgHelp').close(); }); // 바깥 누르면 닫기
-$('#dlgHelp').addEventListener('close', () => { LS.set('helpSeen', '1'); if(!cfg.key && !$('#dlgSettings').open) setTimeout(openSettings, 150); });
+$('#dlgHelp').addEventListener('close', () => { LS.set('helpSeen', '1'); setTimeout(() => { try{ v103KeyBar(); }catch(e){ELOG(e)} }, 150); }); /* v103: 키 없을 때 설정 창을 띄우지 않고 지도 위 알림 줄 */
 document.addEventListener('keydown', e => { if(e.key === 'F1'){ e.preventDefault(); openHelp(); } });
-if(LS.get('helpSeen', '') !== '1') setTimeout(openHelp, 300);
-else if(!cfg.key) setTimeout(openSettings, 300);
+{ const quiet = /^#(m|mr|k)=/.test(location.hash) || Math.min(innerWidth, screen.width || innerWidth) <= 760; /* v103: 받은 링크·핸드폰에선 도움말 창 안 띄움 */
+  if(!quiet && LS.get('helpSeen', '') !== '1') setTimeout(openHelp, 300); setTimeout(() => { try{ v103KeyBar(); }catch(e){ELOG(e)} }, 1500); }
 /* ===================== v66: 간단 화면 · 한 번 그리면 끝 · 투자검토서 · 추천 노선 ===================== */
 /* ---- 1) 간단 화면: 자주 쓰는 것만 한 줄, 나머지는 ⋯ 더보기 (기존 버튼을 그대로 옮겨 담아 기능은 같음) ---- */
 const UI66 = { on: false, marks: [] };
@@ -15516,6 +15552,344 @@ mobHash = (o => function(){ const h = location.hash || ''; if(h.startsWith('#k='
 window.addEventListener('hashchange', () => { const h = location.hash || ''; if(h.startsWith('#k=')) mobKeyRecv(h.slice(3)); });
 setTimeout(() => { try{ mobMenu(); }catch(e){ELOG(e)} }, 700);
 Object.assign(window.__app, { mobKeyOpen, mobKeyRecv });
+/* ===== v103: 핸드폰 손가락 편집 · 여러 노선 한꺼번에 · 핸드폰 KGEOP 연계 · 키 다시 묻지 않기 ===== */
+const sleep103 = ms => new Promise(r => setTimeout(r, ms));
+const inApp103 = () => /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|DaumApps/i.test(navigator.userAgent || '');
+
+/* ---------- 1. 키: 창을 띄우지 않고 알림 줄 + 확장(1.1.6)에 보관해 브라우저를 다시 켜도 그대로 ---------- */
+function v103KeyBar(){ let b = byId('v103Key'); if(cfg.key || MOB.share || /^#(m|k)=/.test(location.hash)){ if(b) b.remove(); return; }
+  const mw = byId('mapWrap'); if(!mw) return; if(!b){ b = document.createElement('div'); b.id = 'v103Key'; mw.appendChild(b); L.DomEvent.disableClickPropagation(b); }
+  b.innerHTML = `<b>🔑 이 브라우저에 브이월드 키가 없습니다</b> <span class="small">(${esc(location.protocol === 'file:' ? '파일로 연 조회기' : location.host)} — 키는 여는 주소마다 따로 저장)</span>
+    <span class="v103kb"><button class="primary" data-k="set">⚙ 키 넣기</button>${MOB.on ? '' : '<button data-k="why">매번 물어봐요?</button>'}<button data-k="x" title="닫기">✕</button></span><div class="v103kwhy" style="display:none"></div>`;
+  b.querySelector('[data-k=set]').onclick = () => openSettings(); b.querySelector('[data-k=x]').onclick = () => b.remove();
+  const w = b.querySelector('[data-k=why]'); if(w) w.onclick = () => { const d = b.querySelector('.v103kwhy'); d.style.display = d.style.display === 'none' ? '' : 'none';
+    d.innerHTML = `· <b>다른 주소로 열면</b> 키가 따로입니다 — github.io 주소와 내려받은 파일은 서로 다른 저장 공간.<br>· <b>회사 크롬이 창을 닫을 때 사이트 데이터를 지우는 설정</b>이면 매번 사라집니다.<br>· 해결: KGEOP 확장 <b>1.1.6</b>을 설치하면 ⚙ 저장 때 키를 확장 안에 보관하고, 키가 없을 때 저절로 꺼내 씁니다${kgExt ? '' : ' (지금 확장 연결 안 됨)'}.<br>· 지금 상태: 확장 ${kgExt ? '연결됨 ' + esc(kgExt.v || '') : '없음'} · 저장 공간 유지 ${v103KeyBar.pers == null ? '확인 중' : v103KeyBar.pers ? '예' : '아니오(브라우저가 지울 수 있음)'}`; };
+  try{ if(navigator.storage && navigator.storage.persisted) navigator.storage.persisted().then(v => { v103KeyBar.pers = v; }); }catch(e){ELOG(e)} }
+const V103_K = ['key', 'domain', 'bldKey', 'kakaoKey', 'ncp'];
+function v103KeysNow(){ const o = {}; V103_K.forEach(k => { if(cfg[k]) o[k] = cfg[k]; }); return o; }
+async function v103KvGet(){ if(!kgExt) return null; const r = await kgxAsk('kgx-kv', { op: 'get' }, 6000); return r && !r.err ? r.v || null : null; }
+async function v103KvSet(o){ if(!kgExt) return false; const r = await kgxAsk('kgx-kv', o ? { op: 'set', v: o } : { op: 'del' }, 6000); return !!(r && r.ok); }
+window.addEventListener('message', e => { if(e.source !== window) return; const m = e.data || {}; if(m.kind === 'kgx-kv-res' && kgxWait.has(m.id)){ const f = kgxWait.get(m.id); kgxWait.delete(m.id); f(m); } });
+/* 확장이 연결되면: 키가 없으면 확장 보관분을 꺼내 씀(이 브라우저 저장소는 안 건드림 — 메모리에만), 키가 있고 확장에 없거나 다르면 확장에 보관 */
+window.addEventListener('message', e => { if(e.source !== window) return; const m = e.data || {}; if(m.kind !== 'kgx-ready' || v103KvSync.done) return; v103KvSync.done = true; setTimeout(v103KvSync, 50); });
+async function v103KvSync(){ try{ const v = await v103KvGet(); if(v === null && !kgExt) return;
+  if(!cfg.key && v && v.key){ V103_K.forEach(k => { if(v[k] && !cfg[k]) cfg[k] = v[k]; }); try{ kakaoReady = null; }catch(e){ELOG(e)} try{ setBase($('#baseSel').value); applyCad(); }catch(e){ELOG(e)} v103KeyBar();
+    status('🧩 확장에 보관된 키로 열었습니다.'); toast('🧩 이 브라우저엔 키가 없어 KGEOP 확장에 보관된 키를 쓰고 있습니다 (다시 넣지 않아도 됨).', 6000); v103KvSync.from = true; return; }
+  if(cfg.key && (!v || V103_K.some(k => (v[k] || '') !== (cfg[k] || '')))){ if(await v103KvSet(v103KeysNow())) log('키를 KGEOP 확장에도 보관했습니다.'); } }catch(e){ELOG(e)} }
+$('#sSave').addEventListener('click', () => { setTimeout(() => { v103KeyBar(); try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){ELOG(e)}
+  if(cfg.key && kgExt) v103KvSet(v103KeysNow()).then(ok => { if(ok) toast('🔑 키를 저장했습니다 — KGEOP 확장에도 보관해 브라우저를 다시 켜도 묻지 않습니다.', 5000); }); }, 0); });
+document.addEventListener('click', e => { const b = e.target && e.target.closest && e.target.closest('#v95KeyDel'); if(!b) return; setTimeout(() => { if(!cfg.key && kgExt) v103KvSet(null).then(ok => { if(ok) toast('확장에 보관한 키도 지웠습니다.', 4000); }); }, 50); }, true);
+
+/* ---------- 2. 핸드폰 손가락 편집: 그리는 중 [↶ 점 빼기][✔ 끝][✕ 취소], 평소 [↶][↷], 꼭짓점 누르면 메뉴 ---------- */
+function v103Mode(){ try{ if(drawing) return 'route'; if(brDraw) return 'br'; if(qtyDraw) return 'qty'; if(surDraw) return 'sur'; if(measuring) return 'meas'; if(fm) return 'fm'; }catch(e){ELOG(e)} return ''; }
+const V103_ACT = {
+  route: { t: '선 그리는 중 — 지도를 눌러 점 찍기', undo: () => { if(pts.length){ pts.pop(); redrawRoute(); } }, ok: () => endDraw(false), no: () => { anchor = null; endDraw(true); } },
+  br: { t: '분기·인입관 그리는 중', undo: () => { if(brDraw.ll.length){ brDraw.ll.pop(); brDrawRedraw(); } }, ok: () => endBranchDraw(false), no: () => endBranchDraw(true) },
+  qty: { t: '투자 요소 그리는 중 — 둘레를 따라 점 찍기', undo: () => qtyUndoStep(), ok: () => qtyDrawEnd(false), no: () => qtyDrawEnd(true) },
+  sur: { t: '할증 구간 — 선 위 두 점을 누르세요', no: () => surStop() },
+  meas: { t: '폭 재기 — 길 양쪽을 누르세요', no: () => stopMeasure(true) },
+  fm: { t: '재기 — 점을 찍고 [✔ 이 선 끝]', ok: () => { fmFinish(); fmPanel(); }, okT: '✔ 이 선 끝', no: () => fmStop(), noT: '✕ 재기 닫기' } };
+function v103BarTick(){ if(!MOB.on || MOB.share){ const b = byId('v103Bar'); if(b) b.style.display = 'none'; v103FabUndo(false); return; }
+  const md = v103Mode(), sig = md + '|' + (md === 'route' ? pts.length : md === 'br' ? brDraw.ll.length : md === 'qty' ? (qtyDraw.pts || []).length : '');
+  v103FabUndo(!md); if(sig === v103BarTick.s) return; v103BarTick.s = sig;
+  let b = byId('v103Bar'); const mw = byId('mapWrap'); if(!mw) return;
+  if(!b){ b = document.createElement('div'); b.id = 'v103Bar'; mw.appendChild(b); L.DomEvent.disableClickPropagation(b); L.DomEvent.disableScrollPropagation(b); }
+  if(!md){ b.style.display = 'none'; if(v103BarTick.sh){ mobSheet(v103BarTick.sh); v103BarTick.sh = null; } return; }
+  if(!v103BarTick.sh && MOB.st && MOB.st !== 'min'){ v103BarTick.sh = MOB.st; mobSheet('min'); } /* 그리는 동안 아래 시트를 접어 지도를 넓게 */
+  const A = V103_ACT[md]; b.style.display = 'flex';
+  b.innerHTML = `<div class="v103bt">${esc(A.t)}</div><div class="v103bb">${A.undo ? '<button data-b="undo">↶ 점 빼기</button>' : ''}${A.ok ? `<button class="primary" data-b="ok">${A.okT || '✔ 끝내기'}</button>` : ''}<button data-b="no">${A.noT || '✕ 취소'}</button></div>`;
+  b.querySelectorAll('[data-b]').forEach(x => x.onclick = ev => { ev.stopPropagation(); try{ A[x.dataset.b](); }catch(e){ELOG(e)} v103BarTick.s = ''; setTimeout(v103BarTick, 30); }); }
+function v103FabUndo(on){ const f = byId('mobFab'); if(!f) return; let u = byId('v103Undo'), r = byId('v103Redo');
+  const it = (() => { try{ return activeRoute(); }catch(e){ return null; } })(); on = on && MOB.on && !MOB.share && it && !it.done && isLine();
+  if(!u){ u = document.createElement('button'); u.id = 'v103Undo'; u.textContent = '↶'; u.title = '노선 수정 되돌리기'; u.onclick = () => doUndo(); r = document.createElement('button'); r.id = 'v103Redo'; r.textContent = '↷'; r.title = '다시 하기'; r.onclick = () => doRedo(); f.insertBefore(r, f.firstChild); f.insertBefore(u, f.firstChild); }
+  u.style.display = r.style.display = on ? '' : 'none'; if(on){ u.disabled = !undoStack.length; r.disabled = !redoStack.length; } }
+setInterval(() => { if(MOB.on) try{ v103BarTick(); }catch(e){ELOG(e)} }, 300);
+/* 꼭짓점: 핸드폰엔 우클릭이 없음 → 누르면 [🗑 점 지우기][✏ 폭·구간][닫기] */
+function v103VtxMenu(m, del, edit){ let p = byId('v103Vm'); if(!p){ p = document.createElement('div'); p.id = 'v103Vm'; document.body.appendChild(p); }
+  const pt = map.latLngToContainerPoint(m.getLatLng()), rc = byId('map').getBoundingClientRect();
+  p.innerHTML = `${del ? '<button data-v="del">🗑 이 점 지우기</button>' : ''}${edit ? '<button data-v="ed">✏ 폭·구간 편집</button>' : ''}<button data-v="x">닫기</button>`;
+  p.style.left = Math.max(6, Math.min(innerWidth - 190, rc.left + pt.x - 90)) + 'px'; p.style.top = Math.max(50, rc.top + pt.y + 18) + 'px'; p.style.display = 'flex';
+  p.querySelectorAll('[data-v]').forEach(b => b.onclick = ev => { ev.stopPropagation(); p.style.display = 'none'; if(b.dataset.v === 'del') del(); else if(b.dataset.v === 'ed') edit(); }); }
+map.on('movestart zoomstart click', () => { const p = byId('v103Vm'); if(p) p.style.display = 'none'; });
+buildEditHandles = (o => function(){ const out = o.apply(this, arguments); if(!MOB.on) return out;
+  try{ editLayer.eachLayer(m => { const ev = m._events || {}; const cm = (ev.contextmenu || []).map(h => h.fn), ck = (ev.click || []).map(h => h.fn); if(!cm.length || !m.getLatLng) return;
+    m.off('click'); m.on('click', e => { L.DomEvent.stop(e); v103VtxMenu(m, () => cm.forEach(f => f.call(m, { originalEvent: {}, target: m, latlng: m.getLatLng() })), ck.length ? () => ck.forEach(f => f.call(m, e)) : null); }); }); }catch(e){ELOG(e)}
+  return out; })(buildEditHandles);
+/* 핸드폰 안드로이드 [뒤로] = 열린 팝업 닫기 */
+const V103H = [];
+mobModal = (o => function(id){ const m = o.apply(this, arguments); try{ if(MOB.on && !V103H.includes(id)){ V103H.push(id); history.pushState({ v103m: id }, '', location.href); } }catch(e){ELOG(e)} return m; })(mobModal);
+mobModalClose = (o => function(id){ const out = o.apply(this, arguments); try{ const i = V103H.lastIndexOf(id); if(i >= 0 && !v103Pop.busy){ V103H.splice(i, 1); v103Pop.skip = (v103Pop.skip || 0) + 1; history.back(); } }catch(e){ELOG(e)} return out; })(mobModalClose);
+function v103Pop(){ if(v103Pop.skip){ v103Pop.skip--; return; } const id = V103H.pop(); if(!id) return; v103Pop.busy = true; try{ mobModalClose(id); }catch(e){ELOG(e)} v103Pop.busy = false; }
+window.addEventListener('popstate', v103Pop);
+
+/* ---------- 3. KGEOP을 핸드폰까지: 보내기 전에 PC가 확장으로 빈 필지 KGEOP을 채움 ---------- */
+async function v103KgFill(pnus, onp, ms = 120000){ const P = [...new Set(pnus.filter(p => /^\d{19}$/.test(String(p))))], need = () => P.filter(p => !KG.has(p));
+  let L0 = need(); const res = () => ({ all: P.length, ok: P.filter(p => kgOf({ pnu: p })).length, err: P.filter(p => kgErrOf({ pnu: p })).length, left: need().length, ext: !!kgExt });
+  if(!L0.length || !kgExt) return res();
+  v103KgFill.stop = false; try{ kgLink = true; kgExtPause = 0; }catch(e){ELOG(e)} kgEnqueue(L0, true); const t0 = Date.now(); let idle = 0;
+  while(Date.now() - t0 < ms && !v103KgFill.stop){ await sleep103(600); const n = need().length; if(onp) onp(P.length - n, P.length); if(!n) break;
+    if(!kgLink && !kgBusy){ if(++idle > 4) break; } else idle = 0; if(!kgBusy && kgQ.length === 0 && n){ kgEnqueue(need(), true); } }
+  return res(); }
+function v103PackPnus(p){ return p ? p.P.map(x => x.p) : []; }
+/* 묶음에 KGEOP 표시(필지 x.k=1 / 조회 실패 x.ke=1)와 걸친 건물(x.lk) */
+mobPack = (o => function(lite){ const pk = o.apply(this, arguments); if(!pk) return pk;
+  try{ let nk = 0; const byP = new Map(); results.concat(dqList).forEach(r => { if(r && r.pnu && !byP.has(r.pnu)) byP.set(r.pnu, r); });
+    pk.P.forEach(x => { const r = byP.get(x.p); if(kgOf({ pnu: x.p })){ x.k = 1; nk++; } else if(kgErrOf({ pnu: x.p })) x.ke = 1;
+      if(!lite && r){ try{ flrLines(r); if(r._lnk) x.lk = r._lnk.map(l => [l.ojb || '', (l.name || '').slice(0, 24)]); }catch(e){ELOG(e)} } });
+    pk.s = Object.assign(pk.s || {}, { kg: nk }); }catch(e){ELOG(e)} return pk; })(mobPack);
+/* 보내기 창: 먼저 KGEOP 채우기 */
+mobSendOpen = (o => async function(){ const pk = mobPack(false); if(!pk) return o.apply(this, arguments);
+  const ps = v103PackPnus(pk), miss = ps.filter(p => !KG.has(p));
+  if(miss.length && kgExt){ const el = fpanel('mobSend', '📱 핸드폰으로 보내기', 380, [Math.max(10, innerWidth - 420), 70]); el.style.display = 'flex'; const fb = el.querySelector('.fb');
+    fb.innerHTML = `<div class="ms-send"><div>🧩 KGEOP 정보 채우는 중… <b id="v103KgN">0/${ps.length}</b></div><div class="small">핸드폰에서는 KGEOP에 접속할 수 없어서, PC가 확장으로 먼저 받아 링크에 넣습니다.</div><button id="v103KgSkip">기다리지 않고 지금 보내기</button></div>`;
+    byId('v103KgSkip').onclick = () => { v103KgFill.stop = true; };
+    await v103KgFill(ps, (a, n) => { const t = byId('v103KgN'); if(t) t.textContent = `${a}/${n}`; }); }
+  await o.apply(this, arguments); v103SendNote(); })(mobSendOpen);
+function v103SendNote(){ const el = byId('mobSend'); if(!el) return; const fb = el.querySelector('.ms-send'); if(!fb || fb.querySelector('.v103kgline')) return; const pk = mobPack(true); if(!pk) return;
+  const ps = v103PackPnus(mobPack(false)), ok = ps.filter(p => kgOf({ pnu: p })).length, d = document.createElement('div'); d.className = 'v103kgline';
+  d.innerHTML = `<div class="${ok === ps.length ? 'v103ok' : 'v103w'}">🧩 KGEOP 연계 <b>${ok}/${ps.length}</b> 필지${ok === ps.length ? ' — 모두 들어감' : kgExt ? ' — 나머지는 KGEOP 조회 실패·대기(대장 기준으로 감)' : ' — KGEOP 확장이 연결되지 않아 대장 기준으로 감'}</div>
+    ${ok < ps.length && kgExt ? '<button id="v103KgAgain">🧩 KGEOP 다시 채우고 새로 만들기</button>' : ''}${!kgExt ? '<button id="v103KgCon">🧩 KGEOP 연결</button>' : ''}
+    <button id="v103All">📚 여러 노선 한꺼번에 보내기</button>`;
+  fb.appendChild(d); const a = byId('v103KgAgain'); if(a) a.onclick = async () => { ps.forEach(p => { const k = KG.get(p); if(k && k.err) KG.delete(p); }); mobSendOpen(); };
+  const c = byId('v103KgCon'); if(c) c.onclick = () => { try{ kgConnect(); }catch(e){ELOG(e)} }; byId('v103All').onclick = () => v103AllOpen(); }
+
+/* ---------- 4. 여러 노선 한꺼번에 (링크·QR·파일) ---------- */
+function v103LineRoutes(){ return routes.filter(it => it.gj && it.gj.geometry && it.gj.geometry.type === 'LineString'); }
+function v103AllOpen(){ const R = v103LineRoutes(); if(!R.length){ toast('보낼 선 노선이 없습니다.', 3000); return; }
+  const el = fpanel('mobAll', '📚 여러 노선 핸드폰으로', 420, [Math.max(10, innerWidth - 460), 70]); el.style.display = 'flex'; const fb = el.querySelector('.fb');
+  const fd = it => { try{ return it.folder && typeof folders !== 'undefined' ? ((folders.find(f => f.id === it.folder) || {}).name || '') : ''; }catch(e){ return ''; } };
+  const def = it => { try{ return (typeof curFolder === 'undefined' || !curFolder || it.folder === curFolder || (!it.folder && curFolder === 'all')) && it.folder !== (typeof F_ARCH !== 'undefined' ? F_ARCH : '__x'); }catch(e){ return true; } };
+  fb.innerHTML = `<div class="ms-send"><div class="small">고른 노선을 한 링크(또는 파일)로 묶습니다. 노선마다 필지·판정·KGEOP 건물·층별·이미 넣은 세대가 들어갑니다. 필지를 아직 조회하지 않은 노선은 모양만 갑니다.</div>
+    <div class="v103rl">${R.map(it => { const n = it.cache && it.cache.allResults ? it.cache.allResults.length : 0; return `<label><input type="checkbox" data-rid="${esc(it.id)}"${def(it) ? ' checked' : ''}> ${esc(it.name || '노선')} <span class="small">${fd(it) ? esc(fd(it)) + ' · ' : ''}${n ? '필지 ' + n : '조회 전'}</span></label>`; }).join('')}</div>
+    <div class="ms-row"><button data-a="all">모두</button><button data-a="none">비우기</button><button class="primary" data-a="go">📦 묶기</button></div><div id="v103AllOut"></div></div>`;
+  fb.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { const a = b.dataset.a; if(a === 'go') v103AllPack(el); else fb.querySelectorAll('[data-rid]').forEach(c => { c.checked = a === 'all'; }); }); }
+async function v103AllPack(el){ const ids = [...el.querySelectorAll('[data-rid]:checked')].map(c => c.dataset.rid); const out = byId('v103AllOut'); if(!ids.length){ out.innerHTML = '<div class="small">노선을 고르세요.</div>'; return; }
+  const orig = activeId, packs = []; let kOk = 0, kAll = 0; v103AllPack.busy = true;
+  try{ for(let i = 0; i < ids.length; i++){ const it = routes.find(x => x.id === ids[i]); if(!it) continue; out.innerHTML = `<div class="small">${i + 1}/${ids.length} '${esc(it.name || '')}' 묶는 중…</div>`;
+      if(activeId !== it.id){ activateRoute(it.id, false); await sleep103(350); } for(let k = 0; k < 8 && !DQC.has(it.id); k++) await sleep103(200); try{ dqRestore(it); }catch(e){ELOG(e)}
+      let pk = mobPack(false); if(!pk) continue; const ps = v103PackPnus(pk);
+      if(kgExt && ps.some(p => !KG.has(p))){ await v103KgFill(ps, (a, n) => { out.innerHTML = `<div class="small">${i + 1}/${ids.length} '${esc(it.name || '')}' KGEOP 채우는 중 ${a}/${n} <button id="v103AllSkip">건너뛰기</button></div>`; const s = byId('v103AllSkip'); if(s) s.onclick = () => { v103KgFill.stop = true; }; }, 90000); pk = mobPack(false); }
+      kAll += pk.P.length; kOk += pk.P.filter(x => x.k).length; packs.push(pk); } }
+  finally{ if(orig && activeId !== orig){ try{ activateRoute(orig, false); }catch(e){ELOG(e)} } v103AllPack.busy = false; }
+  if(!packs.length){ out.innerHTML = '<div class="small">묶을 노선이 없습니다.</div>'; return; }
+  const all = { v: 2, t: Date.now(), R: packs }, z = await mobZip(all), url = mobBase() + '#m=' + z; MOB.allUrl = url; MOB.allZ = z;
+  let q = null; try{ q = qrcode(0, 'L'); q.addData(url, 'Byte'); q.make(); }catch(e){ q = null; }
+  out.innerHTML = `<div class="v103ok">📦 노선 ${packs.length}개 · 필지 ${kAll} · KGEOP ${kOk}/${kAll} · ${Math.round(url.length / 1024 * 10) / 10}KB</div>
+    ${q ? '<canvas id="v103AllQr"></canvas><div class="small">핸드폰 카메라로 QR을 찍으세요.</div>' : '<div class="small">QR에 다 안 들어갑니다 — 링크나 파일로 보내세요. 링크가 카톡에서 잘리면 파일로 보내고 핸드폰 ☰ → [📂 파일 열기].</div>'}
+    <div class="ms-row"><button class="primary" id="v103AllCopy">🔗 링크 복사</button>${navigator.share ? '<button id="v103AllShare">공유…</button>' : ''}<button id="v103AllFile">💾 파일로 저장</button></div>`;
+  if(q) v103QrDraw(byId('v103AllQr'), q);
+  byId('v103AllCopy').onclick = async () => toast(await copyText(url) ? '링크를 복사했습니다 — 카톡 나와의 채팅 등에 붙여 넣고 핸드폰에서 여세요.' : '복사하지 못했습니다.', 5000);
+  const sb = byId('v103AllShare'); if(sb) sb.onclick = () => navigator.share({ title: `노선 ${packs.length}개`, url }).catch(() => {});
+  byId('v103AllFile').onclick = () => { const blob = new Blob([JSON.stringify({ kind: 'kgeop-routes', v: 2, t: all.t, n: packs.map(p => p.n), z })], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `노선_핸드폰_${new Date().toISOString().slice(0, 10)}.json`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); toast('파일을 저장했습니다 — 카톡 등으로 핸드폰에 보내고, 핸드폰 조회기 ☰ → [📂 파일 열기].', 7000); }; }
+function v103QrDraw(cv, q){ const n = q.getModuleCount(), cs = Math.max(2, Math.floor(300 / (n + 8))); cv.width = cv.height = (n + 8) * cs; const c = cv.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, cv.width, cv.height); c.fillStyle = '#000'; for(let r = 0; r < n; r++) for(let k = 0; k < n; k++) if(q.isDark(r, k)) c.fillRect((k + 4) * cs, (r + 4) * cs, cs, cs); }
+/* 핸드폰: 받은 보관 30개까지 */
+mobRoutesKeep = function(o, z){ try{ const a = mobRoutesAll().filter(x => x.id !== o.id); a.unshift({ id: o.id, n: o.n, t: o.t, np: o.P.length, z, kg: (o.s && o.s.kg) || 0 }); let b = a.slice(0, 30);
+  for(;;){ try{ LS.set('mobRoutes1', JSON.stringify(b)); break; }catch(e){ if(b.length <= 1) throw e; b = b.slice(0, -1); } } }catch(e){ELOG(e)} };
+/* 핸드폰: 여러 노선 묶음(v:2) 열기 → 모두 보관, 목록에서 고르기 */
+mobOpenShare = (o => async function(t, keep = true){ let d = null; try{ d = await mobUnzip(t); }catch(e){ return o.apply(this, arguments); }
+  if(!d || d.v !== 2 || !Array.isArray(d.R)) { const r = await o.apply(this, arguments); v103ShareAfter(); return r; }
+  const zs = []; for(const pk of d.R){ const z = await mobZip(pk); zs.push(z); mobRoutesKeep(pk, z); }
+  try{ history.replaceState(null, '', mobBase()); }catch(e){ELOG(e)}
+  if(zs.length) await o.call(this, zs[0], false); v103ShareAfter(); toast(`📥 노선 ${zs.length}개를 받았습니다 — ☰ 더보기 또는 📋 위 노선 이름을 눌러 바꿔 보세요.`, 6000); setTimeout(() => v103RoutesPick(), 400); })(mobOpenShare);
+function v103RoutesPick(){ const R = mobRoutesAll(), o = MOB.share;
+  const m = mobModal('msRoutes', `<div class="mp-h"><b>📥 받은 노선 ${R.length}개</b><button class="mp-x" data-mx="1">✕</button></div><div class="mp-body">${R.map(r => `<button class="mm-b${o && r.id === o.id ? ' on' : ''}" data-rid="${esc(r.id)}">${esc(r.n)} <span class="small">${new Date(r.t).toLocaleDateString('ko-KR')} · 필지 ${r.np}${r.kg != null ? ' · KGEOP ' + r.kg : ''}</span></button>`).join('')}
+    <button class="mm-b" data-mm="file">📂 파일 열기</button></div><div class="mp-f"><button class="mp-close" data-mx="1">닫기</button></div>`);
+  m.querySelectorAll('[data-rid]').forEach(b => b.onclick = () => { const r = R.find(x => x.id === b.dataset.rid); mobModalClose('msRoutes'); if(r && (!MOB.share || r.id !== MOB.share.id)) mobOpenShare(r.z, false); });
+  m.querySelector('[data-mm=file]').onclick = () => { mobModalClose('msRoutes'); v103FileOpen(); }; }
+function v103FileOpen(){ const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,.txt,application/json,text/plain'; i.onchange = async () => { const f = i.files && i.files[0]; if(!f) return;
+  try{ const t = await f.text(); let z = null; try{ const j = JSON.parse(t); z = j.z || null; }catch(e){ const m = t.match(/#m=([A-Za-z0-9_\-]+)/); z = m ? m[1] : null; }
+    if(!z){ toast('노선 파일이 아닙니다.', 4000); return; } await mobOpenShare(z, true); }catch(e){ ELOG(e); toast('파일을 열지 못했습니다: ' + e.message, 6000); } }; i.click(); }
+/* 받은 노선 화면: 위 줄에 KGEOP 표시, 카톡 안 브라우저 안내 */
+function v103ShareAfter(){ if(!MOB.share) return; try{ mobShareRender(); }catch(e){ELOG(e)}
+  if(inApp103() && !v103ShareAfter.told){ v103ShareAfter.told = true; toast('카카오톡 안 브라우저에서는 넣은 세대·받은 노선이 사라질 수 있습니다 — 크롬(기본 브라우저)으로 여세요.', 12000, { label: '크롬으로 열기', fn: () => { location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href); } }); } }
+mobShareRender = (o => function(){ const out = o.apply(this, arguments); try{ const top = byId('msTop'), s = MOB.share; if(top && s && !top.querySelector('.v103kgt')){ const n = s.P.filter(x => x.k).length, sp = document.createElement('span');
+  sp.className = 'v103kgt ' + (n === s.P.length ? 'ok' : 'no'); sp.textContent = `KGEOP ${n}/${s.P.length}`; (top.querySelector('.mt-k') || top).appendChild(sp); } }catch(e){ELOG(e)} return out; })(mobShareRender);
+/* 필지 팝업: KGEOP 표시 · 걸친 건물 · PC에 KGEOP 요청 */
+MOB.kq = new Set();
+mobPopHtml = (o => function(x){ let h = o.apply(this, arguments); try{
+  const kg = x.k ? '<span class="v103kg ok">KGEOP ✓</span>' : `<span class="v103kg no">KGEOP ${x.ke ? '조회 실패' : '정보 없음'} — 대장 기준</span> <button class="v103b" data-kgq="${esc(x.p)}">${MOB.kq.has(x.p) ? '✓ PC에 요청함' : '🧩 PC에 KGEOP 요청'}</button>`;
+  const lk = x.lk && x.lk.length ? `<div class="v103lk">🔗 ${x.lk.map(a => esc(a[0] + (a[1] ? ' ' + a[1] : ''))).join(', ')} 건물에 걸친 필지 — 세대는 대표 필지에서 셉니다</div>` : '';
+  const i = h.indexOf('<div class="mp-body">'); h = i >= 0 ? h.slice(0, i + 21) + `<div class="v103kgrow">${kg}</div>${lk}` + h.slice(i + 21) : `<div class="v103kgrow">${kg}</div>${lk}` + h; }catch(e){ELOG(e)} return h; })(mobPopHtml);
+document.addEventListener('click', e => { const b = e.target && e.target.closest && e.target.closest('[data-kgq]'); if(!b) return; e.stopPropagation(); const p = b.dataset.kgq; if(MOB.kq.has(p)) MOB.kq.delete(p); else MOB.kq.add(p);
+  b.textContent = MOB.kq.has(p) ? '✓ PC에 요청함' : '🧩 PC에 KGEOP 요청'; toast(MOB.kq.has(p) ? '[💻 PC로 보내기]에 KGEOP 요청이 같이 갑니다 — PC가 받아서 다시 보내 줍니다.' : '요청을 뺐습니다.', 4000); try{ mobShareRender(); }catch(x){ELOG(x)} }, true);
+/* 폰 → PC: 세대 입력 + KGEOP 요청(q) 같이, 여러 노선 입력도 한꺼번에 */
+mobSendBack = async function(){ const o = MOB.share; if(!o) return; const all = mobEntAll(), byR = [];
+  Object.entries(all).forEach(([rid, v]) => { const ks = Object.keys(v.e || {}); if(!ks.length && rid !== o.id) return; const src = rid === o.id ? MOB.ent : v.e; const e = {}; const P = rid === o.id ? o.P : null;
+    Object.entries(src || {}).forEach(([p, m]) => { const x = P ? P.find(y => y.p === p) : null; e[p] = { j: x ? x.j : (m.j || ''), l: (m.lines || []).map(L1 => [L1.sup, L1.gr, L1.hh]) }; }); if(Object.keys(e).length || rid === o.id) byR.push({ r: rid, n: v.n || (rid === o.id ? o.n : ''), e }); });
+  if(!byR.some(b => b.r === o.id)){ const e = {}; Object.entries(MOB.ent).forEach(([p, m]) => { const x = o.P.find(y => y.p === p); e[p] = { j: x ? x.j : '', l: m.lines.map(L1 => [L1.sup, L1.gr, L1.hh]) }; }); byR.unshift({ r: o.id, n: o.n, e }); }
+  const cur = byR.find(b => b.r === o.id), nCur = Object.keys(cur.e).length, others = byR.filter(b => b.r !== o.id && Object.keys(b.e).length), q = [...MOB.kq];
+  if(!nCur && !q.length && !others.length){ toast('아직 이 핸드폰에서 넣은 세대나 KGEOP 요청이 없습니다 — 필지를 눌러 세대를 넣으세요.', 4000); return; }
+  const mk = async withAll => { const B = withAll ? [cur].concat(others) : [cur]; return mobBase() + '#mr=' + await mobZip(B.length === 1 && !q.length ? { v: 1, r: o.id, n: o.n, t: Date.now(), e: cur.e } : { v: 2, t: Date.now(), B, q, qr: o.id }); };
+  let url = await mk(false); MOB.backUrl = url;
+  mobModal('msBack', `<div class="mp-h"><b>💻 PC로 보내기</b><button class="mp-x" data-mx="1">✕</button></div><div class="mp-body"><div>'${esc(o.n)}' 핸드폰 입력 <b>${nCur}필지</b>${q.length ? ` · KGEOP 요청 <b>${q.length}필지</b>` : ''}</div>
+    ${others.length ? `<label class="v103chk"><input type="checkbox" id="v103BackAll"> 다른 받은 노선 입력도 같이 (${others.map(b => esc(b.n || '') + ' ' + Object.keys(b.e).length).join(', ')})</label>` : ''}
+    <div class="small">링크를 카톡 '나와의 채팅' 등으로 보내고, 노선을 보낸 PC에서 링크를 열어 [합치기]를 누르세요.${q.length ? ' KGEOP 요청 필지는 PC가 받아 새 링크·QR을 만들어 줍니다.' : ''}</div>
+    ${navigator.share ? '<button class="primary mm-b" id="msShareBack">📤 공유 (카톡 등)</button>' : ''}<button class="mm-b" id="msCopyBack">🔗 링크 복사</button></div><div class="mp-f"><button class="mp-close" data-mx="1">닫기</button></div>`);
+  const ck = byId('v103BackAll'); if(ck) ck.onchange = async () => { url = await mk(ck.checked); MOB.backUrl = url; };
+  const sb = byId('msShareBack'); if(sb) sb.onclick = () => navigator.share({ title: `노선 ${o.n} 현장 입력`, text: `노선 '${o.n}' 핸드폰 입력 ${nCur}필지`, url }).catch(() => {});
+  byId('msCopyBack').onclick = async () => toast(await copyText(url) ? '링크를 복사했습니다.' : '복사하지 못했습니다.', 4000); };
+/* PC: v2 받기 — 노선별 합치기 + KGEOP 요청 처리 후 다시 보내기 */
+mobRecv = (o => async function(t){ let d; try{ d = await mobUnzip(t); }catch(e){ return o.apply(this, arguments); } if(!d || d.v !== 2 || !Array.isArray(d.B)) return o.apply(this, arguments);
+  const el = fpanel('mobRecv', '📥 핸드폰에서 받기', 420, [Math.max(10, innerWidth - 460), 80]); el.style.display = 'flex'; const fb = el.querySelector('.fb'); const q = d.q || [];
+  const rows = d.B.map(b => { const it = routes.find(x => x.id === b.r), n = Object.keys(b.e || {}).length; return `<tr><td>${esc(b.n || '')}</td><td>${n}필지</td><td>${it ? '' : '<span class="small" style="color:#c92a2a">이 PC에 없음</span>'}</td></tr>`; }).join('');
+  fb.innerHTML = `<div class="ms-send"><div>${new Date(d.t).toLocaleString('ko-KR')}</div><table class="xp-t"><tbody>${rows}</tbody></table>
+    ${q.length ? `<div class="v103w">🧩 핸드폰이 KGEOP 정보를 요청한 필지 ${q.length}개</div>` : ''}
+    <div class="ms-row">${d.B.some(b => Object.keys(b.e || {}).length && routes.some(x => x.id === b.r)) ? '<button class="primary" id="v103Merge">합치기</button>' : ''}${q.length ? '<button class="primary" id="v103KgReq">🧩 KGEOP 받고 핸드폰으로 다시 보내기</button>' : ''}<button id="v103RecvX">닫기</button></div><div id="v103RecvMsg" class="small"></div></div>`;
+  const msg = t2 => { const m = byId('v103RecvMsg'); if(m) m.textContent = t2; };
+  byId('v103RecvX').onclick = () => { el.style.display = 'none'; try{ history.replaceState(null, '', mobBase()); }catch(e){ELOG(e)} };
+  const mg = byId('v103Merge'); if(mg) mg.onclick = async () => { const dummy = { style: {} }; for(const b of d.B){ if(!Object.keys(b.e || {}).length || !routes.some(x => x.id === b.r)) continue; msg(`'${b.n}' 합치는 중…`); await mobMerge({ r: b.r, e: b.e }, dummy); } el.style.display = 'none'; };
+  const kq = byId('v103KgReq'); if(kq) kq.onclick = async () => { if(!kgExt){ msg('KGEOP 확장이 연결되어 있지 않습니다 — [KGEOP 연결] 뒤 다시 누르세요.'); try{ kgConnect(); }catch(e){ELOG(e)} return; }
+    const it = routes.find(x => x.id === d.qr); if(it && activeId !== it.id){ activateRoute(it.id); await sleep103(500); }
+    q.forEach(p => { const k = KG.get(p); if(k && k.err) KG.delete(p); }); const r = await v103KgFill(q, (a, n) => msg(`KGEOP 받는 중 ${a}/${n}`));
+    msg(`KGEOP ${r.ok}/${r.all} 받음${r.err ? ` · 실패 ${r.err}` : ''}`); if(it){ el.style.display = 'none'; mobSendOpen(); } }; })(mobRecv);
+/* ⋯ 메뉴: 여러 노선 보내기 / 핸드폰: 받은 노선·파일 열기 */
+mobMenu = (o => function(){ const out = o.apply(this, arguments); try{ const mm = byId('moreMenu'); if(!mm) return out; let b = byId('mmMobAll');
+  if(!b){ b = document.createElement('button'); b.id = 'mmMobAll'; b.textContent = '📚 여러 노선 핸드폰으로 (링크·QR·파일)'; b.onclick = () => { mm.classList.remove('on'); v103AllOpen(); }; const s = byId('mmMobSend'); mm.insertBefore(b, s ? s.nextSibling : mm.firstChild);
+    const r = document.createElement('button'); r.id = 'mmMobRecv'; r.textContent = '📥 받은 노선 열기 · 📂 파일'; r.onclick = () => { mm.classList.remove('on'); v103RoutesPick(); }; mm.insertBefore(r, b.nextSibling); }
+  const r = byId('mmMobRecv'); if(r) r.style.display = MOB.on ? '' : 'none'; }catch(e){ELOG(e)} return out; })(mobMenu);
+mobShareMenu = (o => function(){ const out = o.apply(this, arguments); try{ const m = byId('msMenu'), body = m && m.querySelector('.mp-body'); if(body && !body.querySelector('[data-v103=file]')){ const f = document.createElement('button'); f.className = 'mm-b'; f.dataset.v103 = 'file'; f.textContent = '📂 파일로 받은 노선 열기'; f.onclick = () => { mobModalClose('msMenu'); v103FileOpen(); }; const cl = body.querySelector('[data-mm=close]'); body.insertBefore(f, cl); } }catch(e){ELOG(e)} return out; })(mobShareMenu);
+Object.assign(window.__app, { mobPack: l => mobPack(l), v103Pts: () => pts.length, v103Mode, v103BarTick, v103KgFill, v103AllOpen, v103AllPack, v103KeyBar, v103KvSync, v103RoutesPick, v103FileOpen, mobSendBack: () => mobSendBack() });
+/* 핸드폰: 숫자 칸은 숫자 자판으로 */
+document.addEventListener('focusin', e => { const t = e.target; if(!MOB.on || !t || t.tagName !== 'INPUT' || t.hasAttribute('inputmode')) return; if(t.type === 'number' || /(^|[\s-])(q-hh|hh|bw|pib|ge-hh)([\s-]|$)/.test(t.className) || /세대|폭|m$/.test(t.placeholder || '')) t.setAttribute('inputmode', 'decimal'); }, true);
+/* ===== v103: 한 건물이 여러 필지에 걸친 경우 — 대표 필지에서 한 번만 셈 =====
+   - 건축물대장은 건물을 대표 지번 한 곳에 등록하고, 걸친 필지는 '부속지번'으로 따로 적음. 예전엔 부속지번 필지에도 같은 건물·층·대장 세대가
+     붙어 ③ 표에 두 번 나오고, 둘 다 넣으면 세대 합·수요 필지·인입관 수·분담금이 두 배가 됨.
+   - 같은 건물 판단: 대장 관리번호(pk) / KGEOP 건물 id / (이름 + 연면적) 가 같으면 한 건물.
+   - 대표 필지: 사용자가 [여기서 세기]로 고른 필지(LS bldOwn1, 누를 때만) → 대장에 등록된 필지(대표 지번) → 부속지번 표시의 대표 지번 → KGEOP → 조회 순서 첫 필지.
+   - 대표가 아닌 필지는 flrLines에서 그 건물을 빼고 r._lnk에 '어느 필지 건물에 포함'을 남김 → ③ 표·제안·지도 수요·복사에서 빠짐.
+   - 이미 두 필지 모두 세대를 넣어 둔 경우는 자동으로 지우지 않고 ③ 위에 '⚠ 중복 입력'과 [지우기(되돌리기)]를 보여 줌. */
+const flrLinesRaw = flrLines;
+const BO = { sig: '', k2g: new Map(), g: [] };
+let BOV = 0;
+function boOver(){ if(!boOver.m){ try{ boOver.m = JSON.parse(LS.get('bldOwn1', '') || '{}') || {}; }catch(e){ boOver.m = {}; } } return boOver.m; }
+function boSet(gid, pnu){ const g = BO.g[gid]; if(!g) return; const m = boOver(); g.keys.forEach(k => { delete m[k]; }); if(pnu) m[g.keys[0]] = pnu; boOver.m = m; LS.set('bldOwn1', JSON.stringify(m)); BOV++; KGV++; }
+/* 같은 건물 열쇠: emit = 이 건물이 내놓는 열쇠, look = 다른 건물과 맞춰 볼 열쇠. 이름+연면적은 KGEOP ↔ 대장 사이에서만 맞춤(대장끼리·KGEOP끼리는 관리번호·id·전체 모양) */
+function boKeys(b, pnu){ const E = [], Lk = [], nm = String(b.name || '').replace(/\s+/g, ''), tot = Math.round(Number(b.tot || b.ga) || 0);
+  if(b.pk){ E.push('pk:' + b.pk); Lk.push('pk:' + b.pk); }
+  if(b.src === 'kg'){ if(b.kid){ E.push('kg:' + b.kid); Lk.push('kg:' + b.kid); }
+    if(nm && b.ga > 0){ const k = 'ks:' + [nm, b.main || '', b.uf || 0, b.bf || 0, Math.round(b.ga)].join('|'); E.push(k); Lk.push(k); }
+    if(nm && tot > 0){ E.push('snk:' + nm + '|' + tot); Lk.push('snr:' + nm + '|' + tot); } }
+  else { if(nm && tot > 0){ E.push('snr:' + nm + '|' + tot); Lk.push('snk:' + nm + '|' + tot); }
+    if(b.src === 'atch'){ if(!b.pk && b.mp){ Lk.push('am:' + b.mp + '|' + nm); E.push('am:' + b.mp + '|' + nm); } } else if(pnu){ E.push('am:' + pnu + '|' + nm); } }
+  return { E, L: Lk }; }
+function boSet0(){ const S = [], seen = new Set(); results.concat(dqList).forEach(r => { if(r && r.pnu && !seen.has(r)){ seen.add(r); S.push(r); } }); return S; } /* 같은 필지가 조회 결과·주변 건물에 다른 객체로 있으면 둘 다 봄 */
+function boSig(S){ let a = 0, b = 0, k = 0; S.forEach(r => { if(r.bld) a += r.bld.length + 1; b += (r.bldAtch || []).length; if(KG.has(r.pnu)) k++; }); return [KGV, BOV, S.length, a, b, k, typeof flrCache !== 'undefined' ? flrCache.size : 0, S.length ? S[0].pnu + S[S.length - 1].pnu : ''].join('|'); }
+function boBuild(){ const S = boSet0(), sig = boSig(S); if(sig === BO.sig) return; BO.sig = sig; BO.k2g = new Map(); BO.g = [];
+  S.forEach((r, ri) => { let L0 = []; try{ L0 = flrLinesRaw(r); }catch(e){ELOG(e)}
+    L0.forEach(b => { const ks = boKeys(b, r.pnu); if(!ks.E.length) return; let gid = null; for(const k of ks.L){ if(BO.k2g.has(k)){ gid = BO.k2g.get(k); break; } }
+      if(gid == null){ gid = BO.g.length; BO.g.push({ keys: [], on: [], name: b.name || '', mp: '' }); }
+      const g = BO.g[gid]; ks.E.forEach(k => { if(!BO.k2g.has(k)){ BO.k2g.set(k, gid); g.keys.push(k); } });
+      if(!g.on.some(o => o.pnu === r.pnu)) g.on.push({ pnu: r.pnu, src: b.src, ri, jb: jibunNo(r.jibun) }); if(b.mp) g.mp = b.mp; if(!g.name && b.name) g.name = b.name; }); });
+  const ov = boOver();
+  BO.g.forEach(g => { if(g.on.length < 2){ g.owner = g.on.length ? g.on[0].pnu : null; return; }
+    const o1 = g.keys.map(k => ov[k]).find(p => p && g.on.some(o => o.pnu === p));
+    g.owner = o1 || (g.on.find(o => o.src === 'reg') || g.on.find(o => o.pnu === g.mp) || g.on.find(o => o.src === 'kg') || g.on[0]).pnu; g.user = !!o1; });
+}
+function boGid(b, pnu){ const ks = boKeys(b, pnu); for(const k of ks.E){ if(BO.k2g.has(k)) return BO.k2g.get(k); } return null; }
+flrLines = function(r){ const L0 = flrLinesRaw(r); if(!r || !r.pnu) return L0; if(r._lnk) delete r._lnk; if(!L0.length) return L0;
+  let inS = false; try{ inS = results.some(x => x.pnu === r.pnu) || dqList.some(x => x.pnu === r.pnu); }catch(e){ELOG(e)} if(!inS) return L0;
+  boBuild(); const lk = [];
+  const out = L0.filter(b => { const gid = boGid(b, r.pnu); if(gid == null) return true; const g = BO.g[gid]; if(!g || g.on.length < 2 || !g.owner || g.owner === r.pnu) return true;
+    const ow = g.on.find(o => o.pnu === g.owner); if(!lk.some(x => x.gid === gid)) lk.push({ gid, name: b.name || g.name || '', owner: g.owner, ojb: ow ? ow.jb : '' }); return false; });
+  if(lk.length) r._lnk = lk; return out; };
+/* 걸친 필지: 대장 없음·무허가 의심이 아니라 '대표 필지 건물에 포함' */
+gasJudge = (o => function(r){ const j = o.apply(this, arguments); try{ if(r && !j.fr.length && r._lnk && r._lnk.length){ const t = r._lnk.map(x => `${x.ojb || '대표 필지'}${x.name ? ' ' + x.name : ''}`).join(', ');
+  return Object.assign({}, j, { lv: 'no', why: `🔗 ${t} 건물에 포함 — 수요는 대표 필지에서 셉니다`, lnk: r._lnk, unl: null }); } }catch(e){ELOG(e)} return j; })(gasJudge);
+/* 필지 창 건물 요약에 한 줄 */
+flrBriefHtml = (o => function(r){ const h = o.apply(this, arguments); try{ if(r && r._lnk && r._lnk.length) return h + `<div class="v103lk">🔗 ${r._lnk.map(x => esc((x.ojb || '대표 필지') + (x.name ? ' ' + x.name : ''))).join(', ')} 건물에 걸친 필지 — 세대는 대표 필지에서 한 번만 셉니다</div>`; }catch(e){ELOG(e)} return h; })(flrBriefHtml);
+/* 여러 필지에 걸친 건물 목록(③ 위) */
+function boMulti(){ boBuild(); return BO.g.map((g, gid) => Object.assign({ gid }, g)).filter(g => g.on.length > 1); }
+function boHh(pnu){ let n = 0; try{ pnuEnts(pnu).forEach(([, e]) => { if(e.lv === 'x') return; gasLines(e).forEach(L1 => { n += Number(L1.hh) || 0; }); }); }catch(e){ELOG(e)} return n; }
+function boDelEnts(pnu, jb){ const back = pnuEnts(pnu); if(!back.length) return; back.forEach(([k]) => { delete gasEnt[k]; }); gasEntSave(); try{ v86After(pnu); }catch(e){ELOG(e)} renderDemand();
+  toast(`${jb} 입력을 지웠습니다 (대표 필지 값만 셈).`, 8000, { label: '되돌리기', fn: () => { back.forEach(([k, e]) => { gasEnt[k] = e; }); gasEntSave(); try{ v86After(pnu); }catch(e){ELOG(e)} renderDemand(); } }); }
+function boBoxHtml(){ const G = boMulti(); if(!G.length) return '';
+  const dup = G.filter(g => g.on.some(o => o.pnu !== g.owner && boHh(o.pnu) > 0));
+  return `<details class="v103box${dup.length ? ' warn' : ''}"${dup.length ? ' open' : ''}><summary>🔗 여러 필지에 걸친 건물 <b>${G.length}동</b> — 대표 필지에서 한 번만 셉니다${dup.length ? ` · <b class="v103w">⚠ 중복 입력 ${dup.length}동</b>` : ''}</summary>
+    <table class="xp-t"><thead><tr><th>건물</th><th>세는 필지</th><th>걸친 필지</th></tr></thead><tbody>${G.map(g => { const ow = g.on.find(o => o.pnu === g.owner) || {};
+      return `<tr><td>${esc(g.name || '(이름 없음)')}</td><td><b>${esc(ow.jb || '')}</b>${g.user ? ' <span class="small">(직접 고름)</span>' : ''}</td><td>${g.on.filter(o => o.pnu !== g.owner).map(o => { const hh = boHh(o.pnu);
+        return `${esc(o.jb)} <button class="v103b" data-bo-own="${g.gid}|${o.pnu}" title="이 필지에서 세기(인입을 이쪽에서 받을 때)">여기서 세기</button>${hh > 0 ? ` <span class="v103w">⚠ 여기에도 ${hh}세대 입력됨</span> <button class="v103b" data-bo-del="${o.pnu}|${esc(o.jb)}">이 필지 입력 지우기</button>` : ''}`; }).join('<br>')}</td></tr>`; }).join('')}</tbody></table></details>`; }
+renderDemand = (o => function(){ const out = o.apply(this, arguments);
+  try{ const el = byId('demandPane'); if(!el || !activeRoute() || !isLine()) return out; const old = el.querySelector('.v103box'); if(old) old.remove(); const h = boBoxHtml(); if(!h) return out;
+    const kpi = el.querySelector('.ge-kpi'); const tmp = document.createElement('div'); tmp.innerHTML = h; const box = tmp.firstElementChild; if(kpi && kpi.parentNode) kpi.parentNode.insertBefore(box, kpi.nextSibling); else el.prepend(box);
+    box.querySelectorAll('[data-bo-own]').forEach(b => b.onclick = e => { e.stopPropagation(); const [gid, p] = b.dataset.boOwn.split('|'); boSet(Number(gid), p); try{ v86After(); }catch(x){ELOG(x)} renderDemand(); toast('세는 필지를 바꿨습니다.', 3000); });
+    box.querySelectorAll('[data-bo-del]').forEach(b => b.onclick = e => { e.stopPropagation(); const [p, jb] = b.dataset.boDel.split('|'); boDelEnts(p, jb); });
+  }catch(e){ELOG(e)} return out; })(renderDemand);
+/* 필지 요약 엑셀·복사(gasSumRow): 층이 없는 신축 예정 필지 세대도 넣기 (v97에서 빠져 있던 것) */
+gasEntSum = (o => function(r){ const s = o.apply(this, arguments); if(s || !r || !r.pnu) return s; try{ const e = gasEnt[NEWK(r.pnu)]; if(!e) return s; const L0 = gasLines(e).filter(gasLineFilled); if(!L0.length) return s;
+  const by = new Map(); let hh = 0; L0.forEach(L1 => { const k = [L1.sup || '용도?', L1.gr].filter(Boolean).join(' '), n = Number(L1.hh) || 0; by.set(k, (by.get(k) || 0) + n); hh += n; });
+  return { lv: GAS_LV_X[e.lv] ? e.lv : 'hi', sup: [...new Set([...by.keys()].map(k => k.replace(/ G[\d.]+$/, '')))].join(' + '), byUse: [...by.entries()].map(([k, n]) => `${k} ×${n}`).join(' / '), hh, n: 1, of: 1, memo: e.memo || '신축 예정' }; }catch(e){ELOG(e)} return s; })(gasEntSum);
+Object.assign(window.__app, { renderDemandAll: () => renderDemand(), flrLines: r => flrLines(r), gasJudge: r => gasJudge(r), boMulti, boBuild: () => { BO.sig = ''; boBuild(); return BO; }, flrLinesRaw });
+/* ===== v104: 핸드폰에서 KGEOP 직접 받기 — 북마크(북마크릿)로 KGEOP 탭이 모아 조회기로 넘김 =====
+   - 핸드폰 크롬·사파리는 확장을 못 씀 → KGEOP 탭(로그인된)에서 북마크를 누르면 수집기(kgCollect)가 그 탭 안에서 필지를 모음.
+   - 모을 필지: 조회기가 KGEOP을 열 때 주소 #kgq=PNU,…로 넘김(로그인하며 주소가 바뀌면 조회기에 'kg-want'로 다시 물어봄, 그것도 안 되면 붙여넣기 창).
+   - 결과: 조회기 탭이 열어 준 탭이면 바로 보냄(kg-batch → kgApply), 아니면 KGEOP 화면의 [복사] → 조회기 [📋 결과 붙여넣기].
+   - 받은 노선(핸드폰) 화면이면 받은 KGEOP으로 필지 팝업(토지·건물·층별·공동주택)을 다시 만듦. */
+const V104 = { list: [] };
+function v104Script(){ return `(async()=>{/*kg104*/const KC=${kgCollect.toString()};const O=${JSON.stringify({ origin: location.origin })};`
+  + `let L=(location.hash.match(/kgq=([0-9,]+)/)||[])[1];L=L?L.split(',').filter(Boolean):null;`
+  + `if(!L&&window.opener){L=await new Promise(r=>{const t=setTimeout(()=>r(null),3000);addEventListener('message',e=>{const m=e.data||{};if(m.kind==='kg-list'&&Array.isArray(m.pnus)){clearTimeout(t);r(m.pnus);}});try{window.opener.postMessage({kind:'kg-want'},'*');}catch(x){clearTimeout(t);r(null);}});}`
+  + `await KC(L&&L.length?L:null,null,O);})();`; }
+function v104Bookmark(){ return 'javascript:' + encodeURIComponent(v104Script()); }
+function v104Pnus(all){ let ps = [];
+  if(MOB.share) ps = MOB.share.P.map(x => x.p);
+  else { try{ ps = kgTargets(false).map(r => r.pnu); }catch(e){ELOG(e)} dqList.forEach(r => { if(r && r.pnu && !ps.includes(r.pnu)) ps.push(r.pnu); }); }
+  ps = ps.filter(p => /^\d{19}$/.test(String(p))); return all ? ps : ps.filter(p => !kgOf({ pnu: p })); }
+/* KGEOP 탭이 '무엇을 모을까' 물어보면 답함 */
+window.addEventListener('message', e => { if(!KG_ORIG.test(e.origin)) return; const m = e.data || {}; if(m.kind !== 'kg-want') return;
+  const ps = V104.list.length ? V104.list : v104Pnus(false); try{ e.source.postMessage({ kind: 'kg-list', pnus: ps }, e.origin); }catch(x){ELOG(x)} kgWin = e.source; });
+function v104KgN(){ const all = v104Pnus(true); return { all: all.length, ok: all.filter(p => kgOf({ pnu: p })).length }; }
+function v104Open(){ const n = v104KgN(), miss = n.all - n.ok;
+  const html = `<div class="mp-h"><b>🧩 핸드폰에서 KGEOP 받기</b><button class="mp-x" data-mx="1">✕</button></div><div class="mp-body v104">
+    <div class="v104st">KGEOP 정보 <b id="v104N">${n.ok}/${n.all}</b> 필지${miss ? ` · 없는 필지 <b>${miss}</b>` : ' · 모두 있음'}</div>
+    <div class="mp-sec"><div class="mp-st">① 처음 한 번 — 북마크 만들기</div>
+      <button class="mm-b" id="v104Copy">📋 북마크 코드 복사</button>
+      <ol class="v104ol"><li>크롬 오른쪽 위 <b>⋮ → ☆</b>로 아무 페이지나 북마크 → 아래 뜨는 <b>[수정]</b></li><li>이름: <b>kg</b> · URL: 다 지우고 <b>붙여넣기</b> → 저장</li></ol>
+      <div class="small">아이폰 사파리: 공유 → 책갈피 추가 → 책갈피 편집에서 주소를 붙여넣은 코드로 바꿈. 조회기를 새 판으로 바꾸면 코드도 한 번 다시 복사해 바꿔 주세요.</div></div>
+    <div class="mp-sec"><div class="mp-st">② KGEOP에서 모으기</div>
+      <label class="v103chk"><input type="checkbox" id="v104All"> 이미 받은 필지도 다시 받기</label>
+      <button class="primary mm-b" id="v104Go">🌐 KGEOP 열기 (${miss || n.all}필지)</button>
+      <ol class="v104ol"><li>KGEOP에 <b>로그인</b></li><li>주소창에 <b>kg</b> 입력 → 아래 뜨는 ★ kg 누르기</li><li>'모으는 중 n/m'이 끝나면 이 탭으로 돌아오기 — 저절로 들어옵니다</li></ol></div>
+    <div class="mp-sec"><div class="mp-st">③ 저절로 안 들어오면</div><div class="small">KGEOP 화면에 뜬 결과 창의 [복사]를 누르고 여기서:</div>
+      <button class="mm-b" id="v104Paste">📋 KGEOP 결과 붙여넣기</button></div></div>
+    <div class="mp-f"><button class="mp-close" data-mx="1">닫기</button></div>`;
+  let m; if(MOB.on) m = mobModal('v104M', html); else { m = fpanel('v104M', '🧩 KGEOP 받기 (북마크)', 400, [Math.max(10, innerWidth - 440), 70]); m.style.display = 'flex'; m.querySelector('.fb').innerHTML = html.replace(/<div class="mp-h">.*?<\/div>/, '').replace(/<div class="mp-f">.*<\/div>$/, ''); }
+  byId('v104Copy').onclick = async () => toast(await copyText(v104Bookmark()) ? '북마크 코드를 복사했습니다 — 북마크 [수정]의 URL 칸에 붙여넣으세요.' : '복사하지 못했습니다.', 6000);
+  byId('v104Go').onclick = () => v104Go(byId('v104All').checked);
+  byId('v104Paste').onclick = () => v104PasteOpen(); }
+async function v104Go(all){ const ps = v104Pnus(!!all); if(!ps.length){ toast('받을 필지가 없습니다 (모두 KGEOP 정보가 있음 — 다시 받으려면 체크).', 5000); return; }
+  V104.list = ps.slice(0, 300); try{ await copyText(V104.list.join('\n')); }catch(e){ELOG(e)} /* 주소가 바뀌어 목록을 못 받으면 붙여넣기용 */
+  const url = 'https://kgeop.go.kr/info/infoMap.do?initMode=L#kgq=' + V104.list.join(','); const w = window.open(url, 'kgeopSite'); if(w) kgWin = w;
+  toast(`KGEOP 탭을 열었습니다 — 로그인 → 주소창에 kg → ★ kg. 필지 ${V104.list.length}개 (목록은 복사해 둠).`, 12000); }
+function v104PasteOpen(){ const h = `<div class="mp-h"><b>📋 KGEOP 결과 붙여넣기</b><button class="mp-x" data-mx="1">✕</button></div><div class="mp-body"><textarea id="v104Ta" rows="6" style="width:100%;font-size:14px" placeholder="KGEOP 결과 창에서 복사한 내용을 길게 눌러 붙여넣기"></textarea><button class="primary mm-b" id="v104Apply">반영</button><div id="v104Msg" class="small"></div></div>`;
+  let m; if(MOB.on) m = mobModal('v104P', h); else { m = fpanel('v104P', '📋 KGEOP 결과 붙여넣기', 380, [Math.max(10, innerWidth - 420), 90]); m.style.display = 'flex'; m.querySelector('.fb').innerHTML = h.replace(/<div class="mp-h">.*?<\/div>/, ''); }
+  (async () => { try{ if(navigator.clipboard && navigator.clipboard.readText){ const t = await navigator.clipboard.readText(); if(/"kgeop-parcels"/.test(t)) byId('v104Ta').value = t; } }catch(e){} })();
+  byId('v104Apply').onclick = async () => { const t = byId('v104Ta').value.trim(), msg = byId('v104Msg'); if(!/"kgeop-parcels"/.test(t)){ msg.textContent = 'KGEOP 결과가 아닙니다 — KGEOP 화면 결과 창의 [복사]를 누른 뒤 붙여넣으세요.'; return; }
+    const res = await kgApply(t); if(res && res.err){ msg.textContent = res.err; return; } msg.textContent = `KGEOP ${res.n || 0}필지 반영${res.fail ? ` · 실패 ${res.fail}` : ''}`; setTimeout(() => { if(MOB.on) mobModalClose('v104P'); else { const p = byId('v104P'); if(p) p.style.display = 'none'; } }, 900); }; }
+/* 받은 노선(폰)의 필지를 KGEOP 자료로 다시 만들기 — PC mobPack과 같은 모양 */
+function v104MapB(FL){ return FL.slice(0, 6).map(b => { const o2 = { n: (b.name || '').slice(0, 30), u: shortUse(b.main) || (b.main || '').slice(0, 20), s: b.src === 'kg' ? 'kg' : 'reg' }; if(b.atch) o2.at = 1; if(b.uf) o2.uf = b.uf; if(b.bf) o2.bf = b.bf; if(b.hh) o2.hh = b.hh; if(b.ho) o2.ho = b.ho; if(b.fm) o2.fm = b.fm; if(b.tot) o2.t = Math.round(b.tot * 10) / 10; if(b.apr) o2.apr = String(b.apr).slice(0, 10);
+  const F = (b.fl || []).slice().sort((a2, b2) => flrRank(b2) - flrRank(a2)).slice(0, 40).map(f => [flrNoShort(f), (f.use || '').slice(0, 24), f.ar ? Math.round(f.ar * 10) / 10 : 0]); if(F.length) o2.F = F; return o2; }); }
+function v104Refresh(quiet){ const o = MOB.share; if(!o) return 0; let n = 0;
+  o.P.forEach(x => { const k = kgOf({ pnu: x.p }); if(!k){ if(kgErrOf({ pnu: x.p })) x.ke = 1; return; } const before = x.k ? JSON.stringify(x.B || null) : null; x.k = 1; delete x.ke;
+    if(k.jimok) x.m = k.jimok; if(k.area) x.a = Math.round(k.area * 10) / 10; if(!x.o && k.ownType) x.o = k.ownType; if(k.jiga) x.jg = String(k.jiga).replace(/[^\d]/g, '').slice(0, 12);
+    const r = { pnu: x.p, jibun: x.j, bld: null, bldAtch: [], bOwn: [] }; try{ const FL = flrLinesRaw(r); if(FL.length){ x.B = v104MapB(FL); delete x.n; } }catch(e){ELOG(e)}
+    try{ const A = v90Apt(r); if(A) x.A = A.map(a2 => ({ use: a2.use, name: a2.name, n: a2.n, unit: a2.unit, ho: a2.ho })); }catch(e){ELOG(e)}
+    if(before !== JSON.stringify(x.B || null)) n++; });
+  try{ o.s = Object.assign(o.s || {}, { kg: o.P.filter(x => x.k).length }); }catch(e){ELOG(e)}
+  if(n){ try{ const c = Object.assign({}, o, { P: o.P.map(x => { const y = Object.assign({}, x); delete y._f; return y; }) }); mobZip(c).then(z => mobRoutesKeep(c, z)); }catch(e){ELOG(e)} }
+  try{ mobShareRender(); }catch(e){ELOG(e)} try{ const pp = byId('msPop'); if(pp && pp.style.display !== 'none' && MOB.sel) mobPop(MOB.sel); }catch(e){ELOG(e)}
+  try{ const t = byId('v104N'); if(t){ const c = v104KgN(); t.textContent = `${c.ok}/${c.all}`; } }catch(e){ELOG(e)}
+  if(n && !quiet) toast(`🧩 KGEOP ${n}필지를 받아 필지 정보에 넣었습니다.`, 5000); return n; }
+kgApply = (o => async function(){ const res = await o.apply(this, arguments); try{ if(MOB.share && res && !res.err) v104Refresh(false); else { const t = byId('v104N'); if(t){ const c = v104KgN(); t.textContent = `${c.ok}/${c.all}`; } } }catch(e){ELOG(e)} return res; })(kgApply);
+mobOpenShare = (o => async function(){ const out = await o.apply(this, arguments); try{ v104Refresh(true); }catch(e){ELOG(e)} return out; })(mobOpenShare);
+/* 폰: 필지 팝업의 [🧩 PC에 KGEOP 요청] 옆에 [🧩 여기서 받기] */
+mobPopHtml = (o => function(x){ let h = o.apply(this, arguments); try{ if(!x.k) h = h.replace(/(<button class="v103b" data-kgq="[^"]*">[^<]*<\/button>)/, '$1 <button class="v103b" data-v104="1">🧩 핸드폰에서 받기</button>'); }catch(e){ELOG(e)} return h; })(mobPopHtml);
+document.addEventListener('click', e => { const b = e.target && e.target.closest && e.target.closest('[data-v104]'); if(!b) return; e.stopPropagation(); v104Open(); }, true);
+/* 메뉴: 폰 ☰ 더보기 · ⋯ */
+mobShareMenu = (o => function(){ const out = o.apply(this, arguments); try{ const m = byId('msMenu'), body = m && m.querySelector('.mp-body'); if(body && !body.querySelector('[data-v104m]')){ const f = document.createElement('button'); f.className = 'mm-b'; f.dataset.v104m = '1'; const c = v104KgN(); f.textContent = `🧩 KGEOP 받기 (핸드폰에서, ${c.ok}/${c.all})`; f.onclick = () => { mobModalClose('msMenu'); v104Open(); }; body.insertBefore(f, body.firstChild); } }catch(e){ELOG(e)} return out; })(mobShareMenu);
+mobMenu = (o => function(){ const out = o.apply(this, arguments); try{ const mm = byId('moreMenu'); if(!mm) return out; let b = byId('mmV104'); if(!b){ b = document.createElement('button'); b.id = 'mmV104'; b.textContent = '🧩 KGEOP 받기 (북마크 — 핸드폰·확장 없을 때)'; b.onclick = () => { mm.classList.remove('on'); v104Open(); }; const s = byId('mmMobRecv'); mm.insertBefore(b, s ? s.nextSibling : mm.firstChild); }
+  b.style.display = MOB.on || !kgExt ? '' : 'none'; }catch(e){ELOG(e)} return out; })(mobMenu);
+setTimeout(() => { try{ mobMenu(); }catch(e){ELOG(e)} }, 900);
+Object.assign(window.__app, { v104Script, v104Bookmark, v104Open, v104Go, v104Refresh, v104Pnus, v104PasteOpen, kgApplyAll: t => kgApply(t) });
 })();
 </script>
 </body>
